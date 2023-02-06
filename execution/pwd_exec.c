@@ -3,11 +3,12 @@
 void pwd_exec()
 {
     char *buffer;
-    size_t size;
-
-    buffer = NULL;
-    size = 0;
-    getcwd(buffer, size);
-    printf("%s", buffer);
+    buffer = getcwd(NULL, 0);
+    if (!buffer)
+    {
+        printf("Permission denied");
+        return ;
+    }
+    printf("%s\n", buffer);
     free(buffer);
 }
