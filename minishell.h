@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 12:19:08 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/07 18:30:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,15 @@
 # include <stdlib.h>
 # include <unistd.h>
 
+# define Black	"\033[0;30m"
+# define Red	"\033[0;31m"
+# define Green	"\033[0;32m"
+# define Yellow	"\033[0;33m"
+# define Blue	"\033[0;34m"
+# define Purple	"\033[0;35m"
+# define Cyan	"\033[0;36m"
+# define White	"\033[0;37m"
+
 //--------------------------UTILS--------------------------
 /*linked list struct*/
 typedef struct s_list
@@ -28,6 +37,15 @@ typedef struct s_list
 }					t_list;
 
 
+void	sigint_handler(int signum);
+
+char	*ft_white_space(char *str, int *i);
+char	*ft_word(char *str, int *i, char d);
+char	*ft_word_(char *str, int *i);
+char	*ft_special_char(char *str, int *i);
+char	*ft_delimiter(char *str, int *i);
+
+
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);
 void				ft_lstadd_back(t_list **lst, t_list *new);
@@ -36,16 +54,17 @@ int					ft_lstsize(t_list *lst);
 size_t				ft_strlen(const char *s);
 char				*ft_strdup(const char *s1);
 char				*ft_strjoin(char const *s1, char const *s2);
-char    			**ft_split(char const *s, char c);
+char				*ft_substr(char const *s, unsigned int start, size_t len);
+char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
-void				pwd_exec();
-void 				exit_exec();
+void				pwd_exec(void);
+void				exit_exec(void);
 
 //--------------------------PARS--------------------------
-void 				get_env(t_list **head, char **env);
+void				get_env(t_list **head, char **env);
 char				*get_value_by_key(t_list *env, char *str);
 void				set_value(t_list **env, t_list *new);
 
