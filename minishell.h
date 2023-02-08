@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 18:30:59 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/08 13:14:20 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,7 @@ typedef struct s_list
 
 void	sigint_handler(int signum);
 
-char	*ft_white_space(char *str, int *i);
-char	*ft_word(char *str, int *i, char d);
-char	*ft_word_(char *str, int *i);
-char	*ft_special_char(char *str, int *i);
-char	*ft_delimiter(char *str, int *i);
+
 
 
 t_list				*ft_lstnew(char *key, char *value);
@@ -57,6 +53,7 @@ char				*ft_strjoin(char const *s1, char const *s2);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
 char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
+int					ft_isalnum(int c);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
@@ -64,8 +61,22 @@ void				pwd_exec(void);
 void				exit_exec(void);
 
 //--------------------------PARS--------------------------
+/* env_functions.c */
 void				get_env(t_list **head, char **env);
 char				*get_value_by_key(t_list *env, char *str);
 void				set_value(t_list **env, t_list *new);
+
+/* ft_tokenizer.c */
+void	ft_tokenizer(t_list **tokens, char *str);
+
+/* ft_tokenizer_utils.c */
+char	*ft_white_space(char *str, int *i);
+char	*ft_word(char *str, int *i, char d);
+char	*ft_word_(char *str, int *i);
+char	*ft_special_char(char *str, int *i);
+char	*ft_delimiter(char *str, int *i);
+
+/* ft_lexer.c */
+void 	ft_lexer(t_list **tokens_lst, char *token);
 
 #endif

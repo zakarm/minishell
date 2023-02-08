@@ -3,40 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/07 18:37:03 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/08 13:50:57 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	ft_split_prompt(char *str)
+void print_linked_list(t_list *head)
 {
-	char	*s;
-	int		i;
-
-	i = 0;
-	if (str)
-	{
-		while (str[i])
-		{
-			s = NULL;
-			if (!s)
-				s = ft_special_char(str, &i);
-			if (!s)
-				s = ft_delimiter(str, &i);
-			if (s)
-			{
-				printf("|--------------------------------------------------|\n");
-				printf("|->|%s%s%s<-|\n", Red, s, White);
-				printf("|--------------------------------------------------|\n");
-			}
-			free(s);
-		}
-	}
-	free(str);
+	printf("----------------------\n");
+    while (head)
+    {
+		
+        printf("| %s | %s |\n", head -> key, head -> value);
+        head = head -> next;
+    }
+	printf("----------------------\n");
 }
 
 char	*ft_prompt(void)
@@ -62,18 +47,23 @@ char	*ft_prompt(void)
 	return (prompt);
 }
 
-int	main(void)
+int	main(int argc, char **argv, char **env)
 {
-	char *prompt;
+	char		*prompt;
+	t_list		*env_head;
+	t_list		*tokens;
 
 	prompt = NULL;
+	(void)argc;
+    (void)argv;
 	signal(SIGINT, sigint_handler);
+	get_env(&env_head, env);
 	while (1337)
 	{
 		prompt = ft_prompt();
 		if (!prompt)
 			return (0);
-		ft_split_prompt(prompt);
-		// system("leaks minishell");
+		ft_tokenizer(&tokens, prompt);
+		print_linked_list(tokens);
 	}
 }
