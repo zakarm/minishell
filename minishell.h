@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/08 13:14:20 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/08 14:34:18 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,5 +78,8 @@ char	*ft_delimiter(char *str, int *i);
 
 /* ft_lexer.c */
 void 	ft_lexer(t_list **tokens_lst, char *token);
+
+/* ft_clear.c */
+void	ft_lstclear(t_list **lst);
 
 #endif

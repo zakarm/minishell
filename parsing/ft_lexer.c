@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/08 13:55:43 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/08 14:30:29 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,13 @@ void ft_lexer(t_list **tokens_lst, char *token)
 			!ft_strcmp(token, "env") || !ft_strcmp(token, "unset"))
 		ft_lstadd_back(tokens_lst, ft_lstnew("<COMMAND>", ft_strdup(token)));
 	else if (token[0] == '$')
-		ft_lstadd_back(tokens_lst, ft_lstnew("<VARIABLE>", ft_strdup(token)));
+		ft_lstadd_back(tokens_lst, ft_lstnew("<ENV_VARIABLE>", ft_strdup(token)));
 	else if (token[0] == '\"' || token[0] == '\'')
 		ft_lstadd_back(tokens_lst, ft_lstnew("<WORD>", ft_strdup(token)));
 	else if (token[0] == ' ')
 		ft_lstadd_back(tokens_lst, ft_lstnew("<SPACE>", ft_strdup(token)));
+	else if (token[0] == '-')
+		ft_lstadd_back(tokens_lst, ft_lstnew("<FLAG>", ft_strdup(token)));
 	else
-		ft_lstadd_back(tokens_lst, ft_lstnew("<UNKNOWN>", ft_strdup(token)));
+		ft_lstadd_back(tokens_lst, ft_lstnew("<COMMAND>", ft_strdup(token)));
 }

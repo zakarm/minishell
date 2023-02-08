@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/08 13:16:15 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/08 14:37:08 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,8 @@ UTILS =	./utils/ft_lstnew.c \
 		./utils/ft_lstadd_back.c \
 		./utils/str_functions.c utils/ft_split.c\
 		./utils/ft_strcmp.c \
-		./utils/ft_isalnum.c
+		./utils/ft_isalnum.c \
+		./utils/ft_clear.c \
 
 EXEC =	./execution/echo_exec.c\
 		./execution/pwd_exec.c\
@@ -61,10 +62,14 @@ $(NAME) : $(OBJ)
 	@echo "$(Y)Compiling ..." $< $(W) "to "$@
 
 clean : 
-	$(RM) $(OBJ)
+	@$(RM) $(OBJ)
+	@echo ""
+	@echo "[$(R)Delete Object Files : $(W)$(OBJ)]"
 
 fclean : clean
-	$(RM) $(NAME)
+	@$(RM) $(NAME)
+	@echo ""
+	@echo "[$(R)Delete Executable File : $(W)$(NAME)]"
 
 re : fclean	all
 
