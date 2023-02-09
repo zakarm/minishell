@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/08 13:50:57 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 14:16:16 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,6 @@ int	main(int argc, char **argv, char **env)
 			return (0);
 		ft_tokenizer(&tokens, prompt);
 		print_linked_list(tokens);
+		tokens= NULL;
 	}
 }
