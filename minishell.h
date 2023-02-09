@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/08 18:21:56 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 15:54:26 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_list
 	char			*key;
 	char			*value;
 	struct s_list	*next;
+	struct s_list	*prev;
 }					t_list;
 
 typedef struct s_ast_node
