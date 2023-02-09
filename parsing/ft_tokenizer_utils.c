@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tokenizer_utils.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/08 11:26:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 15:27:53 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,10 @@ char	*ft_special_char(char *str, int *i)
 		buf = ft_strdup("<<");
 	else if (str[*i] && str[*i + 1] && str[*i] == '>' && str[*i + 1] == '>')
 		buf = ft_strdup(">>");
+	else if (str[*i] && str[*i + 1] && str[*i] == '|' && str[*i + 1] == '|')
+		buf = ft_strdup("||");
+	else if (str[*i] && str[*i + 1] && str[*i] == '&' && str[*i + 1] == '&')
+		buf = ft_strdup("&&");
 	if (buf)
 		(*i) = (*i) + 2;
 	else

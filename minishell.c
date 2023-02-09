@@ -3,24 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/08 13:50:57 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 14:55:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void print_linked_list(t_list *head)
+void	print_linked_list(t_list *head)
 {
 	printf("----------------------\n");
-    while (head)
-    {
-		
-        printf("| %s | %s |\n", head -> key, head -> value);
-        head = head -> next;
-    }
+	while (head)
+	{
+		printf("| %10s | %10s |\n", head->key, head->value);
+		head = head->next;
+	}
 	printf("----------------------\n");
 }
 
@@ -49,21 +48,24 @@ char	*ft_prompt(void)
 
 int	main(int argc, char **argv, char **env)
 {
-	char		*prompt;
-	t_list		*env_head;
-	t_list		*tokens;
+	char *prompt;
+	t_list *env_head;
+	t_list *tokens;
 
 	prompt = NULL;
 	(void)argc;
-    (void)argv;
+	(void)argv;
 	signal(SIGINT, sigint_handler);
 	get_env(&env_head, env);
 	while (1337)
 	{
+		
 		prompt = ft_prompt();
 		if (!prompt)
 			return (0);
 		ft_tokenizer(&tokens, prompt);
 		print_linked_list(tokens);
+		// ft_lstclear(&tokens);
+		tokens =NULL;
 	}
 }
