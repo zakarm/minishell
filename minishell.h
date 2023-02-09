@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/09 15:54:26 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 20:38:55 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ typedef struct s_ast_node
 void	sigint_handler(int signum);
 
 
-
+void	ft_expend(t_list *tokens,t_list *env);
 
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);

@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/09 16:16:30 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/09 20:38:35 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,14 @@
 
 void	print_linked_list(t_list *head)
 {
-	printf("----------------------\n");
+	printf("-------------------------------------\n");
 	while (head)
 	{
-		printf("| %10s | %10s |\n", head->key, head->value);
+		printf("| %s%15s | %s%15s |%s\n", Yellow, head->key, Green, head->value,
+				White);
 		head = head->next;
 	}
-	printf("----------------------\n");
+	printf("-------------------------------------\n");
 }
 
 char	*ft_prompt(void)
@@ -39,8 +40,8 @@ char	*ft_prompt(void)
 	dir = ft_strjoin(dir, " ❯ ");
 	dir = ft_strjoin(dir, White);
 	prompt = readline(dir);
-	//prompt allocated
 	add_history(prompt);
+	//prompt allocated
 	free(dir);
 	free(cwd);
 	return (prompt);
@@ -59,11 +60,13 @@ int	main(int argc, char **argv, char **env)
 	get_env(&env_head, env);
 	while (1337)
 	{
-		
 		prompt = ft_prompt();
+
 		if (!prompt)
 			return (0);
 		ft_tokenizer(&tokens, prompt);
 		print_linked_list(tokens);
+		ft_expend(tokens,env_head);
+		ft_lstclear(&tokens);
 	}
 }

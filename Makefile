@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/08 14:37:08 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/09 20:07:30 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,6 +32,7 @@ PARS =	./parsing/env_functions.c \
 		./parsing/ft_tokenizer_utils.c \
 		./parsing/ft_tokenizer.c \
 		./parsing/ft_lexer.c \
+		./parsing/expend.c
 
 SIG =	./signal/ft_signal.c
 SRC = $(UTILS) $(PARS) $(EXEC) $(SIG) minishell.c

@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/09 15:27:53 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/09 19:45:44 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ char	*ft_white_space(char *str, int *i)
 
 	buf = NULL;
 	l = *i;
-	while (str[*i] == ' ' || str[*i] == '\t' || str[*i] == '\n')
+	while (str[*i] == ' ')
 		(*i)++;
 	buf = ft_substr(str, l, (*i) - l);
 	return (buf);
@@ -33,8 +33,8 @@ char	*ft_word(char *str, int *i, char d)
 	buf = NULL;
 	l = *i;
 	(*i)++;
-	if (d == '(')
-		d = ')';
+	// if (d == '(')
+	// 	d = ')';
 	while (str[*i] && str[*i] != d)
 		(*i)++;
 	(*i)++;
@@ -50,13 +50,14 @@ char	*ft_word_(char *str, int *i)
 	buf = NULL;
 	l = *i;
 	(*i)++;
-	while (str[*i] && str[*i] != ' ' && str[*i] != '\t' && str[*i] != '\n'
-		&& str[*i] != '|' && str[*i] != '>' && str[*i] != '$' && str[*i] != '<'
-		&& str[*i] != '\'' && str[*i] != '\"' && str[*i] != '('
-		&& str[*i] != '&')
+	while (str[*i] && str[*i] != ' ' && str[*i] != '|' && str[*i] != '$'
+		&& str[*i] != '>' && str[*i] != '<' && str[*i] != '\''
+		&& str[*i] != '\"')
 		(*i)++;
 	buf = ft_substr(str, l, (*i) - l);
 	return (buf);
+	// && str[*i] != '&'
+	// && str[*i] != '('
 }
 
 char	*ft_special_char(char *str, int *i)
@@ -68,10 +69,6 @@ char	*ft_special_char(char *str, int *i)
 		buf = ft_strdup("<<");
 	else if (str[*i] && str[*i + 1] && str[*i] == '>' && str[*i + 1] == '>')
 		buf = ft_strdup(">>");
-	else if (str[*i] && str[*i + 1] && str[*i] == '|' && str[*i + 1] == '|')
-		buf = ft_strdup("||");
-	else if (str[*i] && str[*i + 1] && str[*i] == '&' && str[*i + 1] == '&')
-		buf = ft_strdup("&&");
 	if (buf)
 		(*i) = (*i) + 2;
 	else
@@ -97,9 +94,9 @@ char	*ft_delimiter(char *str, int *i)
 		buf = ft_word(str, i, str[*i]);
 	else if (str[*i] == '\'')
 		buf = ft_word(str, i, str[*i]);
-	else if (str[*i] == '(')
-		buf = ft_word(str, i, str[*i]);
-	else if (str[*i] == ' ' || str[*i] == '\t' || str[*i] == '\n')
+	// else if (str[*i] == '(')
+	// 	buf = ft_word(str, i, str[*i]);
+	else if (str[*i] == ' ')
 		buf = ft_white_space(str, i);
 	else if (str[*i] == '$')
 		buf = ft_word_(str, i);
