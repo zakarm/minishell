@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 14:31:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/08 14:33:47 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 16:12:57 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,10 @@ void	ft_lstclear(t_list **lst)
 			while (*lst)
 			{
 				swap = (*lst)->next;
+				// if (swap->prev)
+                //     swap->prev->next = swap->next;
+                // if (swap->next)
+                //     swap->next->prev = swap->prev;
                 free((*lst)->key);
                 free((*lst)->value);
 				free(*lst);

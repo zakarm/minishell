@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 11:21:35 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 15:56:59 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 		{
 			ls = ft_lstlast(*lst);
 			ls->next = new;
+			new->prev = ls;
 		}
 	}
 }

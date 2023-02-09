@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:57:58 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 10:57:59 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/09 16:17:15 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,6 @@ t_list	*ft_lstnew(char *key, char *value)
 	p->key = key;
 	p->value = value;
 	p->next = NULL;
+	p->prev = NULL;
 	return (p);
 }
