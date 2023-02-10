@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/10 14:09:02 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/10 21:39:18 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ char	*ft_get_var(char *expend, int *i)
 			(*i)++;
 		str = ft_substr(expend, l, *i - l);
 		ch = ft_strjoin(ch, str);
-		// printf("\nvar :|%s|\n", ch);
+		printf("\nvar :|%s|\n", ch);
 	}
 	free(str);
 	return (ch);
@@ -55,6 +55,7 @@ char	*ft_get_value(t_list *env, char *expend, int *i, int *len)
 {
 	t_list	*list2;
 	char	*var;
+	int m = 0;
 
 	var = NULL;
 	list2 = env;
@@ -68,12 +69,15 @@ char	*ft_get_value(t_list *env, char *expend, int *i, int *len)
 			{
 				free(var);
 				var = list2->value;
+				m= 1;
 				printf("\nvalue : |%s|\n", list2->value);
 				break ;
 			}
 			list2 = list2->next;
 		}
 	}
+	// if(m== 0)
+	// 	var  = ft_strdup("");
 	return (var);
 }
 
@@ -97,7 +101,7 @@ char	*ft_get_char(t_list *env, int i, int k, char *expend)
 		k = i;
 		ch = ft_strjoin(ch, var);
 		len = 0;
-		free(var);
+		// free(var);
 		var = ft_get_value(env, expend, &i, &len);
 		str = ft_substr(expend, k, i - len - k);
 		ch = ft_strjoin(ch, str);
@@ -116,18 +120,20 @@ void	ft_expend(t_list *tokens, t_list *env)
 
 	ch = NULL;
 	list = tokens;
-	while (list)
+	while (tokens)
 	{
-		if (!ft_strcmp(list->key, "<DOUBLE-Q>"))
+		if (!ft_strcmp(tokens->key, "<DOUBLE-Q>"))
 		{
-			expend = list->value;
+			expend = tokens->value;
 			i = 0;
 			k = 0;
 			if (ft_strcmp(expend, ""))
 				ch = ft_get_char(env, i, k, expend);
+			tokens->value = ft_strdup(ch);	
 			printf("value -> %s\n", ch);
 			free(ch);
 		}
-		list = list->next;
+		tokens =tokens->next;
 	}
+	tokens = list;
 }

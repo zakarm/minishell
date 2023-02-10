@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/09 19:45:44 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/10 18:08:04 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ char	*ft_word(char *str, int *i, char d)
 	buf = NULL;
 	l = *i;
 	(*i)++;
-	// if (d == '(')
-	// 	d = ')';
 	while (str[*i] && str[*i] != d)
 		(*i)++;
 	(*i)++;
@@ -56,8 +54,6 @@ char	*ft_word_(char *str, int *i)
 		(*i)++;
 	buf = ft_substr(str, l, (*i) - l);
 	return (buf);
-	// && str[*i] != '&'
-	// && str[*i] != '('
 }
 
 char	*ft_special_char(char *str, int *i)
@@ -94,8 +90,6 @@ char	*ft_delimiter(char *str, int *i)
 		buf = ft_word(str, i, str[*i]);
 	else if (str[*i] == '\'')
 		buf = ft_word(str, i, str[*i]);
-	// else if (str[*i] == '(')
-	// 	buf = ft_word(str, i, str[*i]);
 	else if (str[*i] == ' ')
 		buf = ft_white_space(str, i);
 	else if (str[*i] == '$')

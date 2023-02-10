@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lexer.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/10 16:18:45 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/10 18:00:03 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	ft_lexer(t_list **tokens_lst, char *token)
 	if (!ft_strcmp(token, "<"))
 		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<IN-REDIR>"),
 					ft_strdup(token)));
-	if (!ft_strcmp(token, ">"))
+	else if (!ft_strcmp(token, ">"))
 		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<OUT-REDIR>"),
 					ft_strdup(token)));
 	else if (!ft_strcmp(token, "|"))

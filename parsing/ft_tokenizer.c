@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tokenizer.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:24:04 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/10 15:40:54 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/10 18:49:00 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 static int	ft_isspace(char *s)
 {
-	int i;
+	int	i;
+
 	i = 0;
-	
-	while (s[i] == ' ')
+	while (s[i] && s[i] == ' ')
 		i++;
 	if ((int)ft_strlen(s) == i)
 		return (1);
@@ -30,7 +30,7 @@ void	ft_tokenizer(t_list **tokens, char *str)
 	int		i;
 
 	i = 0;
-    (void)tokens;
+	(void)tokens;
 	if (str)
 	{
 		while (str[i])
@@ -40,10 +40,12 @@ void	ft_tokenizer(t_list **tokens, char *str)
 				s = ft_special_char(str, &i);
 			if (!s)
 				s = ft_delimiter(str, &i);
-			if (ft_isspace(s) && !str[i + 1])
-				return ;
 			if (s)
-                ft_lexer(tokens, s);
+			{
+				if (ft_isspace(s) && !str[i])
+					return ;
+				ft_lexer(tokens, s);
+			}
 			free(s);
 		}
 	}
