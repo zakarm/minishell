@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/09 20:38:55 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/10 16:11:13 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,5 +90,8 @@ void 	ft_lexer(t_list **tokens_lst, char *token);
 
 /* ft_clear.c */
 void	ft_lstclear(t_list **lst);
+
+/* ft_error_checker.c */
+int 	ft_error_checker(t_list *tokens);
 
 #endif
