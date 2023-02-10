@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lexer.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/09 19:42:30 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/10 09:24:36 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,7 @@
 // 	else
 // 		ft_lstadd_back(tokens_lst, ft_lstnew("<COMMAND>", ft_strdup(token)));
 // }
+
 void	ft_lexer(t_list **tokens_lst, char *token)
 {
 	if (!ft_strcmp(token, "<"))

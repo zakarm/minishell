@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/09 20:07:30 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/10 08:56:25 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ UTILS =	./utils/ft_lstnew.c \
 		./utils/str_functions.c utils/ft_split.c\
 		./utils/ft_strcmp.c \
 		./utils/ft_isalnum.c \
-		./utils/ft_clear.c \
+		./utils/ft_lstclear.c \
 
 EXEC =	./execution/echo_exec.c\
 		./execution/pwd_exec.c\
