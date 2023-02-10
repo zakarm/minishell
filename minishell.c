@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/09 20:38:35 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/10 14:05:04 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	print_linked_list(t_list *head)
 	printf("-------------------------------------\n");
 	while (head)
 	{
-		printf("| %s%15s | %s%15s |%s\n", Yellow, head->key, Green, head->value,
+		printf("| %s%15s | %s|%s| |%s\n", Yellow, head->key, Green, head->value,
 				White);
 		head = head->next;
 	}
@@ -56,6 +56,7 @@ int	main(int argc, char **argv, char **env)
 	prompt = NULL;
 	(void)argc;
 	(void)argv;
+	(void)env;
 	signal(SIGINT, sigint_handler);
 	get_env(&env_head, env);
 	while (1337)
@@ -66,7 +67,10 @@ int	main(int argc, char **argv, char **env)
 			return (0);
 		ft_tokenizer(&tokens, prompt);
 		print_linked_list(tokens);
-		ft_expend(tokens,env_head);
+		ft_expend(tokens, env_head);
 		ft_lstclear(&tokens);
+		// ft_lstclear(&env_head);
+		//error free in this linked list 45 leaks
+		system("leaks minishell");
 	}
 }
