@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 19:18:45 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 19:49:38 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,5 +96,8 @@ void				ft_lstclear(t_list **lst);
 
 /* ft_error_checker.c */
 int					ft_error_checker(t_list *tokens);
+
+/* ft_error_checker_utils.c */
+int					ft_double_quotes(char *s);
 
 #endif

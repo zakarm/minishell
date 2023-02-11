@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/11 19:39:11 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/11 19:42:45 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,13 +35,14 @@ PARS =	./parsing/env_functions.c \
 		./parsing/ft_lexer.c \
 		./parsing/expend_.c \
 		./parsing/ft_error_checker.c \
+		./parsing/ft_error_checker_utils.c \
 
 SIG =	./signal/ft_signal.c
 SRC = $(UTILS) $(PARS) $(EXEC) $(SIG) minishell.c
-BSRC = 
+# BSRC = 
 
 OBJ = $(SRC:.c=.o)
-BOBJ = $(BSRC:.c=.o)
+# BOBJ = $(BSRC:.c=.o)
 
 W = $(shell tput -Txterm setaf 7)
 R = $(shell tput -Txterm setaf 1)
