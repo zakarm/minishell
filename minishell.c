@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 16:54:44 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 22:26:36 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	print_linked_list(t_list *head)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", Yellow, head->key, White, Green,
-				head->value, White);
+			head->value, White);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");
