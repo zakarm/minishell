@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   expend_.c                                          :+:      :+:    :+:   */
+/*   expend_double_q.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 19:23:40 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 23:35:53 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ char	*ft_get_value(t_list *env, char *var)
 
 char	*ft_get_string(t_list *env, int *i, char *Q)
 {
-	t_expend expend;
+	t_expend	expend;
 
 	expend.len = 0;
 	expend.s = 0;
@@ -94,11 +94,11 @@ char	*ft_get_string(t_list *env, int *i, char *Q)
 
 void	ft_expend(t_list *tokens, t_list *env)
 {
-	t_list *head;
-	char *str;
-	char *Q;
-	int i;
-	
+	t_list	*head;
+	char	*str;
+	char	*temp;
+	int		i;
+
 	str = NULL;
 	head = tokens;
 	while (tokens)
@@ -109,9 +109,9 @@ void	ft_expend(t_list *tokens, t_list *env)
 					"\"\""))
 			{
 				i = 0;
-				Q = tokens->value;
-				str =ft_get_string(env,&i,Q);
-				free(Q);
+				temp = tokens->value;
+				str = ft_get_string(env, &i, temp);
+				free(temp);
 				tokens->value = str;
 			}
 		}

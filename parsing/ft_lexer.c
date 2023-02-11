@@ -3,48 +3,42 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lexer.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 22:25:20 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 23:12:21 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+void	ft_add_in_list(t_list **tokens_lst, char *token, char *key)
+{
+	ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup(key), ft_strdup(token)));
+}
+
 void	ft_lexer(t_list **tokens_lst, char *token)
 {
 	if (!ft_strcmp(token, "<"))
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<IN-REDIR>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<IN-REDIR>");
 	else if (!ft_strcmp(token, ">"))
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<OUT-REDIR>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<OUT-REDIR>");
 	else if (!ft_strcmp(token, "|"))
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<PIPE>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<PIPE>");
 	else if (!ft_strcmp(token, "<<"))
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<HERDOC>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<HERDOC>");
 	else if (!ft_strcmp(token, ">>"))
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<APPEND>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<APPEND>");
 	else if (token[0] == '$')
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<VARIABLE>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<VARIABLE>");
 	else if (token[0] == '\"')
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<DOUBLE-Q>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<DOUBLE-Q>");
 	else if (token[0] == '\'')
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<SINGLE-Q>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<SINGLE-Q>");
 	else if (token[0] == ' ')
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<SPACE>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<SPACE>");
 	else if (token[0] == '-')
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<FLAG>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<FLAG>");
 	else
-		ft_lstadd_back(tokens_lst, ft_lstnew(ft_strdup("<COMMAND>"),
-				ft_strdup(token)));
+		ft_add_in_list(tokens_lst, token, "<COMMAND>");
 }

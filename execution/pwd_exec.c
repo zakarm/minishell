@@ -3,24 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   pwd_exec.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:39 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 11:21:40 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 23:33:48 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void pwd_exec()
+void	pwd_exec(void)
 {
-    char *buffer;
-    buffer = getcwd(NULL, 0);
-    if (!buffer)
-    {
-        printf("Permission denied");
-        return ;
-    }
-    printf("%s\n", buffer);
-    free(buffer);
+	char	*buffer;
+
+	buffer = getcwd(NULL, 0);
+	if (!buffer)
+	{
+		printf("Permission denied");
+		return ;
+	}
+	printf("%s\n", buffer);
+	free(buffer);
 }

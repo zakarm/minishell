@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/10 18:08:04 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 23:36:37 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ char	*ft_special_char(char *str, int *i)
 
 char	*ft_delimiter(char *str, int *i)
 {
-	char *buf;
+	char	*buf;
 
 	buf = NULL;
 	if (str[*i] == '\"')

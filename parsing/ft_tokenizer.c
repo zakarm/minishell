@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tokenizer.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:24:04 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 16:51:02 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 23:28:13 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static int	ft_isspace(char *s)
+int	ft_isspace(char *s)
 {
 	int	i;
 
@@ -24,7 +24,7 @@ static int	ft_isspace(char *s)
 	return (0);
 }
 
-void	ft_tokenizer(t_list **tokens, char *str)
+int	ft_tokenizer(t_list **tokens, char *str)
 {
 	char	*s;
 	int		i;
@@ -43,13 +43,11 @@ void	ft_tokenizer(t_list **tokens, char *str)
 			if (s)
 			{
 				if (ft_isspace(s) && !str[i])
-				{
-					free(s);
-					return ;
-				}
+					return (free(s), 0);
 				ft_lexer(tokens, s);
 			}
 			free(s);
 		}
 	}
+	return (0);
 }
