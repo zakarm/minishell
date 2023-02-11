@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 16:14:36 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 19:23:40 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ char	*ft_get_var(char *str, int *i, int *s, int *len)
 		var = ft_substr(str, *s - 1, *i - *s + 1);
 		*len = *i - *s + 1;
 	}
-	printf("var: |%s| \n", var);
 	return (var);
 }
 
@@ -64,46 +63,56 @@ char	*ft_get_value(t_list *env, char *var)
 	return (value);
 }
 
+char	*ft_get_string(t_list *env, int *i, char *Q)
+{
+	t_expend expend;
+
+	expend.len = 0;
+	expend.s = 0;
+	expend.var = NULL;
+	expend.value = NULL;
+	expend.ptr = NULL;
+	expend.e_res = NULL;
+	expend.e_res = ft_strdup("");
+	expend.var = ft_get_var(Q, i, &expend.s, &expend.len);
+	expend.ptr = ft_substr(Q, 0, expend.s - 1);
+	expend.e_res = ft_strjoin(expend.e_res, expend.ptr);
+	free(expend.ptr);
+	while (expend.var)
+	{
+		expend.k = *i;
+		expend.value = ft_get_value(env, expend.var);
+		expend.e_res = ft_strjoin(expend.e_res, expend.value);
+		free(expend.value);
+		expend.var = ft_get_var(Q, i, &expend.s, &expend.len);
+		expend.ptr = ft_substr(Q, expend.k, *i - expend.k - expend.len);
+		expend.e_res = ft_strjoin(expend.e_res, expend.ptr);
+		free(expend.ptr);
+	}
+	return (expend.e_res);
+}
+
 void	ft_expend(t_list *tokens, t_list *env)
 {
 	t_list *head;
+	char *str;
+	char *Q;
+	int i;
+	
+	str = NULL;
 	head = tokens;
-	char *var = NULL;
-	char *value = NULL;
-	char *str = NULL;
-	char *ptr = NULL;
-	(void)env;
 	while (tokens)
 	{
 		if (!ft_strcmp(tokens->key, "<DOUBLE-Q>"))
 		{
-			int i = 0;
-			int s = 0;
-			int len = 0;
 			if (ft_strcmp(tokens->value, "\"") && ft_strcmp(tokens->value,
 					"\"\""))
 			{
-				char *Q = tokens->value;
-				str = NULL;
-				if (!str)
-					str = ft_strdup("");
-				var = ft_get_var(Q, &i, &s, &len);
-				ptr = ft_substr(Q, 0, s - 1);
-				str = ft_strjoin(str, ptr);
-				free(ptr);
-				while (var)
-				{
-					int k = i;
-					value = ft_get_value(env, var);
-					str = ft_strjoin(str, value);
-					free(value);
-					var = ft_get_var(Q, &i, &s, &len);
-					ptr = ft_substr(Q, k, i - k - len);
-					str = ft_strjoin(str, ptr);
-					free(ptr);
-				}
-				tokens->value = str;
+				i = 0;
+				Q = tokens->value;
+				str =ft_get_string(env,&i,Q);
 				free(Q);
+				tokens->value = str;
 			}
 		}
 		tokens = tokens->next;
