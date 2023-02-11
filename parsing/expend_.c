@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 13:48:47 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 16:14:36 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	ft_expend(t_list *tokens, t_list *env)
 	head = tokens;
 	char *var = NULL;
 	char *value = NULL;
-	char *str = ft_strdup("");
+	char *str = NULL;
 	char *ptr = NULL;
 	(void)env;
 	while (tokens)
@@ -80,24 +80,31 @@ void	ft_expend(t_list *tokens, t_list *env)
 			int i = 0;
 			int s = 0;
 			int len = 0;
-			char *Q = tokens->value;
-			var = ft_get_var(Q, &i, &s, &len);
-			ptr = ft_substr(Q, 0, s - 1);
-			str = ft_strjoin(str, ptr);
-			free(ptr);
-			while (var)
+			if (ft_strcmp(tokens->value, "\"") && ft_strcmp(tokens->value,
+					"\"\""))
 			{
-				int k = i;
-				value = ft_get_value(env, var);
-				str = ft_strjoin(str, value);
-				free(value);
+				char *Q = tokens->value;
+				str = NULL;
+				if (!str)
+					str = ft_strdup("");
 				var = ft_get_var(Q, &i, &s, &len);
-				ptr = ft_substr(Q, k, i - k - len);
+				ptr = ft_substr(Q, 0, s - 1);
 				str = ft_strjoin(str, ptr);
 				free(ptr);
+				while (var)
+				{
+					int k = i;
+					value = ft_get_value(env, var);
+					str = ft_strjoin(str, value);
+					free(value);
+					var = ft_get_var(Q, &i, &s, &len);
+					ptr = ft_substr(Q, k, i - k - len);
+					str = ft_strjoin(str, ptr);
+					free(ptr);
+				}
+				tokens->value = str;
+				free(Q);
 			}
-			free(Q);
-			tokens->value = str;
 		}
 		tokens = tokens->next;
 	}

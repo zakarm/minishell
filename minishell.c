@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 15:14:38 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 16:06:45 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,6 @@ int	main(int argc, char **argv, char **env)
 		add_history(prompt);
 		if (!prompt)
 			return (0);
-		if (!*prompt)
-			continue ;
 		ft_tokenizer(&tokens, prompt);
 		if (ft_error_checker(tokens))
 		{
@@ -75,7 +73,6 @@ int	main(int argc, char **argv, char **env)
 			print_linked_list(tokens);
 		}
 		ft_lstclear(&tokens);
-
 		//error free in this linked list 45 leaks
 		// free(prompt);
 		system("leaks minishell");
