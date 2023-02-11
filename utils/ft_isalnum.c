@@ -6,15 +6,14 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 12:31:45 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/08 12:33:30 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 22:24:02 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int ft_isalnum(int c)
+int	ft_isalnum(int c)
 {
-    return ((c >= '0' && c <= '9')
-            || (c >= 'a' && c <= 'z')
-            || (c >= 'A' && c <= 'Z'));
+	return ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A'
+			&& c <= 'Z'));
 }

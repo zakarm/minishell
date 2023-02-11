@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 22:00:32 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 22:11:40 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,5 +100,13 @@ int					ft_error_checker(t_list *tokens);
 /* ft_error_checker_utils.c */
 int					ft_double_quotes(char *s);
 int					ft_single_quotes(char *s);
+void				error_printer(char *data);
+void				space_test(t_list **next, t_list **prev);
 
+/* ft_error_checker_utils_2.c */
+int					redir_in_error(t_list *next, t_list *prev);
+int					redir_out_error(t_list *next, t_list *prev);
+int					pipe_error(t_list *next, t_list *prev);
+int					herdoc_error(t_list *next, t_list *prev);
+int					append_error(t_list *next, t_list *prev);
 #endif

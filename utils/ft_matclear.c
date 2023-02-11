@@ -6,21 +6,21 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 14:32:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 14:33:54 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 22:20:34 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void ft_matclear(char **s)
+void	ft_matclear(char **s)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (s[i])
-    {
-        free(s[i]);
-        i++;
-    }
-    free(s);
+	i = 0;
+	while (s[i])
+	{
+		free(s[i]);
+		i++;
+	}
+	free(s);
 }

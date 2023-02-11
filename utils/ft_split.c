@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:57:41 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 18:26:52 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 22:23:16 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,9 +85,9 @@ static char	*ft_splitmot(char **pp, char *str, char c)
 //split word by word and copy them in pp
 char	**ft_split(char const *s, char c)
 {
-	char **pp;
-	int i;
-	int index;
+	char	**pp;
+	int		i;
+	int		index;
 
 	index = 0;
 	i = 0;
