@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 19:49:38 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 22:00:32 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,5 +99,6 @@ int					ft_error_checker(t_list *tokens);
 
 /* ft_error_checker_utils.c */
 int					ft_double_quotes(char *s);
+int					ft_single_quotes(char *s);
 
 #endif

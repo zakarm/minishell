@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 19:42:08 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 19:52:57 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 21:59:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,24 @@ int ft_double_quotes(char *s)
 	while (s[i])
 	{
 		if (s[i] == '\"')
+			count++;
+		i++;
+	}
+	if (count == 2)
+		return (1);
+	return (0);
+}
+
+int ft_single_quotes(char *s)
+{
+	int i;
+	int count;
+
+	i = 0;
+	count = 0;
+	while (s[i])
+	{
+		if (s[i] == '\'')
 			count++;
 		i++;
 	}
