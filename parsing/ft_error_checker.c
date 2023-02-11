@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 19:51:10 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 21:58:30 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@ static void error_printer(char *data)
 		printf("minishell: syntax error near unexpected token `<`\n");
 	else if (!ft_strcmp(data,"<OUT-REDIR>"))
 		printf("minishell: syntax error near unexpected token `>`\n");
+	else if (!ft_strcmp(data,"<DOUBLE-Q>"))
+		printf("minishell: syntax error double quotes\n");
+		
 }
 
 static void space_test(t_list **next, t_list **prev)
@@ -203,7 +206,11 @@ int	ft_error_checker(t_list *tokens)
 		if (!ft_strcmp(lst->key, "<DOUBLE-Q>"))
 		{
 			if (!ft_double_quotes(lst->value))
+			{
+				error_printer(lst->key);
 				return (0);
+			}
+				
 		}
 		lst = lst->next;
 	}
