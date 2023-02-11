@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 16:48:17 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 16:54:44 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	main(int argc, char **argv, char **env)
 		ft_lstclear(&tokens);
 		//error free in this linked list 45 leaks
 		free(prompt);
-		system("leaks minishell");
+		//system("leaks minishell");
 	}
 	ft_lstclear(&env_head);
 }
