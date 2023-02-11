@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   exit_exec.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/07 12:18:13 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 23:32:52 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void exit_exec()
+void	exit_exec(void)
 {
-    exit(EXIT_SUCCESS);
+	exit(EXIT_SUCCESS);
 }

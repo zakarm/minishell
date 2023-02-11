@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 22:11:40 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 23:39:21 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,14 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-# define Black "\033[0;30m"
-# define Red "\033[0;31m"
-# define Green "\033[0;32m"
-# define Yellow "\033[0;33m"
-# define Blue "\033[0;34m"
-# define Purple "\033[0;35m"
-# define Cyan "\033[0;36m"
-# define White "\033[0;37m"
+# define BLACK "\033[0;30m"
+# define RED "\033[0;31m"
+# define GREEN "\033[0;32m"
+# define YELLOW "\033[0;33m"
+# define BLUE "\033[0;34m"
+# define PURPLE "\033[0;35m"
+# define CYAN "\033[0;36m"
+# define WHITE "\033[0;37m"
 
 //--------------------------UTILS--------------------------
 /*linked list struct*/
@@ -38,6 +38,7 @@ typedef struct s_list
 	struct s_list	*prev;
 }					t_list;
 
+/*expend struct*/
 typedef struct s_expend
 {
 	char			*var;
@@ -48,10 +49,6 @@ typedef struct s_expend
 	int				k;
 	int				len;
 }					t_expend;
-
-void				sigint_handler(int signum);
-
-void				ft_expend(t_list *tokens, t_list *env);
 
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);
@@ -66,7 +63,8 @@ char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_isalnum(int c);
 void				ft_matclear(char **s);
-
+/* ft_clear.c */
+void				ft_lstclear(t_list **lst);
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
 void				pwd_exec(void);
@@ -75,11 +73,37 @@ void				exit_exec(void);
 //--------------------------PARS--------------------------
 /* env_functions.c */
 void				get_env(t_list **head, char **env);
-char				*get_value_by_key(t_list *env, char *str);
-void				set_value(t_list **env, t_list *new);
 
-/* ft_tokenizer.c */
-void				ft_tokenizer(t_list **tokens, char *str);
+/* expend_double_q.c */
+int					ft_issymbol(char c);
+char				*ft_get_var(char *str, int *i, int *s, int *len);
+char				*ft_get_value(t_list *env, char *var);
+char				*ft_get_string(t_list *env, int *i, char *Q);
+void				ft_expend(t_list *tokens, t_list *env);
+
+/* expend_double_q.c */
+char				*ft_get_var_value(t_list *env, char *var);
+void				ft_expend_var(t_list *tokens, t_list *env);
+
+/* ft_error_checker_utils_2.c */
+int					redir_in_error(t_list *next, t_list *prev);
+int					redir_out_error(t_list *next, t_list *prev);
+int					pipe_error(t_list *next, t_list *prev);
+int					herdoc_error(t_list *next, t_list *prev);
+int					append_error(t_list *next, t_list *prev);
+
+/* ft_error_checker_utils.c */
+int					ft_double_quotes(char *s);
+int					ft_single_quotes(char *s);
+void				error_printer(char *data);
+void				space_test(t_list **next, t_list **prev);
+
+/* ft_error_checker.c */
+int					ft_error_checker(t_list *tokens);
+
+/* ft_lexer.c */
+void				ft_add_in_list(t_list **tokens_lst, char *token, char *key);
+void				ft_lexer(t_list **tokens_lst, char *token);
 
 /* ft_tokenizer_utils.c */
 char				*ft_white_space(char *str, int *i);
@@ -88,25 +112,11 @@ char				*ft_word_(char *str, int *i);
 char				*ft_special_char(char *str, int *i);
 char				*ft_delimiter(char *str, int *i);
 
-/* ft_lexer.c */
-void				ft_lexer(t_list **tokens_lst, char *token);
+/* ft_tokenizer.c */
+int					ft_isspace(char *s);
+int					ft_tokenizer(t_list **tokens, char *str);
 
-/* ft_clear.c */
-void				ft_lstclear(t_list **lst);
+//---------------------------SIGNAL----------------------------
+void				sigint_handler(int signum);
 
-/* ft_error_checker.c */
-int					ft_error_checker(t_list *tokens);
-
-/* ft_error_checker_utils.c */
-int					ft_double_quotes(char *s);
-int					ft_single_quotes(char *s);
-void				error_printer(char *data);
-void				space_test(t_list **next, t_list **prev);
-
-/* ft_error_checker_utils_2.c */
-int					redir_in_error(t_list *next, t_list *prev);
-int					redir_out_error(t_list *next, t_list *prev);
-int					pipe_error(t_list *next, t_list *prev);
-int					herdoc_error(t_list *next, t_list *prev);
-int					append_error(t_list *next, t_list *prev);
 #endif
