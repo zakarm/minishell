@@ -6,11 +6,21 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 16:41:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 18:53:21 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
+static void error_printer(char *data)
+{
+	if (!ft_strcmp(data,"<APPEND>"))
+		printf("minishell: syntax error near unexpected token `>>`\n");
+	else if (!ft_strcmp(data,"<HERDOC>"))
+		printf("minishell: syntax error near unexpected token `<<`\n");
+	else if (!ft_strcmp(data,"<PIPE>"))
+		printf("minishell: syntax error near unexpected token `|`\n");
+}
 
 static void space_test(t_list **next, t_list **prev)
 {
@@ -30,25 +40,23 @@ static int	redir_in_error(t_list *next, t_list *prev)
 {
 	
 	if (!next && !prev)
-		return (printf("bash: syntax error near unexpected token `newline`\n"),
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
 			0);
 	space_test(&next, &prev);
 	if (!next)
-		return (printf("bash: syntax error near unexpected token `newline`\n"),
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
 			0);
 	if (next)
 	{
-		if (ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
+		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
 				"<HERDOC>"))
-			return (printf("bash: syntax error near unexpected token `newline`\n"),
-				0);
+			return (error_printer(next->key),0);
 	}
 	if (prev)
 	{
 		if (!ft_strcmp(prev->key, "<APPEND>") || !ft_strcmp(prev->key,
 				"<HERDOC>"))
-			return (printf("bash: syntax error near unexpected token `newline`\n"),
-				0);
+			return (error_printer(prev->key),0);
 	}
 	return (1);
 }
@@ -57,55 +65,77 @@ static int	redir_out_error(t_list *next, t_list *prev)
 {
 	
 	if (!next && !prev)
-		return (printf("bash: syntax error near unexpected token `newline`\n"),
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
 			0);
 	space_test(&next, &prev);
 	if (!next)
-		return (printf("bash: syntax error near unexpected token `newline`\n"),
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
 			0);
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
 				"<HERDOC>"))
-			return (printf("bash: syntax error near unexpected token `newline`\n"),
-				0);
+			return (error_printer(next->key),0);
 	}
 	if (prev)
 	{
 		if (!ft_strcmp(prev->key, "<APPEND>") || !ft_strcmp(prev->key,
 				"<HERDOC>"))
-			return (printf("bash: syntax error near unexpected token `newline`\n"),
-				0);
+			return (error_printer(prev->key),0);
 	}
 	return (1);
 }
 
-// static int	pipe_error(t_list *next, t_list *prev)
-// {
+static int	pipe_error(t_list *next, t_list *prev)
+{
 	
-// 	if (!next && !prev)
-// 		return (printf("bash: syntax error near unexpected token `newline`\n"),
-// 			0);
-// 	space_test(&next, &prev);
-// 	if (!next)
-// 		return (printf("bash: syntax error near unexpected token `newline`\n"),
-// 			0);
-// 	if (next)
-// 	{
-// 		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
-// 				"<HERDOC>"))
-// 			return (printf("bash: syntax error near unexpected token `newline`\n"),
-// 				0);
-// 	}
-// 	if (prev)
-// 	{
-// 		if (!ft_strcmp(prev->key, "<APPEND>") || !ft_strcmp(prev->key,
-// 				"<HERDOC>"))
-// 			return (printf("bash: syntax error near unexpected token `newline`\n"),
-// 				0);
-// 	}
-// 	return (1);
-// }
+	if (!next && !prev)
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
+			0);
+	space_test(&next, &prev);
+	if (!next)
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
+			0);
+	if (next)
+	{
+		if (!ft_strcmp(next->key, "<PIPE>") || !ft_strcmp(next->key,
+				"<PIPE>"))
+			return (error_printer(next->key),0);
+	}
+	if (prev)
+	{
+		if (!ft_strcmp(prev->key, "<PIPE>") || !ft_strcmp(prev->key,
+				"<PIPE>"))
+			return (error_printer(prev->key),0);
+	}
+	return (1);
+}
+
+static int	herdoc_error(t_list *next, t_list *prev)
+{
+	
+	if (!next && !prev)
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
+			0);
+	space_test(&next, &prev);
+	if (!next)
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
+			0);
+	if (next)
+	{
+		if (!ft_strcmp(next->key, "<IN-REDIR>") || !ft_strcmp(next->key,
+				"<OUT-REDIR>"))
+			return (error_printer(next->key),0);
+	}
+	if (prev)
+	{
+		if (!ft_strcmp(prev->key, "<IN-REDIR>") || !ft_strcmp(prev->key,
+				"<OUT-REDIR>"))
+			return (error_printer(prev->key),0);
+	}
+	return (1);
+}
+
 
 int	ft_error_checker(t_list *tokens)
 {
@@ -124,6 +154,16 @@ int	ft_error_checker(t_list *tokens)
 		if (!ft_strcmp(lst->key, "<OUT-REDIR>"))
 		{
 			if (!redir_out_error(lst->next, lst->prev))
+				return (0);
+		}
+		if (!ft_strcmp(lst->key, "<PIPE>"))
+		{
+			if (!pipe_error(lst->next, lst->prev))
+				return (0);
+		}
+		if (!ft_strcmp(lst->key, "<HERDOC>"))
+		{
+			if (!herdoc_error(lst->next, lst->prev))
 				return (0);
 		}
 		lst = lst->next;
