@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 18:53:21 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 19:37:03 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,10 @@ static void error_printer(char *data)
 		printf("minishell: syntax error near unexpected token `<<`\n");
 	else if (!ft_strcmp(data,"<PIPE>"))
 		printf("minishell: syntax error near unexpected token `|`\n");
+	else if (!ft_strcmp(data,"<IN-REDIR>"))
+		printf("minishell: syntax error near unexpected token `<`\n");
+	else if (!ft_strcmp(data,"<OUT-REDIR>"))
+		printf("minishell: syntax error near unexpected token `>`\n");
 }
 
 static void space_test(t_list **next, t_list **prev)
@@ -136,6 +140,31 @@ static int	herdoc_error(t_list *next, t_list *prev)
 	return (1);
 }
 
+static int	append_error(t_list *next, t_list *prev)
+{
+	
+	if (!next && !prev)
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
+			0);
+	space_test(&next, &prev);
+	if (!next)
+		return (printf("minishell: syntax error near unexpected token `newline`\n"),
+			0);
+	if (next)
+	{
+		if (!ft_strcmp(next->key, "<IN-REDIR>") || !ft_strcmp(next->key,
+				"<OUT-REDIR>"))
+			return (error_printer(next->key),0);
+	}
+	if (prev)
+	{
+		if (!ft_strcmp(prev->key, "<IN-REDIR>") || !ft_strcmp(prev->key,
+				"<OUT-REDIR>"))
+			return (error_printer(prev->key),0);
+	}
+	return (1);
+}
+
 
 int	ft_error_checker(t_list *tokens)
 {
@@ -164,6 +193,11 @@ int	ft_error_checker(t_list *tokens)
 		if (!ft_strcmp(lst->key, "<HERDOC>"))
 		{
 			if (!herdoc_error(lst->next, lst->prev))
+				return (0);
+		}
+		if (!ft_strcmp(lst->key, "<APPEND>"))
+		{
+			if (!append_error(lst->next, lst->prev))
 				return (0);
 		}
 		lst = lst->next;
