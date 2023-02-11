@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tokenizer.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:24:04 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/10 18:49:00 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 16:51:02 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,13 @@ void	ft_tokenizer(t_list **tokens, char *str)
 			if (s)
 			{
 				if (ft_isspace(s) && !str[i])
+				{
+					free(s);
 					return ;
+				}
 				ft_lexer(tokens, s);
 			}
 			free(s);
 		}
 	}
-	free(str);
 }
