@@ -3,29 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 15:34:32 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/11 19:18:45 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
+
 # include <stdio.h>
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <stdlib.h>
 # include <unistd.h>
 
-# define Black	"\033[0;30m"
-# define Red	"\033[0;31m"
-# define Green	"\033[0;32m"
-# define Yellow	"\033[0;33m"
-# define Blue	"\033[0;34m"
-# define Purple	"\033[0;35m"
-# define Cyan	"\033[0;36m"
-# define White	"\033[0;37m"
+# define Black "\033[0;30m"
+# define Red "\033[0;31m"
+# define Green "\033[0;32m"
+# define Yellow "\033[0;33m"
+# define Blue "\033[0;34m"
+# define Purple "\033[0;35m"
+# define Cyan "\033[0;36m"
+# define White "\033[0;37m"
 
 //--------------------------UTILS--------------------------
 /*linked list struct*/
@@ -37,19 +38,20 @@ typedef struct s_list
 	struct s_list	*prev;
 }					t_list;
 
-typedef struct s_ast_node
+typedef struct s_expend
 {
-	char *key;
-	char *value;
-	struct s_ast_node *right;
-	struct s_ast_node *left;
-}					t_ast_node;
+	char			*var;
+	char			*value;
+	char			*ptr;
+	char			*e_res;
+	int				s;
+	int				k;
+	int				len;
+}					t_expend;
 
+void				sigint_handler(int signum);
 
-void	sigint_handler(int signum);
-
-
-void	ft_expend(t_list *tokens,t_list *env);
+void				ft_expend(t_list *tokens, t_list *env);
 
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);
@@ -63,7 +65,7 @@ char				*ft_substr(char const *s, unsigned int start, size_t len);
 char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_isalnum(int c);
-void 				ft_matclear(char **s);
+void				ft_matclear(char **s);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
@@ -77,22 +79,22 @@ char				*get_value_by_key(t_list *env, char *str);
 void				set_value(t_list **env, t_list *new);
 
 /* ft_tokenizer.c */
-void	ft_tokenizer(t_list **tokens, char *str);
+void				ft_tokenizer(t_list **tokens, char *str);
 
 /* ft_tokenizer_utils.c */
-char	*ft_white_space(char *str, int *i);
-char	*ft_word(char *str, int *i, char d);
-char	*ft_word_(char *str, int *i);
-char	*ft_special_char(char *str, int *i);
-char	*ft_delimiter(char *str, int *i);
+char				*ft_white_space(char *str, int *i);
+char				*ft_word(char *str, int *i, char d);
+char				*ft_word_(char *str, int *i);
+char				*ft_special_char(char *str, int *i);
+char				*ft_delimiter(char *str, int *i);
 
 /* ft_lexer.c */
-void 	ft_lexer(t_list **tokens_lst, char *token);
+void				ft_lexer(t_list **tokens_lst, char *token);
 
 /* ft_clear.c */
-void	ft_lstclear(t_list **lst);
+void				ft_lstclear(t_list **lst);
 
 /* ft_error_checker.c */
-int 	ft_error_checker(t_list *tokens);
+int					ft_error_checker(t_list *tokens);
 
 #endif
