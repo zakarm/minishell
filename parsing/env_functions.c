@@ -3,28 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   env_functions.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:57:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/10 23:04:16 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 15:02:09 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-
-// static char	*ft_free(char **tab)
-// {
-// 	int	i;
-
-// 	i = 0;
-// 	while (tab[i])
-// 	{
-// 		free(tab[i]);
-// 		i++;
-// 	}
-// 	free(tab);
-// 	return (NULL);
-// }
 
 void	get_env(t_list **head, char **env)
 {
@@ -35,7 +21,8 @@ void	get_env(t_list **head, char **env)
 	while (env[i])
 	{
 		splited = ft_split(env[i], '=');
-		ft_lstadd_back(head, ft_lstnew(splited[0], splited[1]));
+		ft_lstadd_back(head, ft_lstnew(ft_strdup(splited[0]), ft_strdup(splited[1])));
+		ft_matclear(splited);
 		i++;
 	}
 }

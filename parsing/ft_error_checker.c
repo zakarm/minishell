@@ -3,20 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   ft_error_checker.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/10 18:48:40 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/11 15:04:21 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+static void space_test(t_list **next, t_list **prev)
+{
+	if (*next)
+	{
+		if (!ft_strcmp((*next)->key, "<SPACE>"))
+			*next = (*next)->next;
+	}
+	if (*prev)
+	{
+		if (!ft_strcmp((*prev)->key, "<SPACE>"))
+			*prev = (*prev)->prev;
+	}
+}
+
 static int	redir_in_error(t_list *next, t_list *prev)
 {
+	
 	if (!next && !prev)
 		return (printf("bash: syntax error near unexpected token `newline`\n"),
 			0);
+	space_test(&next, &prev);
 	if (!next)
 		return (printf("bash: syntax error near unexpected token `newline`\n"),
 			0);
@@ -39,7 +55,12 @@ static int	redir_in_error(t_list *next, t_list *prev)
 
 static int	redir_out_error(t_list *next, t_list *prev)
 {
+	
 	if (!next && !prev)
+		return (printf("bash: syntax error near unexpected token `newline`\n"),
+			0);
+	space_test(&next, &prev);
+	if (!next)
 		return (printf("bash: syntax error near unexpected token `newline`\n"),
 			0);
 	if (next)

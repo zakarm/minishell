@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/10 21:53:29 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/11 15:38:32 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,6 +23,7 @@ UTILS =	./utils/ft_lstnew.c \
 		./utils/ft_strcmp.c \
 		./utils/ft_isalnum.c \
 		./utils/ft_lstclear.c \
+		./utils/ft_matclear.c \
 
 EXEC =	./execution/echo_exec.c\
 		./execution/pwd_exec.c\
@@ -49,7 +50,7 @@ Y = $(shell tput -Txterm setaf 3)
 all : $(NAME)
 
 $(NAME) : $(OBJ)
-	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline
+	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L /Users/zmrabet/.brew/opt/readline/lib
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
 	@echo ""
 	@echo "███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
@@ -60,8 +61,8 @@ $(NAME) : $(OBJ)
 	@echo "$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)"     
 
 %.o : %.c
-	@$(CC) $(CFLAGS) -c $< -o $@ 
-	@echo "$(Y)Compiling ..." $< $(W) "to "$@
+	@$(CC) $(CFLAGS) -I /Users/zmrabet/.brew/opt/readline/include  -c $< -o $@ 
+	@echo "$(Y)Compiling ..." $< $(W) "to "$@ 
 
 clean : 
 	@$(RM) $(OBJ)
