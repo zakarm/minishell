@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/11 17:37:25 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/11 19:39:11 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,8 +49,10 @@ Y = $(shell tput -Txterm setaf 3)
 
 all : $(NAME)
 
+
+
 $(NAME) : $(OBJ)
-	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L /goinfre/ael-mouz/.brew/opt/readline/lib
+	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L /Users/zmrabet/.brew/opt/readline/lib
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
 	@echo ""
 	@echo "███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
@@ -60,8 +62,12 @@ $(NAME) : $(OBJ)
 	@echo "██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)"
 	@echo "$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)"
 
+%.o : %.c
+	@$(CC) $(CFLAGS) -I /Users/zmrabet/.brew/opt/readline/include  -c $< -o $@ 
+	@echo "$(Y)Compiling ..." $< $(W) "to "$@ 
+
 # $(NAME) : $(OBJ)
-# 	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L /Users/zmrabet/.brew/opt/readline/lib
+# 	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L /goinfre/ael-mouz/.brew/opt/readline/lib
 # 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
 # 	@echo ""
 # 	@echo "███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
@@ -70,13 +76,9 @@ $(NAME) : $(OBJ)
 # 	@echo "██$(R)║╚$(W)██$(R)╔╝$(W)██$(R)║$(W)██$(R)║$(W)██$(R)║╚$(W)██$(R)╗$(W)██$(R)║$(W)██$(R)║╚════$(W)██$(R)║$(W)██$(R)╔══$(W)██$(R)║$(W)██$(R)╔══╝  $(W)██$(R)║     $(W)██$(R)║$(W)"
 # 	@echo "██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)"
 # 	@echo "$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)"
-
-%.o : %.c
-	@$(CC) $(CFLAGS) -I /goinfre/ael-mouz/.brew/opt/readline/include  -c $< -o $@
-	@echo "$(Y)Compiling ..." $< $(W) "to "$@ 
-
+	
 # %.o : %.c
-# 	@$(CC) $(CFLAGS) -I /Users/zmrabet/.brew/opt/readline/include  -c $< -o $@ 
+# 	@$(CC) $(CFLAGS) -I /goinfre/ael-mouz/.brew/opt/readline/include  -c $< -o $@
 # 	@echo "$(Y)Compiling ..." $< $(W) "to "$@ 
 
 clean : 
