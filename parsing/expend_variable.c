@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 23:40:55 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/12 16:05:40 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,20 +34,17 @@ char	*ft_get_var_value(t_list *env, char *var)
 void	ft_expend_var(t_list *tokens, t_list *env)
 {
 	t_list	*list;
-	char	*expend;
 	char	*value;
 	char	**tab;
 	int		i;
 
-	expend = NULL;
 	value = NULL;
 	list = tokens;
 	while (list)
 	{
 		if (!ft_strcmp(list->key, "<VARIABLE>"))
 		{
-			expend = list->value;
-			value = ft_get_var_value(env, expend);
+			value = ft_get_var_value(env, list->value);
 			tab = NULL;
 			tab = ft_split(value, ' ');
 			free(value);
