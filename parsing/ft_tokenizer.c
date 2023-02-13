@@ -3,14 +3,59 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tokenizer.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:24:04 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/13 14:34:34 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/13 20:50:56 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
+char	*ft_special_char(char *str, int *i)
+{
+	char	*buf;
+
+	buf = NULL;
+	if (str[*i] && str[*i + 1] && str[*i] == '<' && str[*i + 1] == '<')
+		buf = ft_strdup("<<");
+	else if (str[*i] && str[*i + 1] && str[*i] == '>' && str[*i + 1] == '>')
+		buf = ft_strdup(">>");
+	if (buf)
+		(*i) = (*i) + 2;
+	else
+	{
+		if (str[*i] == '>')
+			buf = ft_strdup(">");
+		else if (str[*i] == '|')
+			buf = ft_strdup("|");
+		else if (str[*i] == '<')
+			buf = ft_strdup("<");
+		if (buf)
+			(*i)++;
+	}
+	return (buf);
+}
+
+char	*ft_delimiter(char *str, int *i)
+{
+	char	*buf;
+
+	buf = NULL;
+	if (str[*i] == '\"')
+		buf = ft_word(str, i, str[*i]);
+	else if (str[*i] == '\'')
+		buf = ft_word(str, i, str[*i]);
+	else if (str[*i] == ' ')
+		buf = ft_white_space(str, i);
+	else if (str[*i] == '$')
+		buf = ft_variable(str, i);
+	else if (str[*i] == '-')
+		buf = ft_word_(str, i);
+	else
+		buf = ft_word_(str, i);
+	return (buf);
+}
 
 int	ft_isspace(char *s)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/13 16:59:08 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/13 23:50:54 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,15 +104,20 @@ int					ft_error_checker(t_list *tokens);
 /* ft_lexer.c */
 void				ft_add_in_list(t_list **tokens_lst, char *token, char *key);
 void				ft_lexer(t_list **tokens_lst, char *token);
+/* ft_remove.c*/
+void				ft_free_node(t_list *temp);
+void				ft_remove_node(t_list **tokens, t_list *temp, t_list *list);
+void				ft_remove(t_list **tokens, char *p);
 
 /* ft_tokenizer_utils.c */
 char				*ft_white_space(char *str, int *i);
 char				*ft_word(char *str, int *i, char d);
 char				*ft_word_(char *str, int *i);
-char				*ft_special_char(char *str, int *i);
-char				*ft_delimiter(char *str, int *i);
+char				*ft_variable(char *str, int *i);
 
 /* ft_tokenizer.c */
+char				*ft_special_char(char *str, int *i);
+char				*ft_delimiter(char *str, int *i);
 int					ft_isspace(char *s);
 int					ft_tokenizer(t_list **tokens, char *str);
 

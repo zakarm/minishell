@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/11 23:36:37 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/13 20:50:44 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,47 +56,16 @@ char	*ft_word_(char *str, int *i)
 	return (buf);
 }
 
-char	*ft_special_char(char *str, int *i)
+char	*ft_variable(char *str, int *i)
 {
 	char	*buf;
+	int		l;
 
 	buf = NULL;
-	if (str[*i] && str[*i + 1] && str[*i] == '<' && str[*i + 1] == '<')
-		buf = ft_strdup("<<");
-	else if (str[*i] && str[*i + 1] && str[*i] == '>' && str[*i + 1] == '>')
-		buf = ft_strdup(">>");
-	if (buf)
-		(*i) = (*i) + 2;
-	else
-	{
-		if (str[*i] == '>')
-			buf = ft_strdup(">");
-		else if (str[*i] == '|')
-			buf = ft_strdup("|");
-		else if (str[*i] == '<')
-			buf = ft_strdup("<");
-		if (buf)
-			(*i)++;
-	}
-	return (buf);
-}
-
-char	*ft_delimiter(char *str, int *i)
-{
-	char	*buf;
-
-	buf = NULL;
-	if (str[*i] == '\"')
-		buf = ft_word(str, i, str[*i]);
-	else if (str[*i] == '\'')
-		buf = ft_word(str, i, str[*i]);
-	else if (str[*i] == ' ')
-		buf = ft_white_space(str, i);
-	else if (str[*i] == '$')
-		buf = ft_word_(str, i);
-	else if (str[*i] == '-')
-		buf = ft_word_(str, i);
-	else
-		buf = ft_word_(str, i);
+	l = *i;
+	(*i)++;
+	while (str[*i] && ft_issymbol(str[*i]))
+		(*i)++;
+	buf = ft_substr(str, l, (*i) - l);
 	return (buf);
 }

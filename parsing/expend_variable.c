@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 19:33:56 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/13 23:22:31 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	ft_insert_into(t_list *tokens, char **tab)
 {
 	int		i;
 	t_list	*next;
-	t_list 	*tmp;
+	t_list	*tmp;
 
 	i = 0;
 	next = tokens->next;
@@ -54,23 +54,23 @@ void	ft_insert_into(t_list *tokens, char **tab)
 	ft_lstlast(tokens)->next = next;
 }
 
-void	ft_limatexpandawch(t_list **tokens)
-{
-	t_list *data;
+// void	ft_limatexpandawch(t_list **tokens)
+// {
+// 	t_list	*data;
 
-	data = *tokens;
-	while (data)
-	{
-		if (data && !ft_strcmp(data->key, "<VARIABLE>"))
-		{
-			free(data->key);
-			free(data->value);
-			data->key = ft_strdup("");
-			data->value = ft_strdup("");
-		}
-		data = data->next;
-	}
-}
+// 	data = *tokens;
+// 	while (data)
+// 	{
+// 		if (data && !ft_strcmp(data->key, "<VARIABLE>"))
+// 		{
+// 			free(data->key);
+// 			free(data->value);
+// 			data->key = ft_strdup("");
+// 			data->value = ft_strdup("");
+// 		}
+// 		data = data->next;
+// 	}
+// }
 
 void	ft_expend_var(t_list *tokens, t_list *env)
 {
@@ -83,6 +83,11 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 	{
 		if (!ft_strcmp(list->key, "<VARIABLE>"))
 		{
+			if (list->prev && !ft_strcmp(list->prev->key, "<HERDOC>"))
+				return ;
+			if (list->prev && list->prev->prev && !ft_strcmp(list->prev->key,
+					"<SPACE>") && !ft_strcmp(list->prev->prev->key, "<HERDOC>"))
+				return ;
 			value = ft_get_var_value(env, list->value);
 			if (value)
 			{
@@ -94,5 +99,5 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 		}
 		list = list->next;
 	}
-	ft_limatexpandawch(&tokens);
+	// ft_limatexpandawch(&tokens);
 }
