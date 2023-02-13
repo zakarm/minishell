@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 13:07:01 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/13 17:32:30 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	print_linked_list(t_list *head)
 	}
 	printf("-------------------------------------\n");
 }
+
 
 int	main(int argc, char **argv, char **env)
 {
@@ -51,7 +52,7 @@ int	main(int argc, char **argv, char **env)
 		}
 		ft_lstclear(&tokens);
 		free(prompt);
-		system("leaks minishell");
+		//system("leaks minishell");
 	}
 	ft_lstclear(&env_head);
 }

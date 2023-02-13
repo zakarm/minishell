@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tokenizer.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:24:04 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 23:28:13 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/13 14:34:34 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int	ft_tokenizer(t_list **tokens, char *str)
 	int		i;
 
 	i = 0;
-	(void)tokens;
 	if (str)
 	{
 		while (str[i])
