@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 10:55:07 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/13 13:09:09 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ void	ft_insert_into(t_list *tokens, char **tab)
 	while (tab[i])
 	{
 		ft_lexer(&tokens, tab[i]);
+		if (tab[i + 1])
+			ft_lexer(&tokens, " ");
 		i++;
 	}
 	ft_lstlast(tokens)->next = tmp;
@@ -69,6 +71,7 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 			while (tab[i])
 				printf("value -> %s\n", tab[i++]);
 			ft_insert_into(list, tab);
+			ft_matclear(tab);
 		}
 		list = list->next;
 	}
