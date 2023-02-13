@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 19:04:04 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/13 19:33:56 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	ft_insert_into(t_list *tokens, char **tab)
 {
 	int		i;
 	t_list	*next;
-	t_list	*tmp;
+	t_list 	*tmp;
 
 	i = 0;
 	next = tokens->next;
@@ -56,31 +56,19 @@ void	ft_insert_into(t_list *tokens, char **tab)
 
 void	ft_limatexpandawch(t_list **tokens)
 {
-	t_list	*data;
-	t_list	*prev;
-	t_list	*next;
+	t_list *data;
 
 	data = *tokens;
-	prev = NULL;
 	while (data)
 	{
-		if (!ft_strcmp(data->key, "<VARIABLE>"))
-			break ;
+		if (data && !ft_strcmp(data->key, "<VARIABLE>"))
+		{
+			free(data->key);
+			free(data->value);
+			data->key = ft_strdup("");
+			data->value = ft_strdup("");
+		}
 		data = data->next;
-	}
-	if (data && !ft_strcmp(data->key, "<VARIABLE>"))
-	{
-		prev = data->prev;
-		next = data->next;
-		printf("%s", data->key);
-		if (next)
-			prev->next = next;
-		// free(data->key);
-		// free(data->value);
-		// free(data);
-		data->key = NULL;
-		data->value = NULL;
-		data = NULL;
 	}
 }
 
@@ -95,12 +83,6 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 	{
 		if (!ft_strcmp(list->key, "<VARIABLE>"))
 		{
-			if (list->prev && ft_strcmp(list->prev->key, "<HERDOC>"))
-				return ;
-			if (list->prev && list->prev->prev
-				&& !ft_strcmp(list->prev->prev->key, "<HERDOC>")
-				&& !ft_strcmp(list->prev->key, "<SPACE>"))
-				return ;
 			value = ft_get_var_value(env, list->value);
 			if (value)
 			{
@@ -112,5 +94,5 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 		}
 		list = list->next;
 	}
-	//ft_limatexpandawch(&tokens);
+	ft_limatexpandawch(&tokens);
 }
