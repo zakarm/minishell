@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/14 14:36:14 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/14 20:25:47 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 # define MINISHELL_H
 
 # include <stdio.h>
-# include <readline/history.h>
+# include <fcntl.h>
 # include <readline/readline.h>
+# include <readline/history.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -71,15 +72,23 @@ char				*ft_check_nl(const char *s);
 char				*test_zero(char *p);
 char				*get_next_line(int fd);
 
-	/* ft_clear.c */
+void				ft_putchar_fd(char c, int fd);
+void				ft_putstr_fd(char *s, int fd);
+void				ft_putendl_fd(char *s, int fd);
+
+/* ft_clear.c */
 void				ft_lstclear(t_list **lst);
+//--------------------------REDIR-------------------------
+/* ft_heredoc.c */
+void				ft_heredoc(char *delimiter);
+
+/* ft_lexer_file.c */
+void				ft_lexer_file(t_list **tokens);
+
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
 void				pwd_exec(void);
 void				exit_exec(void);
-
-/* ft_heredoc.c */
-void				ft_heredoc(char *delimiter);
 
 //--------------------------PARS--------------------------
 /* env_functions.c */

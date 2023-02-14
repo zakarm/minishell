@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/14 14:43:21 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/14 20:38:46 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,6 @@ char	*ft_get_var_value(t_list *env, char *var)
 			value = ft_strdup(env->value);
 		env = env->next;
 	}
-	// if (!value)
-	// 	value = ft_strdup("");
 	env = head;
 	return (value);
 }
@@ -54,24 +52,6 @@ void	ft_insert_into(t_list *tokens, char **tab)
 	ft_lstlast(tokens)->next = next;
 }
 
-// void	ft_limatexpandawch(t_list **tokens)
-// {
-// 	t_list	*data;
-
-// 	data = *tokens;
-// 	while (data)
-// 	{
-// 		if (data && !ft_strcmp(data->key, "<VARIABLE>"))
-// 		{
-// 			free(data->key);
-// 			free(data->value);
-// 			data->key = ft_strdup("");
-// 			data->value = ft_strdup("");
-// 		}
-// 		data = data->next;
-// 	}
-// }
-
 void	ft_expend_var(t_list *tokens, t_list *env)
 {
 	t_list	*list;
@@ -96,10 +76,24 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 				ft_insert_into(list, tab);
 				ft_matclear(tab);
 			}
-			// else
-			// 	 ft_remove_node(&tokens, list);
 		}
 		list = list->next;
-	} // ft_limatexpandawch(&tokens);
-	//ft_remove(&tokens, "<VARIABLE>");
+	}
 }
+
+// void	ft_limatexpandawch(t_list **tokens)
+// {
+// 	t_list	*data;
+// 	data = *tokens;
+// 	while (data)
+// 	{
+// 		if (data && !ft_strcmp(data->key, "<VARIABLE>"))
+// 		{
+// 			free(data->key);
+// 			free(data->value);
+// 			data->key = ft_strdup("");
+// 			data->value = ft_strdup("");
+// 		}
+// 		data = data->next;
+// 	}
+// }
