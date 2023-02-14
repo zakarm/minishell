@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 23:51:28 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/14 14:43:44 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	print_linked_list(t_list *head)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-				head->value, WHITE);
+			head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");
@@ -41,6 +41,7 @@ int	main(int argc, char **argv, char **env)
 		add_history(prompt);
 		if (!prompt)
 			return (0);
+		//ft_heredoc("data");
 		ft_tokenizer(&tokens, prompt);
 		ft_expend_var(tokens, env_head);
 		if (tokens)
@@ -49,14 +50,16 @@ int	main(int argc, char **argv, char **env)
 			{
 				print_linked_list(tokens);
 				ft_expend(tokens, env_head);
+				//ft_remove(&tokens, "<SPACE>");
+				// ft_join_nodes(&tokens);
 				ft_remove(&tokens, "<VARIABLE>");
-				// ft_remove(&tokens, "<SPACE>");
 				print_linked_list(tokens);
 			}
+			
 			ft_lstclear(&tokens);
 			free(prompt);
 		}
-		system("leaks minishell");
+		//system("leaks minishell");
 	}
 	ft_lstclear(&env_head);
 }

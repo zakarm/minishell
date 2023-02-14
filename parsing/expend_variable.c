@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 23:22:31 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/14 14:43:21 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,10 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 				ft_insert_into(list, tab);
 				ft_matclear(tab);
 			}
+			// else
+			// 	 ft_remove_node(&tokens, list);
 		}
 		list = list->next;
-	}
-	// ft_limatexpandawch(&tokens);
+	} // ft_limatexpandawch(&tokens);
+	//ft_remove(&tokens, "<VARIABLE>");
 }

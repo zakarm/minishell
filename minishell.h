@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/13 23:50:54 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/14 14:36:14 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 # define MINISHELL_H
 
 # include <stdio.h>
-# include <readline/readline.h>
 # include <readline/history.h>
+# include <readline/readline.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -27,6 +27,9 @@
 # define PURPLE "\033[0;35m"
 # define CYAN "\033[0;36m"
 # define WHITE "\033[0;37m"
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 42
+# endif
 
 //--------------------------UTILS--------------------------
 /*linked list struct*/
@@ -63,12 +66,20 @@ char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_isalnum(int c);
 void				ft_matclear(char **s);
-/* ft_clear.c */
+
+char				*ft_check_nl(const char *s);
+char				*test_zero(char *p);
+char				*get_next_line(int fd);
+
+	/* ft_clear.c */
 void				ft_lstclear(t_list **lst);
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
 void				pwd_exec(void);
 void				exit_exec(void);
+
+/* ft_heredoc.c */
+void				ft_heredoc(char *delimiter);
 
 //--------------------------PARS--------------------------
 /* env_functions.c */
@@ -106,8 +117,8 @@ void				ft_add_in_list(t_list **tokens_lst, char *token, char *key);
 void				ft_lexer(t_list **tokens_lst, char *token);
 /* ft_remove.c*/
 void				ft_free_node(t_list *temp);
-void				ft_remove_node(t_list **tokens, t_list *temp, t_list *list);
-void				ft_remove(t_list **tokens, char *p);
+void				ft_remove_node(t_list **tokens, t_list *list);
+void				ft_remove(t_list **tokens, char *key);
 
 /* ft_tokenizer_utils.c */
 char				*ft_white_space(char *str, int *i);
@@ -120,6 +131,9 @@ char				*ft_special_char(char *str, int *i);
 char				*ft_delimiter(char *str, int *i);
 int					ft_isspace(char *s);
 int					ft_tokenizer(t_list **tokens, char *str);
+
+/* ft_join_nodes.c */
+void				ft_join_nodes(t_list **tokens);
 
 //---------------------------SIGNAL----------------------------
 void				sigint_handler(int signum);

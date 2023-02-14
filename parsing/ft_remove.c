@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_remove.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 23:47:20 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/13 23:48:17 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/14 14:43:33 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,26 +19,27 @@ void	ft_free_node(t_list *temp)
 	free(temp);
 }
 
-void	ft_remove_node(t_list **tokens, t_list *temp, t_list *list)
+void	ft_remove_node(t_list **tokens, t_list *list)
 {
-	if ((list)->prev && (list)->next)
+	t_list *temp;
+	
+	temp = list;
+	if (list->prev && list->next)
 	{
-		temp = list;
-		(list)->prev->next = (list)->next;
-		(list)->next->prev = (list)->prev;
+		
+		list->prev->next = list->next;
+		list->next->prev = list->prev;
 		ft_free_node(temp);
 	}
-	else if (!(list)->prev && (list)->next)
+	else if (!list->prev && list->next)
 	{
-		temp = list;
-		list = (list)->next;
-		(list)->prev = NULL;
+		list = list->next;
+		list->prev = NULL;
 		*tokens = list;
 		ft_free_node(temp);
 	}
 	else
 	{
-		temp = list;
 		if (list->prev)
 			list->prev->next = NULL;
 		else
@@ -47,16 +48,19 @@ void	ft_remove_node(t_list **tokens, t_list *temp, t_list *list)
 	}
 }
 
-void	ft_remove(t_list **tokens, char *p)
+void	ft_remove(t_list **tokens, char *key)
 {
 	t_list	*list;
-	t_list	*temp= NULL;
 
 	list = *tokens;
 	while (list)
 	{
-		if (!ft_strcmp((list)->key, p))
-			ft_remove_node(tokens, temp, list);
-		list = (list)->next;
+		if (!ft_strcmp(list->key, key))
+		{
+			ft_remove_node(tokens, list);
+			if (list->next && !ft_strcmp(list->next->key, "<SPACE>"))
+				ft_remove_node(tokens, list->next);
+		}
+		list = list->next;
 	}
 }
