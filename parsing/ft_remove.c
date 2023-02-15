@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_remove.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 23:47:20 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/14 14:43:33 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/14 20:39:37 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,11 @@ void	ft_free_node(t_list *temp)
 
 void	ft_remove_node(t_list **tokens, t_list *list)
 {
-	t_list *temp;
-	
+	t_list	*temp;
+
 	temp = list;
 	if (list->prev && list->next)
 	{
-		
 		list->prev->next = list->next;
 		list->next->prev = list->prev;
 		ft_free_node(temp);

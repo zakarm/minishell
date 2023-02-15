@@ -1,26 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_heredoc.c                                       :+:      :+:    :+:   */
+/*   ft_puts.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/14 12:41:40 by zmrabet          ###   ########.fr       */
+/*   Created: 2023/02/14 19:59:14 by ael-mouz          #+#    #+#             */
+/*   Updated: 2023/02/14 20:25:30 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void	ft_heredoc(char *delimiter)
+void	ft_putchar_fd(char c, int fd)
 {
-	char	*heredoc;
+	write(fd, &c, 1);
+}
 
-	printf("\nheredoc >");
-	heredoc = get_next_line(0);
-	while (ft_strcmp(delimiter, heredoc) != 0)
+void	ft_putstr_fd(char *s, int fd)
+{
+	int	i;
+
+	i = 0;
+	if (!s)
+		return ;
+	while (s[i] != '\0')
 	{
-		printf("heredoc > ");
-		heredoc = get_next_line(0);
+		ft_putchar_fd(s[i], fd);
+		i++;
 	}
+}
+
+void	ft_putendl_fd(char *s, int fd)
+{
+	ft_putstr_fd(s, fd);
+	ft_putchar_fd('\n', fd);
 }
