@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/15 12:19:39 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/15 13:03:40 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,11 +64,11 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 	{
 		if (!ft_strcmp(list->key, "<VARIABLE>"))
 		{
-			if (list->prev && !ft_strcmp(list->prev->key, "<HERDOC>"))
-				return ;
-			if (list->prev && list->prev->prev && !ft_strcmp(list->prev->key,
-					"<SPACE>") && !ft_strcmp(list->prev->prev->key, "<HERDOC>"))
-				return ;
+			// if (list->prev && !ft_strcmp(list->prev->key, "<HERDOC>"))
+			// 	return ;
+			// if (list->prev && list->prev->prev && !ft_strcmp(list->prev->key,
+			// 		"<SPACE>") && !ft_strcmp(list->prev->prev->key, "<HERDOC>"))
+			// 	return ;
 			value = ft_get_var_value(env, list->value);
 			if (value)
 			{
