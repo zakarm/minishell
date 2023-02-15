@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:50:07 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/14 14:26:44 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/15 09:06:44 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ void	ft_join_nodes(t_list **tokens)
 		// }
 
 		if (!ft_strcmp(lst->key, "<COMMAND>"))
-			
-		lst = lst->next;
+			lst = lst->next;
 	}
 }
