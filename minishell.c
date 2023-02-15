@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/15 17:07:42 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/15 21:07:06 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argc;
 	(void)argv;
 	signal(SIGINT, sigint_handler);
-	signal(SIGQUIT, SIG_IGN);
+	// signal(SIGQUIT, SIG_IGN);
 	get_env(&env_head, env);
 	while (1337)
 	{
@@ -44,7 +44,8 @@ int	main(int argc, char **argv, char **env)
 			return (0);
 		//ft_heredoc("data");
 		ft_tokenizer(&tokens, prompt);
-		ft_lexer_delimiter(&tokens);		ft_expend_var(tokens, env_head);
+		ft_lexer_delimiter(&tokens);
+		ft_expend_var(tokens, env_head);
 		ft_remove(&tokens, "<VARIABLE>");
 		if (tokens)
 		{
@@ -60,7 +61,7 @@ int	main(int argc, char **argv, char **env)
 			ft_lstclear(&tokens);
 			free(prompt);
 		}
-		//system("leaks minishell");
+		system("leaks minishell");
 	}
 	ft_lstclear(&env_head);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/15 13:03:40 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/15 17:33:18 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,10 @@ void	ft_insert_into(t_list *tokens, char **tab)
 	i = 0;
 	next = tokens->next;
 	tmp = tokens;
-	// free(tokens->key);
-	// free(tokens->value);
-	// free(tokens);
-	// tokens = NULL;
+	free(tokens->key);
+	free(tokens->value);
+	free(tokens);
+	tokens = NULL;
 	while (tab[i])
 	{
 		ft_lexer(&tokens, tab[i]);

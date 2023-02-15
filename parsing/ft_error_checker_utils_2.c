@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_error_checker_utils_2.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 22:08:20 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 22:11:02 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/15 18:44:02 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	redir_out_error(t_list *next, t_list *prev)
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
-				"<HERDOC>"))
+				"<HERDOC>")|| !ft_strcmp(next->key,"<OUT-REDIR>"))
 			return (error_printer(next->key), 0);
 	}
 	if (prev)
