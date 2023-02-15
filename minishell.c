@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/14 20:37:20 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/15 12:21:30 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	main(int argc, char **argv, char **env)
 		add_history(prompt);
 		if (!prompt)
 			return (0);
-		// ft_heredoc("data");
+		//ft_heredoc("data");
 		ft_tokenizer(&tokens, prompt);
 		ft_expend_var(tokens, env_head);
 		if (tokens)
@@ -51,16 +51,17 @@ int	main(int argc, char **argv, char **env)
 			{
 				print_linked_list(tokens);
 				ft_expend(tokens, env_head);
-				// ft_lexer_file(&tokens);
+				
 				//ft_remove(&tokens, "<SPACE>");
-				// ft_join_nodes(&tokens);
 				ft_remove(&tokens, "<VARIABLE>");
+				ft_join_nodes(&tokens);
+				ft_lexer_file(&tokens);
 				print_linked_list(tokens);
 			}
 			ft_lstclear(&tokens);
 			free(prompt);
-		}
-		system("leaks minishell");
+		}		
+		//system("leaks minishell");
 	}
 	ft_lstclear(&env_head);
 }
