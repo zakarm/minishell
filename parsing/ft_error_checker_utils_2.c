@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 22:08:20 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/15 18:44:02 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/16 21:21:33 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,21 +62,21 @@ int	redir_out_error(t_list *next, t_list *prev)
 
 int	pipe_error(t_list *next, t_list *prev)
 {
-	if (!next && !prev)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
 	space_test(&next, &prev);
+	if (!next || !prev)
+		return (printf("minishell: parse error near `|`\n"),
+			0);
 	if (!next)
-		return (printf("minishell: parse error near `newline`\n"),
+		return (printf("minishell: parse error near `|`\n"),
 			0);
 	if (next)
 	{
-		if (!ft_strcmp(next->key, "<PIPE>") || !ft_strcmp(next->key, "<PIPE>"))
+		if (!ft_strcmp(next->key, "<PIPE>"))
 			return (error_printer(next->key), 0);
 	}
 	if (prev)
 	{
-		if (!ft_strcmp(prev->key, "<PIPE>") || !ft_strcmp(prev->key, "<PIPE>"))
+		if (!ft_strcmp(prev->key, "<PIPE>"))
 			return (error_printer(prev->key), 0);
 	}
 	return (1);
