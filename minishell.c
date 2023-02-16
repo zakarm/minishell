@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/16 16:37:09 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/16 21:09:16 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	main(int argc, char **argv, char **env)
 		ft_tokenizer(&tokens, prompt);
 		ft_lexer_delimiter(&tokens);
 		ft_expend_var(tokens, env_head);
-		ft_remove(&tokens, "<VARIABLE>");
+		//ft_remove(&tokens, "<VARIABLE>");
 		if (tokens)
 		{
 			if (ft_error_checker(tokens))
@@ -61,7 +61,7 @@ int	main(int argc, char **argv, char **env)
 			ft_lstclear(&tokens);
 			free(prompt);
 		}
-		system("leaks minishell");
+		//system("leaks minishell");
 	}
 	ft_lstclear(&env_head);
 }

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/16 16:43:21 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/16 21:12:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,29 +29,128 @@ char	*ft_get_var_value(t_list *env, char *var)
 	return (value);
 }
 
-void	ft_insert_into(t_list *tokens, char **tab)
+void	ft_insert_into(t_list **tokens, t_list *list, char **tab)
 {
 	int		i;
-	t_list	*next;
+	//t_list	*next;
+	//t_list	*prev;
+	t_list	*lst;
+	t_list	*expanded;
 
 	i = 0;
-	if (!tokens->prev)
-		return ;
-	next = tokens->next;
-	free(tokens->key);
-	free(tokens->value);
-	free(tokens);
-	tokens = NULL;
+	expanded= NULL;
+	lst  = *tokens;
+	// if (!*tokens)
+	// {
+	// 	*tokens = expanded;
+	// 	return ;
+	// }
 	while (tab[i])
 	{
-		ft_lexer(&tokens, ft_strdup(tab[i]));
+		ft_lexer(&expanded, ft_strdup(tab[i]));
 		if (tab[i + 1])
-			ft_lexer(&tokens, ft_strdup(" "));
+			ft_lexer(&expanded, ft_strdup(" "));
 		i++;
 	}
-	ft_lstlast(tokens)->next = next;
+	// i = 0;
+	// while (lst)
+	// {
+	// 	if (i == pos)
+	// 		break;
+	// 	i++;
+	// 	lst=lst->next;
+	// }
+	// // while (expanded)
+	// // {
+	// // 	printf("%s\n", expanded->value);
+	// // 	expanded=expanded->next;
+	// // }
+	// // exit(0);
+	// // printf("%s", lst->key);
+	// // exit(0);
+	// // if (!lst)
+	// // {
+	// // 	prev = expanded->prev;
+    // //     prev->next = expanded;
+    // //     expanded->prev = prev;
+	// // 	return ;
+	// // }
+
+	// // prev->next = expanded;
+	// // 	expanded->prev = prev->next;
+		
+		
+	// prev = lst->prev;
+    // // expanded->next = lst;
+   	// // expanded->prev = prev;
+    // // lst->prev = expanded;
+    // if (prev) 
+	// {
+	// 	prev->next = expanded;
+	// 	expanded->prev = prev->next;
+	// 	ft_lstlast(expanded)->next = lst->next;
+	// 	ft_lstlast(lst)->next = NULL;
+	// }
+    // else 
+	// {
+	// 	*tokens = expanded;
+	// 	ft_lstlast(expanded)->next = lst->next;
+	// 	ft_lstlast(lst)->next = NULL;
+			
+	// }
+	// int		i;
+	// t_list	*next;
+	// t_list	*prev;
+
+	// i = 0;
+	// next = tokens->next;
+	// prev = tokens->prev;
+	// // free(tokens->key);
+	// // free(tokens->value);
+	// // free(tokens);
+	// // tokens = NULL;
+	// while (tab[i])
+	// {
+	// 	ft_lstadd_back(&lst, );
+	// 	ft_lexer(&prev, tab[i]);
+	// 	if (tab[i + 1])
+	// 		ft_lexer(&prev, " ");
+	// 	i++;
+	// }
+	// ft_remove_node(&tokens, tokens);
+	// ft_lstlast(tokens)->next = next;
+	//printf("%s\n", ft_lstlast(tokens)->value);
 	//printf("%s\n", next->key);
 	//ft_remove(&tokens, "<VARIABLE>");
+	
+	//ft_remove(&tokens, "<VARIABLE>");
+
+	t_list	*temp;
+
+	temp = list;
+	if (list->prev && list->next)
+	{
+		list->prev->next = expanded;
+		ft_lstlast(expanded)->next = list->next;
+		expanded->prev = list->prev;
+		ft_free_node(temp);
+	}
+	else if (!list->prev && list->next)
+	{
+		list = expanded;
+		ft_lstlast(expanded)->next = list->next;
+		list->prev = NULL;
+		*tokens = list;
+		ft_free_node(temp);
+	}
+	else
+	{
+		if (list->prev)
+			list->prev->next = NULL;
+		else
+			*tokens = expanded;
+		ft_free_node(temp);
+	}
 }
 
 void	ft_expend_var(t_list *tokens, t_list *env)
@@ -59,8 +158,10 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 	t_list	*list;
 	char	*value;
 	char	**tab;
+	//int		pos;
 
 	list = tokens;
+	//pos = 0;
 	while (list)
 	{
 		if (!ft_strcmp(list->key, "<VARIABLE>"))
@@ -74,11 +175,12 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 			if (value)
 			{
 				tab = ft_split(value, ' ');
-				ft_insert_into(list, tab);
+				ft_insert_into(&tokens, list, tab);
 				ft_matclear(tab);
 				free(value);
 			}
 		}
+		//pos++;
 		list = list->next;
 	}
 }
