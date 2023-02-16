@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 22:17:21 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/16 14:54:05 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ int	ft_error_checker(t_list *tokens)
 	while (lst)
 	{
 		if (!redirections(lst) || !herdoc_append(lst)
-			|| !single_double_pipe(lst))
+			|| !single_double_pipe(lst) || special_char_error(lst))
 			return (0);
 		lst = lst->next;
 	}

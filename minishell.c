@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/15 21:07:06 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/16 16:37:09 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	main(int argc, char **argv, char **env)
 				print_linked_list(tokens);
 				ft_expend(tokens, env_head);
 				//ft_remove(&tokens, "<SPACE>");
-				ft_join_nodes(&tokens);
+				//ft_join_nodes(&tokens);
 				ft_lexer_file(&tokens);
 				print_linked_list(tokens);
 			}

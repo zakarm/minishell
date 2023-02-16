@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/15 15:12:03 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/16 14:53:29 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,6 +118,7 @@ int					ft_double_quotes(char *s);
 int					ft_single_quotes(char *s);
 void				error_printer(char *data);
 void				space_test(t_list **next, t_list **prev);
+int					special_char_error(t_list *tokens);
 
 /* ft_error_checker.c */
 int					ft_error_checker(t_list *tokens);

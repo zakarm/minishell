@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/15 17:33:18 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/16 16:43:21 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,24 +33,25 @@ void	ft_insert_into(t_list *tokens, char **tab)
 {
 	int		i;
 	t_list	*next;
-	t_list	*tmp;
 
 	i = 0;
+	if (!tokens->prev)
+		return ;
 	next = tokens->next;
-	tmp = tokens;
 	free(tokens->key);
 	free(tokens->value);
 	free(tokens);
 	tokens = NULL;
 	while (tab[i])
 	{
-		ft_lexer(&tokens, tab[i]);
+		ft_lexer(&tokens, ft_strdup(tab[i]));
 		if (tab[i + 1])
-			ft_lexer(&tokens, " ");
+			ft_lexer(&tokens, ft_strdup(" "));
 		i++;
 	}
 	ft_lstlast(tokens)->next = next;
-	//ft_remove_node(&tokens, tokens);
+	//printf("%s\n", next->key);
+	//ft_remove(&tokens, "<VARIABLE>");
 }
 
 void	ft_expend_var(t_list *tokens, t_list *env)
@@ -73,9 +74,9 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 			if (value)
 			{
 				tab = ft_split(value, ' ');
-				free(value);
 				ft_insert_into(list, tab);
 				ft_matclear(tab);
+				free(value);
 			}
 		}
 		list = list->next;

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 19:42:08 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 22:06:43 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/16 14:54:38 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,13 @@ int	ft_single_quotes(char *s)
 	if (count == 2)
 		return (1);
 	return (0);
+}
+
+int	special_char_error(t_list *lst)
+{
+	if (ft_strcmp(lst->key, "<FORBIDDEN>"))
+		return (0);
+	return (1);
 }
 
 void	error_printer(char *data)
