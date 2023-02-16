@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/14 20:25:47 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/15 15:12:03 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ void				ft_heredoc(char *delimiter);
 
 /* ft_lexer_file.c */
 void				ft_lexer_file(t_list **tokens);
+void				ft_lexer_delimiter(t_list **tokens);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
