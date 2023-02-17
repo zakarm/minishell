@@ -3,91 +3,113 @@
 /*                                                        :::      ::::::::   */
 /*   ft_join_nodes.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:50:07 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/17 13:02:56 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 14:05:09 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+void	join_single_with_double(t_list **tokens, t_list *lst, int *counter)
+{
+	if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
+		&& !ft_strcmp(lst->next->key, "<SINGLE-Q>"))
+	{
+		lst->value = ft_strjoin(ft_strtrim(lst->value, "\""),
+				ft_strtrim(lst->next->value, "\'"));
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+	else if ((!ft_strcmp(lst->key, "<SINGLE-Q>")) && lst->next
+		&& !ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
+	{
+		lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"),
+				ft_strtrim(lst->next->value, "\""));
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+}
+
+void	join_doubles_or_singles(t_list **tokens, t_list *lst, int *counter)
+{
+	if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
+		&& !ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
+	{
+		lst->value = ft_strjoin(ft_strtrim(lst->value, "\""),
+				ft_strtrim(lst->next->value, "\""));
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+	else if ((!ft_strcmp(lst->key, "<SINGLE-Q>")) && lst->next
+		&& !ft_strcmp(lst->next->key, "<SINGLE-Q>"))
+	{
+		lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"),
+				ft_strtrim(lst->next->value, "\'"));
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+}
+
+void	join_double_single_flag_command(t_list **tokens, t_list *lst,
+			int *counter)
+{
+	if ((!ft_strcmp(lst->key, "<COMMAND>") || !ft_strcmp(lst->key,
+				"<FLAG>")) && lst->next && !ft_strcmp(lst->next->key,
+			"<DOUBLE-Q>"))
+	{
+		lst->value = ft_strjoin(lst->value, ft_strtrim(lst->next->value,
+					"\""));
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+	else if ((!ft_strcmp(lst->key, "<COMMAND>") || !ft_strcmp(lst->key,
+				"<FLAG>")) && lst->next && !ft_strcmp(lst->next->key,
+			"<SINGLE-Q>"))
+	{
+		lst->value = ft_strjoin(lst->value, ft_strtrim(lst->next->value,
+					"\'"));
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+}
+
+void	join_command_with_command_or_flag(t_list **tokens, t_list *lst,
+			int *counter)
+{
+	if (!ft_strcmp(lst->key, "<COMMAND>") && lst->next
+		&& !ft_strcmp(lst->next->key, "<COMMAND>"))
+	{
+		lst->value = ft_strjoin(lst->value, lst->next->value);
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+	else if (!ft_strcmp(lst->key, "<COMMAND>") && lst->next
+		&& !ft_strcmp(lst->next->key, "<FLAG>"))
+	{
+		lst->value = ft_strjoin(lst->value, lst->next->value);
+		ft_remove_node(tokens, (lst->next));
+		(*counter)++;
+	}
+}
+
 void	ft_join_nodes(t_list **tokens)
 {
 	t_list	*lst;
-	int		i;
+	int		counter;
 
-	i = 1;
-	while (i)
+	counter = 1;
+	while (counter)
 	{
-		i = 0;
+		counter = 0;
 		lst = *tokens;
 		while (lst)
 		{
-			if (!ft_strcmp(lst->key, "<COMMAND>") && lst->next
-				&& !ft_strcmp(lst->next->key, "<COMMAND>"))
-			{
-				lst->value = ft_strjoin(lst->value, lst->next->value);
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if (!ft_strcmp(lst->key, "<COMMAND>") && lst->next
-				&& !ft_strcmp(lst->next->key, "<FLAG>"))
-			{
-				lst->value = ft_strjoin(lst->value, lst->next->value);
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if ((!ft_strcmp(lst->key, "<COMMAND>") || !ft_strcmp(lst->key,
-						"<FLAG>")) && lst->next && !ft_strcmp(lst->next->key,
-					"<DOUBLE-Q>"))
-			{
-				lst->value = ft_strjoin(lst->value, ft_strtrim(lst->next->value,
-							"\""));
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
-				&& !ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
-			{
-				lst->value = ft_strjoin(ft_strtrim(lst->value, "\""),
-							ft_strtrim(lst->next->value, "\""));
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if ((!ft_strcmp(lst->key, "<COMMAND>") || !ft_strcmp(lst->key,
-						"<FLAG>")) && lst->next && !ft_strcmp(lst->next->key,
-					"<SINGLE-Q>"))
-			{
-				lst->value = ft_strjoin(lst->value, ft_strtrim(lst->next->value,
-							"\'"));
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if ((!ft_strcmp(lst->key, "<SINGLE-Q>")) && lst->next
-				&& !ft_strcmp(lst->next->key, "<SINGLE-Q>"))
-			{
-				lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"),
-							ft_strtrim(lst->next->value, "\'"));
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if ((!ft_strcmp(lst->key, "<SINGLE-Q>")) && lst->next
-				&& !ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
-			{
-				lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"),
-							ft_strtrim(lst->next->value, "\""));
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
-			if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
-				&& !ft_strcmp(lst->next->key, "<SINGLE-Q>"))
-			{
-				lst->value = ft_strjoin(ft_strtrim(lst->value, "\""),
-							ft_strtrim(lst->next->value, "\'"));
-				ft_remove_node(tokens, (lst->next));
-				i++;
-			}
+			join_double_single_flag_command(tokens, lst, &counter);
+			join_command_with_command_or_flag(tokens, lst, &counter);
+			join_doubles_or_singles(tokens, lst, &counter);
+			join_single_with_double(tokens, lst, &counter);
 			lst = lst->next;
 		}
 	}
