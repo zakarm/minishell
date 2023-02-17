@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/16 14:28:26 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/17 12:02:56 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,14 +20,15 @@ UTILS =	./utils/ft_lstnew.c \
 		./utils/ft_lstlast.c \
 		./utils/ft_lstadd_back.c \
 		./utils/str_functions.c \
-		./utils/ft_puts.c\
-		./utils/ft_split.c\
+		./utils/ft_puts.c \
+		./utils/ft_split.c \
 		./utils/ft_strcmp.c \
 		./utils/ft_isalnum.c \
 		./utils/ft_lstclear.c \
 		./utils/ft_matclear.c \
 		./utils/get_next_line.c \
 		./utils/get_next_line_utils.c \
+		./utils/ft_strtrim.c \
 
 EXEC =	./execution/echo_exec.c \
 		./execution/pwd_exec.c \
