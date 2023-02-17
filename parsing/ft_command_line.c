@@ -6,13 +6,13 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 17:19:21 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 23:15:36 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void	ft_open_file(t_list *tokens, char *key,int flag)
+void	ft_open_file(t_list *tokens, char *key, int flag)
 {
 	t_list	*list;
 	int		fd;
