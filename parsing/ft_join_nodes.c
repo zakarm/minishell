@@ -6,13 +6,13 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:50:07 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/17 15:54:55 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/17 16:29:31 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void	join_single_with_double(t_list **tokens, t_list *lst, int *counter)
+static void	join_single_with_double(t_list **tokens, t_list *lst, int *counter)
 {
 	char	*trim;
 
@@ -36,7 +36,7 @@ void	join_single_with_double(t_list **tokens, t_list *lst, int *counter)
 	}
 }
 
-void	join_doubles_or_singles(t_list **tokens, t_list *lst, int *counter)
+static void	join_doubles_or_singles(t_list **tokens, t_list *lst, int *counter)
 {
 	char	*trim;
 
@@ -60,8 +60,8 @@ void	join_doubles_or_singles(t_list **tokens, t_list *lst, int *counter)
 	}
 }
 
-void	join_double_single_flag_command(t_list **tokens, t_list *lst,
-			int *counter)
+static void	join_double_single_flag_command(t_list **tokens, t_list *lst,
+				int *counter)
 {
 	char	*trim;
 
@@ -87,10 +87,11 @@ void	join_double_single_flag_command(t_list **tokens, t_list *lst,
 	}
 }
 
-void	join_command_with_command_or_flag(t_list **tokens, t_list *lst,
+static void	join_command_with_command_or_flag(t_list **tokens, t_list *lst,
 			int *counter)
 {
-	if (!ft_strcmp(lst->key, "<COMMAND>") && lst->next
+	if ((!ft_strcmp(lst->key, "<COMMAND>")
+			|| !ft_strcmp(lst->key, "<FLAG>")) && lst->next
 		&& !ft_strcmp(lst->next->key, "<COMMAND>"))
 	{
 		lst->value = ft_strjoin(lst->value, lst->next->value);
@@ -122,6 +123,7 @@ void	ft_join_nodes(t_list **tokens)
 			join_command_with_command_or_flag(tokens, lst, &counter);
 			join_doubles_or_singles(tokens, lst, &counter);
 			join_single_with_double(tokens, lst, &counter);
+			join_double_single_with_etc(tokens, lst, &counter);
 			lst = lst->next;
 		}
 	}

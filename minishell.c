@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 15:56:52 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/17 15:57:45 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,18 +46,18 @@ int	main(int argc, char **argv, char **env)
 		ft_tokenizer(&tokens, prompt);
 		ft_lexer_file(&tokens,"<HERDOC>","<DELIMITER>");
 		ft_expend_var(tokens, env_head);
-		//ft_remove(&tokens, "<VARIABLE>");
+		ft_remove(&tokens, "<VARIABLE>");
 		if (tokens)
 		{
 			if (ft_error_checker(tokens))
 			{
 				print_linked_list(tokens);
 				ft_expend(tokens, env_head);
-				//ft_remove(&tokens, "<SPACE>");
 				ft_join_nodes(&tokens);
 				ft_lexer_file(&tokens,"<OUT-REDIR>","<FILE>");
 				ft_lexer_file(&tokens,"<APPEND>","<FILE>");
 				ft_lexer_file(&tokens,"<IN-REDIR>","<FILE-IN>");
+				ft_remove(&tokens, "<SPACE>");
 				print_linked_list(tokens);
 			}
 			ft_lstclear(&tokens);

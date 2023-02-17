@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/17 14:08:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 16:28:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,6 +146,10 @@ int					ft_tokenizer(t_list **tokens, char *str);
 
 /* ft_join_nodes.c */
 void				ft_join_nodes(t_list **tokens);
+
+/* ft_join_nodes_utils.c */
+void				join_double_single_with_etc(t_list **tokens, t_list *lst,
+						int *counter);
 
 //---------------------------SIGNAL----------------------------
 void				sigint_handler(int signum);
