@@ -6,15 +6,15 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/17 14:08:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 17:18:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <stdio.h>
 # include <fcntl.h>
+# include <stdio.h>
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <stdlib.h>
@@ -54,6 +54,14 @@ typedef struct s_expend
 	int				len;
 }					t_expend;
 
+typedef struct s_cmd
+{
+	char			*key;
+	char			*value;
+	struct s_list	*next;
+	struct s_list	*prev;
+}	t_cmd;
+
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);
 void				ft_lstadd_back(t_list **lst, t_list *new);
@@ -86,6 +94,9 @@ void				ft_heredoc(char *delimiter);
 
 /* ft_lexer_file.c */
 void				ft_lexer_file(t_list **tokens, char *key, char *new);
+
+/* ft_command_line.c */
+void				ft_open_file(t_list *tokens,char *key,int flag);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
