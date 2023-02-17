@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 11:59:49 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/17 13:06:09 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	print_linked_list(t_list *head)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-				head->value, WHITE);
+			head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");

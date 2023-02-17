@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 22:08:20 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/16 21:21:33 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 13:00:13 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,10 @@
 int	redir_in_error(t_list *next, t_list *prev)
 {
 	if (!next && !prev)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	space_test(&next, &prev);
 	if (!next)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
@@ -39,16 +37,14 @@ int	redir_in_error(t_list *next, t_list *prev)
 int	redir_out_error(t_list *next, t_list *prev)
 {
 	if (!next && !prev)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	space_test(&next, &prev);
 	if (!next)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
-				"<HERDOC>")|| !ft_strcmp(next->key,"<OUT-REDIR>"))
+				"<HERDOC>") || !ft_strcmp(next->key, "<OUT-REDIR>"))
 			return (error_printer(next->key), 0);
 	}
 	if (prev)
@@ -64,11 +60,9 @@ int	pipe_error(t_list *next, t_list *prev)
 {
 	space_test(&next, &prev);
 	if (!next || !prev)
-		return (printf("minishell: parse error near `|`\n"),
-			0);
+		return (printf("minishell: parse error near `|`\n"), 0);
 	if (!next)
-		return (printf("minishell: parse error near `|`\n"),
-			0);
+		return (printf("minishell: parse error near `|`\n"), 0);
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<PIPE>"))
@@ -85,12 +79,10 @@ int	pipe_error(t_list *next, t_list *prev)
 int	herdoc_error(t_list *next, t_list *prev)
 {
 	if (!next && !prev)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	space_test(&next, &prev);
 	if (!next)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<IN-REDIR>") || !ft_strcmp(next->key,
@@ -109,12 +101,10 @@ int	herdoc_error(t_list *next, t_list *prev)
 int	append_error(t_list *next, t_list *prev)
 {
 	if (!next && !prev)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	space_test(&next, &prev);
 	if (!next)
-		return (printf("minishell: parse error near `newline`\n"),
-			0);
+		return (printf("minishell: parse error near `\n`\n"), 0);
 	if (next)
 	{
 		if (!ft_strcmp(next->key, "<IN-REDIR>") || !ft_strcmp(next->key,

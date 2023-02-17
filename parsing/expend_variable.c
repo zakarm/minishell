@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_variable.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 12:25:39 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/17 13:02:42 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ char	*ft_get_var_value(t_list *env, char *var)
 	return (value);
 }
 
-void ft_free_chars(t_list *list)
+void	ft_free_chars(t_list *list)
 {
 	free(list->key);
 	free(list->value);

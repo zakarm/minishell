@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 19:58:18 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/15 20:47:51 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 13:04:31 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,7 @@ void	ft_lexer_file(t_list **tokens)
 	list = *tokens;
 	while (*tokens)
 	{
-		if (!ft_strcmp((*tokens)->key, "<IN-REDIR>")
-			|| !ft_strcmp((*tokens)->key, "<OUT-REDIR>")
+		if (!ft_strcmp((*tokens)->key, "<OUT-REDIR>")
 			|| !ft_strcmp((*tokens)->key, "<APPEND>"))
 		{
 			if ((*tokens)->next && ft_strcmp((*tokens)->next->key, "<SPACE>"))
@@ -30,7 +29,7 @@ void	ft_lexer_file(t_list **tokens)
 				(*tokens)->key = ft_strdup("<FILE>");
 			}
 			else if ((*tokens)->next && (*tokens)->next->next
-					&& !ft_strcmp((*tokens)->next->key, "<SPACE>"))
+				&& !ft_strcmp((*tokens)->next->key, "<SPACE>"))
 			{
 				*tokens = (*tokens)->next->next;
 				free((*tokens)->key);
@@ -58,7 +57,7 @@ void	ft_lexer_delimiter(t_list **tokens)
 				(*tokens)->key = ft_strdup("<DELIMITER>");
 			}
 			else if ((*tokens)->next && (*tokens)->next->next
-					&& !ft_strcmp((*tokens)->next->key, "<SPACE>"))
+				&& !ft_strcmp((*tokens)->next->key, "<SPACE>"))
 			{
 				*tokens = (*tokens)->next->next;
 				free((*tokens)->key);
