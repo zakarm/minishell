@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 13:02:42 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/17 14:01:55 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,11 @@ void	ft_expend_var(t_list *tokens, t_list *env)
 				list->key = ft_strdup("<COMMAND>");
 				list->value = ft_strdup(value);
 				free(value);
+			}
+			else if (!ft_strcmp(list->value, "$"))
+			{
+				free(list->key);
+				list->key = ft_strdup("<COMMAND>");
 			}
 		}
 		list = list->next;

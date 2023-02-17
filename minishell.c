@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 15:44:23 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/17 15:56:52 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	main(int argc, char **argv, char **env)
 			return (0);
 		//ft_heredoc("data");
 		ft_tokenizer(&tokens, prompt);
-		ft_lexer_delimiter(&tokens);
+		ft_lexer_file(&tokens,"<HERDOC>","<DELIMITER>");
 		ft_expend_var(tokens, env_head);
 		//ft_remove(&tokens, "<VARIABLE>");
 		if (tokens)
@@ -55,7 +55,9 @@ int	main(int argc, char **argv, char **env)
 				ft_expend(tokens, env_head);
 				//ft_remove(&tokens, "<SPACE>");
 				ft_join_nodes(&tokens);
-				ft_lexer_file(&tokens);
+				ft_lexer_file(&tokens,"<OUT-REDIR>","<FILE>");
+				ft_lexer_file(&tokens,"<APPEND>","<FILE>");
+				ft_lexer_file(&tokens,"<IN-REDIR>","<FILE-IN>");
 				print_linked_list(tokens);
 			}
 			ft_lstclear(&tokens);
@@ -88,5 +90,3 @@ int	main(int argc, char **argv, char **env)
 // 	// free(cwd);
 // 	return (prompt);
 // }
-
-

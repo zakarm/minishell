@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/17 12:04:07 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/17 14:08:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,8 +85,7 @@ void				ft_lstclear(t_list **lst);
 void				ft_heredoc(char *delimiter);
 
 /* ft_lexer_file.c */
-void				ft_lexer_file(t_list **tokens);
-void				ft_lexer_delimiter(t_list **tokens);
+void				ft_lexer_file(t_list **tokens, char *key, char *new);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
