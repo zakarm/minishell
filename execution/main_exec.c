@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 17:25:43 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 19:21:56 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,29 @@ static char	*get_value_env(t_list *env, char *key)
 	return (NULL);
 }
 
+static char	**from_lst_to_matrix(t_list *env)
+{
+	char	**env_tab;
+	char	*join;
+	int		size;
+	int		i;
+
+	i = 0;
+	size = ft_lstsize(env);
+	env_tab = (char **)malloc(sizeof(char *) * size);
+	if (!env_tab)
+		return (NULL);
+	while (env)
+	{
+		join = ft_strjoin(env->key, ft_strdup(""));
+		env_tab[i] = ft_strjoin(join, env->value);
+		i++;
+		env = env->next;
+	}
+	env_tab[i] = NULL;
+	return (env_tab);
+}
+
 void	main_exec(char **exec_data, t_list *env)
 {
 	int		err;
@@ -51,7 +74,8 @@ void	main_exec(char **exec_data, t_list *env)
 			join = ft_strjoin(splited[i], "/");
 			err = access(ft_strjoin(ft_strdup(join), exec_data[0]), F_OK);
 			if (err == 0)
-				execv(ft_strjoin(join, exec_data[0]), &exec_data[0]);
+				execve(ft_strjoin(join, exec_data[0]), &exec_data[0],
+					from_lst_to_matrix(env));
 			i++;
 		}
 		if (!splited[i] && err != 0)
