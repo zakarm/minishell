@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/19 17:14:17 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/19 20:43:22 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,6 +14,7 @@ NAME = minishell
 CC = cc 
 CFLAGS = -Wall -Werror -Wextra -g -O1
 RM = rm -rf
+m = "commit"
 
 UTILS =	./utils/ft_lstnew.c \
 		./utils/ft_lstsize.c \
@@ -96,4 +97,10 @@ fclean : clean
 
 re : fclean	all
 
+git :
+	git status
+	git add .
+	git status
+	git commit -m "$(m)"
+	git push
 .PHONY : all clean bonus fclean re
