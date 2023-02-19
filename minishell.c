@@ -3,25 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/19 17:31:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 20:29:07 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	print_linked_list(t_list *head)
+void	print_linked_list(t_list *head, char *key)
 {
+	printf("-------------------------------------\n");
+	printf("|          %10s               |\n", key);
 	printf("-------------------------------------\n");
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-				head->value, WHITE);
+			head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");
+}
+
+void	ft_leaks(void)
+{
+	system("leaks minishell");
 }
 
 int	main(int argc, char **argv, char **env)
@@ -33,48 +40,43 @@ int	main(int argc, char **argv, char **env)
 	prompt = NULL;
 	env_head = NULL;
 	tokens = NULL;
-	(void)argc;
 	(void)argv;
+	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
-	// signal(SIGQUIT, SIG_IGN);
-	
-	// char *exec_data[] = {"ls", "-la", NULL};
-	get_env(&env_head, env);
-    // main_exec(exec_data, env_head);
-	// exit(1);
-	while (1337)
+	signal(SIGQUIT, SIG_IGN);
+	if (argc == 1)
 	{
-		prompt = readline("MINISHELL ❯ ");
-		add_history(prompt);
-		if (!prompt)
-			return (0);
-		//ft_heredoc("data");
-		ft_tokenizer(&tokens, prompt);
-		ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
-		//ft_expend_var(tokens, env_head);
-		ft_expend_var(&tokens, env_head);
-		//ft_remove(&tokens, "<VARIABLE>");
-		if (tokens)
+		get_env(&env_head, env);
+		while (1337)
 		{
-			if (ft_error_checker(tokens))
+			prompt = readline("MINISHELL ❯ ");
+			add_history(prompt);
+			if (!prompt)
+				return (ft_lstclear(&env_head), free(prompt), 0);
+			ft_tokenizer(&tokens, prompt);
+			print_linked_list(tokens, "BEFORE");
+			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
+			ft_expend_var(&tokens, env_head);
+			ft_remove(&tokens, "<VARIABLE>");
+			if (tokens)
 			{
-				print_linked_list(tokens);
-				ft_expend(tokens, env_head);
-				ft_join_nodes(&tokens);
-				ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
-				ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
-				ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
-				ft_remove(&tokens, "<SPACE>");
-				print_linked_list(tokens);
-				// ft_open_file(tokens, "<FILE-OUT>", 1024);
-				// ft_open_file(tokens, "<FILE-A>", 8);
+				if (ft_error_checker(tokens))
+				{
+					ft_expend(tokens, env_head);
+					ft_join_nodes(&tokens);
+					ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
+					ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
+					ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
+					ft_remove(&tokens, "<SPACE>");
+				}
 			}
+			print_linked_list(tokens, "AFTER");
 			ft_lstclear(&tokens);
 			free(prompt);
 		}
-		system("leaks minishell");
+		ft_lstclear(&env_head);
 	}
-	ft_lstclear(&env_head);
+	return (0);
 }
 
 // char	*ft_prompt(void)

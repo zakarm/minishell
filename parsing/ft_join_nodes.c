@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_join_nodes.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:50:07 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 10:14:54 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 18:44:34 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ static void	join_single_with_double(t_list **tokens, t_list *lst, int *counter)
 	if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
 		&& !ft_strcmp(lst->next->key, "<SINGLE-Q>"))
 	{
+		free(lst->value);
 		trim = ft_strtrim(lst->next->value, "\'");
 		lst->value = ft_strjoin(ft_strtrim(lst->value, "\""), trim);
 		free(trim);
@@ -28,6 +29,7 @@ static void	join_single_with_double(t_list **tokens, t_list *lst, int *counter)
 	else if ((!ft_strcmp(lst->key, "<SINGLE-Q>")) && lst->next
 		&& !ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
 	{
+		free(lst->value);
 		trim = ft_strtrim(lst->next->value, "\"");
 		lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"), trim);
 		free(trim);
@@ -43,6 +45,7 @@ static void	join_doubles_or_singles(t_list **tokens, t_list *lst, int *counter)
 	if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
 		&& !ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
 	{
+		free(lst->value);
 		trim = ft_strtrim(lst->next->value, "\"");
 		lst->value = ft_strjoin(ft_strtrim(lst->value, "\""), trim);
 		free(trim);
@@ -52,6 +55,7 @@ static void	join_doubles_or_singles(t_list **tokens, t_list *lst, int *counter)
 	else if ((!ft_strcmp(lst->key, "<SINGLE-Q>")) && lst->next
 		&& !ft_strcmp(lst->next->key, "<SINGLE-Q>"))
 	{
+		free(lst->value);
 		trim = ft_strtrim(lst->next->value, "\'");
 		lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"), trim);
 		free(trim);
