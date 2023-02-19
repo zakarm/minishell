@@ -37,6 +37,9 @@ echo
 
 
 
+
+
+
 void	ft_insert_into(t_list **tokens, t_list *list, char **tab)
 {
 	int		i;
