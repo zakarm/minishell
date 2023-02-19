@@ -50,7 +50,7 @@ exit:
 
 
 
-
+```
 #include "minishell.h"
 
 void	print_linked_list(t_list *head, char *key)
@@ -142,3 +142,4 @@ int	main(int argc, char **argv, char **env)
 // 	// free(cwd);
 // 	return (prompt);
 // }
+```
