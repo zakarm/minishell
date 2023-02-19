@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/19 16:41:47 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 17:11:50 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	main(int argc, char **argv, char **env)
 		ft_tokenizer(&tokens, prompt);
 		ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
 		//ft_expend_var(tokens, env_head);
-		ft_expend_var_2(&tokens, env_head);
+		ft_expend_var(&tokens, env_head);
 		//ft_remove(&tokens, "<VARIABLE>");
 		if (tokens)
 		{

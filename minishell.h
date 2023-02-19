@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 16:10:56 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 17:12:01 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,8 +117,7 @@ void				ft_expend(t_list *tokens, t_list *env);
 
 /* expend_double_q.c */
 char				*ft_get_var_value(t_list *env, char *var);
-void				ft_expend_var(t_list *tokens, t_list *env);
-void				ft_expend_var_2(t_list **tokens, t_list *env);
+void				ft_expend_var(t_list **tokens, t_list *env);
 
 /* ft_error_checker_utils_2.c */
 int					redir_in_error(t_list *next, t_list *prev);

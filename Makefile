@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/19 11:18:45 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/19 17:14:17 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,6 +38,7 @@ EXEC =	./execution/echo_exec.c \
 PARS =	./parsing/env_functions.c \
 		./parsing/expend_double_q.c \
 		./parsing/expend_variable.c \
+		./parsing/expand_variable_utils.c \
 		./parsing/ft_error_checker_utils_2.c \
 		./parsing/ft_tokenizer_utils.c \
 		./parsing/ft_error_checker.c \
