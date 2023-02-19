@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 17:12:01 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 17:29:24 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ void				ft_heredoc(char *delimiter);
 void				ft_lexer_file(t_list **tokens, char *key, char *new);
 
 /* ft_command_line.c */
-void				ft_open_file(t_list *tokens,char *key,int flag);
+void				ft_open_file(t_list *tokens, char *key, int flag);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
