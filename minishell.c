@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/19 17:31:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/19 19:12:59 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,10 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	signal(SIGINT, sigint_handler);
 	// signal(SIGQUIT, SIG_IGN);
-	
-	// char *exec_data[] = {"ls", "-la", NULL};
 	get_env(&env_head, env);
-    // main_exec(exec_data, env_head);
-	// exit(1);
+	char *exec_data[] = {"ls", "-la", NULL};
+    main_exec(exec_data, env_head);
+	exit(1);
 	while (1337)
 	{
 		prompt = readline("MINISHELL ❯ ");
