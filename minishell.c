@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/19 20:37:48 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/19 20:46:39 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	main(int argc, char **argv, char **env)
 			prompt = readline("MINISHELL ❯ ");
 			add_history(prompt);
 			if (!prompt)
-				return (ft_lstclear(&env_head), free(prompt), 0);
+				return (ft_lstclear(&env_head),ft_lstclear(&tokens), free(prompt), 0);
 			ft_tokenizer(&tokens, prompt);
 			print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
