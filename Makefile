@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/19 20:43:22 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/20 13:03:43 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,7 +55,7 @@ PARS =	./parsing/env_functions.c \
 
 SIG =	./signal/ft_signal.c
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG)  minishell.c
+SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_zaka.c #minishell_aimen.c  #minishell.c
 # BSRC = 
 
 OBJ = $(SRC:.c=.o)
@@ -72,6 +72,7 @@ all : $(NAME)
 
 $(NAME) : $(OBJ)
 	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L $(READLINE_L)
+	@printf "                                                                                          \r" 
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
 	@echo ""
 	@echo "███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
@@ -83,7 +84,8 @@ $(NAME) : $(OBJ)
 	
 %.o : %.c minishell.h
 	@$(CC) $(CFLAGS) -I $(READLINE_I)  -c $< -o $@
-	@echo "$(Y)Compiling ..." $< $(W) "to "$@ 
+	@printf "$(Y)Compiling ... %-30s $(W) to %s \r" $< $@ 
+	
 
 clean : 
 	@$(RM) $(OBJ)
@@ -103,4 +105,7 @@ git :
 	git status
 	git commit -m "$(m)"
 	git push
+
+.SILENT : $(NAME)
+
 .PHONY : all clean bonus fclean re
