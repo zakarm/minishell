@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/20 19:10:57 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/20 23:33:33 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,11 +56,13 @@ typedef struct s_expend
 
 typedef struct s_cmd
 {
-	char			**value;
 	char			*key;
+	char			**value;
+	int				fd_in;
+	int				fd_out;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
-}	t_cmd;
+}					t_cmd;
 
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);
@@ -95,8 +97,19 @@ void				ft_heredoc(char *delimiter);
 /* ft_lexer_file.c */
 void				ft_lexer_file(t_list **tokens, char *key, char *new);
 
+/* ft_command_line_utils.c */
+t_cmd				*ft_lstnew_cmd(char *key, char **value, int size);
+int					ft_lstsize_cmd(t_cmd *lst);
+t_cmd				*ft_lstlast_cmd(t_cmd *lst);
+void				ft_lstadd_back_cmd(t_cmd **lst, t_cmd *new);
+void				ft_lstclear_cmd(t_cmd **lst);
+
 /* ft_command_line.c */
-void				ft_open_file(t_list *tokens);
+void				print_linked_cmd(t_cmd *head, char *key);
+char				**ft_get_table_of_args(t_list **list, t_list **temp,
+						int *size);
+void				ft_trim_double_and_single(t_list **tokens);
+t_cmd				*ft_command_line(t_list *tokens);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);

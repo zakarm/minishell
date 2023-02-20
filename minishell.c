@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/19 20:46:39 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/20 23:26:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int	main(int argc, char **argv, char **env)
 	char	*prompt;
 	t_list	*env_head;
 	t_list	*tokens;
+	t_cmd	*cmd;
 
 	prompt = NULL;
 	env_head = NULL;
@@ -52,7 +53,8 @@ int	main(int argc, char **argv, char **env)
 			prompt = readline("MINISHELL ❯ ");
 			add_history(prompt);
 			if (!prompt)
-				return (ft_lstclear(&env_head),ft_lstclear(&tokens), free(prompt), 0);
+				return (ft_lstclear(&env_head), ft_lstclear(&tokens),
+					free(prompt), 0);
 			ft_tokenizer(&tokens, prompt);
 			print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
@@ -67,10 +69,14 @@ int	main(int argc, char **argv, char **env)
 					ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
 					ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
 					ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
+					ft_trim_double_and_single(&tokens);
 					ft_remove(&tokens, "<SPACE>");
 				}
 			}
 			print_linked_list(tokens, "AFTER");
+			cmd = ft_command_line(tokens);
+			print_linked_cmd(cmd, "last struct");
+			ft_lstclear_cmd(&cmd);
 			ft_lstclear(&tokens);
 			free(prompt);
 		}

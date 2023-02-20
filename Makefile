@@ -6,7 +6,7 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/20 18:35:29 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/20 23:43:36 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,25 +39,27 @@ EXEC =	./execution/echo_exec.c \
 		./execution/main_exec.c \
 
 PARS =	./parsing/env_functions.c \
+		./parsing/expand_variable_utils.c \
 		./parsing/expend_double_q.c \
 		./parsing/expend_variable.c \
-		./parsing/expand_variable_utils.c \
-		./parsing/ft_error_checker_utils_2.c \
-		./parsing/ft_tokenizer_utils.c \
-		./parsing/ft_error_checker.c \
-		./parsing/ft_lexer.c \
-		./parsing/ft_remove.c \
-		./parsing/ft_error_checker_utils.c \
-		./parsing/ft_tokenizer.c \
-		./parsing/ft_join_nodes.c \
-		./parsing/ft_join_nodes_utils.c \
+		./parsing/ft_command_line_utils.c \
 		./parsing/ft_command_line.c \
-		./parsing/ft_lexer_file.c \
+		./parsing/ft_error_checker_utils_2.c \
+		./parsing/ft_error_checker_utils.c \
+		./parsing/ft_error_checker.c \
 		./parsing/ft_heredoc.c \
+		./parsing/ft_join_nodes_utils.c \
+		./parsing/ft_join_nodes.c \
+		./parsing/ft_lexer_file.c \
+		./parsing/ft_lexer.c \
+		./parsing/ft_open_file.c \
+		./parsing/ft_remove.c \
+		./parsing/ft_tokenizer_utils.c \
+		./parsing/ft_tokenizer.c \
 
 SIG =	./signal/ft_signal.c
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell_zaka.c   #minishell.c
+SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell.c #minishell_aimen.c #minishell_zaka.c
 # BSRC = 
 
 OBJ = $(SRC:.c=.o)
