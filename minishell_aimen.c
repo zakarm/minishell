@@ -59,6 +59,7 @@ int	main(int argc, char **argv, char **env)
 				}
 			}
 			print_linked_list(tokens, "AFTER");
+			ft_open_file(tokens);
 			ft_lstclear(&tokens);
 			free(prompt);
 		}

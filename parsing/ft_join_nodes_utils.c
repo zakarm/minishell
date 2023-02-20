@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 16:24:28 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 20:27:31 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/20 18:31:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,15 @@
 
 void	join_double_single_with_etc(t_list **tokens, t_list *lst, int *counter)
 {
+	char	*trim;
+
 	if ((!ft_strcmp(lst->key, "<DOUBLE-Q>")) && lst->next
 		&& (!ft_strcmp(lst->next->key, "<COMMAND>")
 			|| !ft_strcmp(lst->next->key, "<FLAG>")))
 	{
+		trim = ft_strtrim(lst->value, "\"");
 		free(lst->value);
-		lst->value = ft_strjoin(ft_strtrim(lst->value, "\""), lst->next->value);
+		lst->value = ft_strjoin(trim, lst->next->value);
 		ft_remove_node(tokens, (lst->next));
 		(*counter)++;
 	}
@@ -27,8 +30,9 @@ void	join_double_single_with_etc(t_list **tokens, t_list *lst, int *counter)
 		&& (!ft_strcmp(lst->next->key, "<COMMAND>")
 			|| !ft_strcmp(lst->next->key, "<FLAG>")))
 	{
+		trim = ft_strtrim(lst->value, "\'");
 		free(lst->value);
-		lst->value = ft_strjoin(ft_strtrim(lst->value, "\'"), lst->next->value);
+		lst->value = ft_strjoin(trim, lst->next->value);
 		ft_remove_node(tokens, (lst->next));
 		(*counter)++;
 	}

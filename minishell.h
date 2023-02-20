@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/20 13:12:41 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/20 19:10:57 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,10 +56,10 @@ typedef struct s_expend
 
 typedef struct s_cmd
 {
+	char			**value;
 	char			*key;
-	char			*value;
-	struct s_list	*next;
-	struct s_list	*prev;
+	struct s_cmd	*next;
+	struct s_cmd	*prev;
 }	t_cmd;
 
 t_list				*ft_lstnew(char *key, char *value);
@@ -96,7 +96,7 @@ void				ft_heredoc(char *delimiter);
 void				ft_lexer_file(t_list **tokens, char *key, char *new);
 
 /* ft_command_line.c */
-void				ft_open_file(t_list *tokens, char *key, int flag);
+void				ft_open_file(t_list *tokens);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
