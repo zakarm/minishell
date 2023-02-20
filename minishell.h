@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 17:29:24 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/20 13:12:41 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ void				echo_exec(char *s, int bool);
 void				pwd_exec(void);
 void				exit_exec(void);
 void				main_exec(char **exec_data, t_list *env);
+void				export_exec(char **data, t_list **env, t_list **exp);
 
 //--------------------------PARS--------------------------
 /* env_functions.c */

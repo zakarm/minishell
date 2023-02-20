@@ -24,6 +24,7 @@ int	main(int argc, char **argv, char **env)
 	char	*prompt;
 	t_list	*env_head;
 	t_list	*tokens;
+	t_list	*exp_head;
 
 	prompt = NULL;
 	env_head = NULL;
@@ -35,6 +36,8 @@ int	main(int argc, char **argv, char **env)
 	if (argc == 1)
 	{
 		get_env(&env_head, env);
+		get_env(&exp_head, env);
+		// char *data[] = {"export", "data", NULL};
 		while (1337)
 		{
 			prompt = readline("MINISHELL ❯ ");

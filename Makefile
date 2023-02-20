@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/20 13:03:43 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/20 13:16:32 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -72,7 +72,7 @@ all : $(NAME)
 
 $(NAME) : $(OBJ)
 	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L $(READLINE_L)
-	@printf "                                                                                          \r" 
+	@echo ""
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
 	@echo ""
 	@echo "███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
@@ -84,9 +84,9 @@ $(NAME) : $(OBJ)
 	
 %.o : %.c minishell.h
 	@$(CC) $(CFLAGS) -I $(READLINE_I)  -c $< -o $@
+	@printf "                                                                                                                              \r" 
 	@printf "$(Y)Compiling ... %-30s $(W) to %s \r" $< $@ 
 	
-
 clean : 
 	@$(RM) $(OBJ)
 	@echo ""
