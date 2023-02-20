@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/20 13:16:32 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/20 15:31:09 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -34,6 +34,7 @@ UTILS =	./utils/ft_lstnew.c \
 EXEC =	./execution/echo_exec.c \
 		./execution/pwd_exec.c \
 		./execution/exit_exec.c \
+		./execution/export_exec.c \
 		./execution/main_exec.c \
 
 PARS =	./parsing/env_functions.c \
@@ -74,6 +75,7 @@ $(NAME) : $(OBJ)
 	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L $(READLINE_L)
 	@echo ""
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
+	clear
 	@echo ""
 	@echo "███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
 	@echo "████$(R)╗$(W) ████$(R)║$(W)██$(R)║$(W)████$(R)╗$(W)  ██$(R)║$(W)██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)  ██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)     ██$(R)║$(W)"
@@ -81,6 +83,8 @@ $(NAME) : $(OBJ)
 	@echo "██$(R)║╚$(W)██$(R)╔╝$(W)██$(R)║$(W)██$(R)║$(W)██$(R)║╚$(W)██$(R)╗$(W)██$(R)║$(W)██$(R)║╚════$(W)██$(R)║$(W)██$(R)╔══$(W)██$(R)║$(W)██$(R)╔══╝  $(W)██$(R)║     $(W)██$(R)║$(W)"
 	@echo "██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)"
 	@echo "$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)"
+	@echo "               			             by $(R)zmrabet$(W) && $(R)ael-mouz$(W)"
+	@echo
 	
 %.o : %.c minishell.h
 	@$(CC) $(CFLAGS) -I $(READLINE_I)  -c $< -o $@
@@ -99,7 +103,7 @@ fclean : clean
 
 re : fclean	all
 
-git :
+git : fclean
 	git status
 	git add .
 	git status

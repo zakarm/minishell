@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/20 13:00:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/20 15:12:40 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void    export_printer(t_list **exp)
     while (lst)
     {
         if (lst->value)
-            printf("declare -x %s = %s", lst->key, lst->value);
+            printf("declare -x %s = %s\n", lst->key, lst->value);
         lst = lst->next;
     }
 }
@@ -40,9 +40,8 @@ void    export_printer(t_list **exp)
 void    export_exec(char **data, t_list **env, t_list **exp)
 {
     int     i;
-    int     k;
     int     len_tab;
-    char    *tab;
+    char    **tab;
 
     i = 1;
     tab = NULL;
@@ -50,11 +49,15 @@ void    export_exec(char **data, t_list **env, t_list **exp)
         export_printer(exp);
     while (data[i])
     {
-        tab = ft_split(data[i], "=");
-        len_tab = len_export(tab);
-        if (len_export(tab) == 2)
+        //printf("%s", data[i]);
+        tab = ft_split(data[i], '=');
+        if (!tab)
+            return ;
+        len_tab = len_matrix(tab);
+        if (len_matrix(tab) == 2)
             ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(tab[1])));
         ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),ft_strdup(tab[1])));
         ft_matclear(tab);
+        i++;
     }
 }

@@ -28,16 +28,18 @@ int	main(int argc, char **argv, char **env)
 
 	prompt = NULL;
 	env_head = NULL;
+	exp_head = NULL;
 	tokens = NULL;
 	(void)argv;
-	atexit(ft_leaks);
+	//atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
-		// char *data[] = {"export", "data", NULL};
+		char *data[] = {"export", NULL};
+		export_exec(data, &env_head, &exp_head);
 		while (1337)
 		{
 			prompt = readline("MINISHELL ❯ ");
