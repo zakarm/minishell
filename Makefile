@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/20 15:31:09 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/20 15:48:32 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,6 +14,7 @@ NAME = minishell
 CC = cc 
 CFLAGS = -Wall -Werror -Wextra -g -O1
 RM = rm -rf
+BIN = bin
 m = "commit"
 
 UTILS =	./utils/ft_lstnew.c \
