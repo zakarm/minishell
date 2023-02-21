@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 19:44:45 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/20 23:39:16 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/21 17:00:55 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,9 @@ t_cmd	*ft_lstnew_cmd(char *key, char **value, int size)
 		p->value[i] = ft_strdup(value[i]);
 	p->key = key;
 	p->value[i] = NULL;
-	p->fd_in = -1;
-	p->fd_out = -1;
+	p->files = NULL;
+	// p->fd_in = -1;
+	// p->fd_out = -1;
 	p->next = NULL;
 	p->prev = NULL;
 	return (p);
@@ -97,6 +98,7 @@ void	ft_lstclear_cmd(t_cmd **lst)
 				swap = (*lst)->next;
 				free((*lst)->key);
 				ft_matclear((*lst)->value);
+				ft_lstclear((*lst)->files);
 				free(*lst);
 				*lst = swap;
 			}

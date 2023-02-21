@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/20 23:33:33 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/21 16:57:45 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 # define MINISHELL_H
 
 # include <fcntl.h>
-# include <stdio.h>
-# include <readline/readline.h>
 # include <readline/history.h>
+# include <readline/readline.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -58,8 +58,9 @@ typedef struct s_cmd
 {
 	char			*key;
 	char			**value;
-	int				fd_in;
-	int				fd_out;
+	struct s_list	*files;
+	// int				fd_in;
+	// int				fd_out;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }					t_cmd;
