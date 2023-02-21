@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/20 23:43:59 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/21 21:32:41 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 void	print_linked_cmd(t_cmd *head, char *key)
 {
-	int	i;
+	t_list	*files;
+	int		i;
 
 	printf("-------------------------------------------------\n");
 	printf("|                  %11s                  |\n", key);
@@ -29,6 +30,14 @@ void	print_linked_cmd(t_cmd *head, char *key)
 		while (head->value[++i])
 			printf("|	%s|%s        %15s          %s|%s	|\n", RED, PURPLE,
 				head->value[i], RED, WHITE);
+		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
+		files = head->files;
+		while (files)
+		{
+			printf("|	%s|%s %14s | %14s %s|%s	|\n", RED, PURPLE,
+				files->key, files->value, RED, WHITE);
+			files = files->next;
+		}
 		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
 		head = head->next;
 		if (head)
@@ -84,7 +93,7 @@ char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size)
 		if (!ft_strcmp((*temp)->key, "<COMMAND>") || !ft_strcmp((*temp)->key,
 				"<FLAG>") || !ft_strcmp((*temp)->key, "<DOUBLE-Q>")
 			|| !ft_strcmp((*temp)->key, "<SINGLE-Q>"))
-				tab[i++] = ft_strdup((*temp)->value);
+			tab[i++] = ft_strdup((*temp)->value);
 		(*temp) = (*temp)->next;
 	}
 	tab[i] = NULL;
