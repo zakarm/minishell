@@ -19,12 +19,67 @@ void	ft_leaks(void)
 	system("leaks minishell");
 }
 
+// int	main(int argc, char **argv, char **env)
+// {
+// 	char	*prompt;
+// 	t_list	*env_head;
+// 	t_list	*tokens;
+// 	t_list	*exp_head;
+
+// 	prompt = NULL;
+// 	env_head = NULL;
+// 	exp_head = NULL;
+// 	tokens = NULL;
+// 	(void)argv;
+// 	//atexit(ft_leaks);
+// 	signal(SIGINT, sigint_handler);
+// 	signal(SIGQUIT, SIG_IGN);
+// 	if (argc == 1)
+// 	{
+// 		get_env(&env_head, env);
+// 		get_env(&exp_head, env);
+// 		char *data[] = {"export", NULL};
+// 		export_exec(data, &env_head, &exp_head);
+// 		while (1337)
+// 		{
+// 			prompt = readline("MINISHELL ❯ ");
+// 			add_history(prompt);
+// 			if (!prompt)
+// 				return (ft_lstclear(&env_head),ft_lstclear(&tokens), free(prompt), 0);
+// 			ft_tokenizer(&tokens, prompt);
+// 			print_linked_list(tokens, "BEFORE");
+// 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
+// 			ft_expend_var(&tokens, env_head);
+// 			ft_remove(&tokens, "<VARIABLE>");
+// 			if (tokens)
+// 			{
+// 				if (ft_error_checker(tokens))
+// 				{
+// 					ft_expend(tokens, env_head);
+// 					ft_join_nodes(&tokens);
+// 					ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
+// 					ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
+// 					ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
+// 					ft_remove(&tokens, "<SPACE>");
+// 				}
+// 			}
+// 			print_linked_list(tokens, "AFTER");
+// 			ft_lstclear(&tokens);
+// 			free(prompt);
+// 		}
+// 		ft_lstclear(&env_head);
+// 	}
+// 	return (0);
+// }
+
 int	main(int argc, char **argv, char **env)
 {
 	char	*prompt;
 	t_list	*env_head;
 	t_list	*tokens;
 	t_list	*exp_head;
+	t_cmd	*cmd;
+	
 
 	prompt = NULL;
 	env_head = NULL;
@@ -45,7 +100,8 @@ int	main(int argc, char **argv, char **env)
 			prompt = readline("MINISHELL ❯ ");
 			add_history(prompt);
 			if (!prompt)
-				return (ft_lstclear(&env_head),ft_lstclear(&tokens), free(prompt), 0);
+				return (ft_lstclear(&env_head), ft_lstclear(&tokens),
+					free(prompt), 0);
 			ft_tokenizer(&tokens, prompt);
 			print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
@@ -60,10 +116,14 @@ int	main(int argc, char **argv, char **env)
 					ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
 					ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
 					ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
+					ft_trim_double_and_single(&tokens);
 					ft_remove(&tokens, "<SPACE>");
 				}
 			}
 			print_linked_list(tokens, "AFTER");
+			cmd = ft_command_line(tokens);
+			print_linked_cmd(cmd, "last struct");
+			ft_lstclear_cmd(&cmd);
 			ft_lstclear(&tokens);
 			free(prompt);
 		}
@@ -71,6 +131,7 @@ int	main(int argc, char **argv, char **env)
 	}
 	return (0);
 }
+
 
 // char	*ft_prompt(void)
 // {
