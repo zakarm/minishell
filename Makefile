@@ -6,7 +6,7 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/20 23:43:36 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/21 16:35:51 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,7 @@ PARS =	./parsing/env_functions.c \
 
 SIG =	./signal/ft_signal.c
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell.c #minishell_aimen.c #minishell_zaka.c
+SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
 # BSRC = 
 
 OBJ = $(SRC:.c=.o)

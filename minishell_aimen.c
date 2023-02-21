@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/20 23:23:12 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/21 16:42:10 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	print_linked_list(t_list *head, char *key)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-			head->value, WHITE);
+				head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");

@@ -1,0 +1,173 @@
+test                    //*///*/*/*///*/
+| test
+echo > <                    //*///*/*/*///*/
+echo | |
+<
+|
+| | |
+hello world
+||||||||
+            
+cat wouaf wouaf
+>
+>>>>>>>>                    //*///*/*/*///*/
+<<<<<<<<<                    //*///*/*/*///*/
+> > > >
+>> >> >> >>                    //*///*/*/*///*/
+~                             ****************
+<<
+/Users                        ****************
+ 
+.                        ****************
+..
+/                        ****************
+\\\
+EechoE
+.echo.
+>echo>
+<echo<
+>>echo>>
+echo
+|echo|
+echo -n
+echo -n
+echo
+
+
+
+
+
+
+
+
+void	ft_insert_into(t_list **tokens, t_list *list, char **tab)
+{
+	int		i;
+	//t_list	*next;
+	//t_list	*prev;
+	t_list	*lst;
+	t_list	*expanded;
+
+	i = 0;
+	expanded= NULL;
+	lst  = *tokens;
+	// if (!*tokens)
+	// {
+	// 	*tokens = expanded;
+	// 	return ;
+	// }
+	while (tab[i])
+	{
+		ft_lexer(&expanded, ft_strdup(tab[i]));
+		if (tab[i + 1])
+			ft_lexer(&expanded, ft_strdup(" "));
+		i++;
+	}
+	// i = 0;
+	// while (lst)
+	// {
+	// 	if (i == pos)
+	// 		break;
+	// 	i++;
+	// 	lst=lst->next;
+	// }
+	// // while (expanded)
+	// // {
+	// // 	printf("%s\n", expanded->value);
+	// // 	expanded=expanded->next;
+	// // }
+	// // exit(0);
+	// // printf("%s", lst->key);
+	// // exit(0);
+	// // if (!lst)
+	// // {
+	// // 	prev = expanded->prev;
+    // //     prev->next = expanded;
+    // //     expanded->prev = prev;
+	// // 	return ;
+	// // }
+
+	// // prev->next = expanded;
+	// // 	expanded->prev = prev->next;
+		
+		
+	// prev = lst->prev;
+    // // expanded->next = lst;
+   	// // expanded->prev = prev;
+    // // lst->prev = expanded;
+    // if (prev) 
+	// {
+	// 	prev->next = expanded;
+	// 	expanded->prev = prev->next;
+	// 	ft_lstlast(expanded)->next = lst->next;
+	// 	ft_lstlast(lst)->next = NULL;
+	// }
+    // else 
+	// {
+	// 	*tokens = expanded;
+	// 	ft_lstlast(expanded)->next = lst->next;
+	// 	ft_lstlast(lst)->next = NULL;
+			
+	// }
+	// int		i;
+	// t_list	*next;
+	// t_list	*prev;
+
+	// i = 0;
+	// next = tokens->next;
+	// prev = tokens->prev;
+	// // free(tokens->key);
+	// // free(tokens->value);
+	// // free(tokens);
+	// // tokens = NULL;
+	// while (tab[i])
+	// {
+	// 	ft_lstadd_back(&lst, );
+	// 	ft_lexer(&prev, tab[i]);
+	// 	if (tab[i + 1])
+	// 		ft_lexer(&prev, " ");
+	// 	i++;
+	// }
+	// ft_remove_node(&tokens, tokens);
+	// ft_lstlast(tokens)->next = next;
+	//printf("%s\n", ft_lstlast(tokens)->value);
+	//printf("%s\n", next->key);
+	//ft_remove(&tokens, "<VARIABLE>");
+	
+	//ft_remove(&tokens, "<VARIABLE>");
+
+	t_list	*temp;
+
+	temp = list;
+	if (list->prev && list->next)
+	{
+		list->prev->next = expanded;
+		ft_lstlast(expanded)->next = list->next;
+		expanded->prev = list->prev;
+		ft_free_node(temp);
+	}
+	else if (!list->prev && list->next)
+	{
+		list = expanded;
+		ft_lstlast(expanded)->next = list->next;
+		list->prev = NULL;
+		*tokens = list;
+		ft_free_node(temp);
+	}
+	else
+	{
+		if (list->prev)
+		{
+			list->prev->next = expanded;
+			//printf("hnaya");
+		}
+		else if (!list->prev && !list->next)
+		{
+			list = expanded;
+			*tokens = list;
+			printf("hnaya");
+		}
+		
+		ft_free_node(temp);
+	}
+}
