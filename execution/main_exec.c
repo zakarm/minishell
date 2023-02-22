@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 19:21:56 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/22 13:24:50 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ void	main_exec(char **exec_data, t_list *env)
 	char	**splited;
 	char	*join;
 	int		i;
+	int		pid;
 
 	init_data(&err, &splited, &join, &i);
 	if (!ft_strcmp(exec_data[0], "echo"))
@@ -74,8 +75,19 @@ void	main_exec(char **exec_data, t_list *env)
 			join = ft_strjoin(splited[i], "/");
 			err = access(ft_strjoin(ft_strdup(join), exec_data[0]), F_OK);
 			if (err == 0)
-				execve(ft_strjoin(join, exec_data[0]), &exec_data[0],
+			{
+				pid = fork();
+				if (pid == 0)
+				{
+					execve(ft_strjoin(join, exec_data[0]), &exec_data[0],
 					from_lst_to_matrix(env));
+				}
+				else if (pid > 0)
+					wait(NULL);
+				else
+					exit(0);
+			}
+				
 			i++;
 		}
 		if (!splited[i] && err != 0)

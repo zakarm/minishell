@@ -93,8 +93,7 @@ int	main(int argc, char **argv, char **env)
 	{
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
-		char *data[] = {"export", NULL};
-		export_exec(data, &env_head, &exp_head);
+		//char *data[] = {"export", NULL};
 		while (1337)
 		{
 			prompt = readline("MINISHELL ❯ ");
@@ -103,7 +102,7 @@ int	main(int argc, char **argv, char **env)
 				return (ft_lstclear(&env_head), ft_lstclear(&tokens),
 					free(prompt), 0);
 			ft_tokenizer(&tokens, prompt);
-			print_linked_list(tokens, "BEFORE");
+			//print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
 			ft_expend_var(&tokens, env_head);
 			ft_remove(&tokens, "<VARIABLE>");
@@ -120,14 +119,17 @@ int	main(int argc, char **argv, char **env)
 					ft_remove(&tokens, "<SPACE>");
 				}
 			}
-			print_linked_list(tokens, "AFTER");
+			//print_linked_list(tokens, "AFTER");
 			cmd = ft_command_line(tokens);
-			print_linked_cmd(cmd, "last struct");
+			//print_linked_cmd(cmd, "last struct");
+			main_exec(cmd->value, env_head);
+			//export_exec(cmd->value, &env_head, &exp_head);
 			ft_lstclear_cmd(&cmd);
 			ft_lstclear(&tokens);
 			free(prompt);
 		}
 		ft_lstclear(&env_head);
+		ft_lstclear(&exp_head);
 	}
 	return (0);
 }

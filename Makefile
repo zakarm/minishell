@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/21 21:29:17 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/22 11:00:52 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,7 @@ PARS =	./parsing/env_functions.c \
 
 SIG =	./signal/ft_signal.c
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
+SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_zaka.c #minishell_aimen.c #minishell.c #minishell_zaka.c
 # BSRC = 
 
 OBJ = $(SRC:.c=.o)

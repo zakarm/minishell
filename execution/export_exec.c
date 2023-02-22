@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/22 10:59:27 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/22 11:08:23 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,11 +72,8 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 
 	i = 1;
 	tab = NULL;
-	sort_linked_list(exp);
-	export_printer(exp);
-	// if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
-	// 	export_printer(exp);
-	exit(0);
+	if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
+		export_printer(exp);
 	while (data[i])
 	{
 		tab = ft_split(data[i], '=');
