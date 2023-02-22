@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/20 23:33:33 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/21 21:34:19 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,7 @@ typedef struct s_cmd
 {
 	char			*key;
 	char			**value;
-	int				fd_in;
-	int				fd_out;
+	struct s_list	*files;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }					t_cmd;
@@ -110,6 +109,9 @@ char				**ft_get_table_of_args(t_list **list, t_list **temp,
 						int *size);
 void				ft_trim_double_and_single(t_list **tokens);
 t_cmd				*ft_command_line(t_list *tokens);
+
+/* ft_open_file.c */
+void				ft_files(t_list *tokens, t_cmd **cmd);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);

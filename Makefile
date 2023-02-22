@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/21 13:25:43 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/21 21:29:17 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,7 +59,7 @@ PARS =	./parsing/env_functions.c \
 
 SIG =	./signal/ft_signal.c
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_zaka.c #minishell_aimen.c minishell.c 
+SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
 # BSRC = 
 
 OBJ = $(SRC:.c=.o)
@@ -78,7 +78,7 @@ $(NAME) : $(OBJ)
 	@$(CC) $(CFLAGS) $(OBJ) -o $@ -lreadline  -L $(READLINE_L)
 	@echo
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
-	clear
+	@clear
 	@echo
 	@echo "\t███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
 	@echo "\t████$(R)╗$(W) ████$(R)║$(W)██$(R)║$(W)████$(R)╗$(W)  ██$(R)║$(W)██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)  ██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)     ██$(R)║$(W)"
@@ -86,13 +86,14 @@ $(NAME) : $(OBJ)
 	@echo "\t██$(R)║╚$(W)██$(R)╔╝$(W)██$(R)║$(W)██$(R)║$(W)██$(R)║╚$(W)██$(R)╗$(W)██$(R)║$(W)██$(R)║╚════$(W)██$(R)║$(W)██$(R)╔══$(W)██$(R)║$(W)██$(R)╔══╝  $(W)██$(R)║     $(W)██$(R)║$(W)"
 	@echo "\t██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)"
 	@echo "\t$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)"
-	@echo "\t               			             by $(R)zmrabet$(W) && $(R)ael-mouz$(W)"
+	@echo "\t                                            by $(R)zmrabet$(W) && $(R)ael-mouz$(W)"
 	@echo
 	
 %.o : %.c minishell.h
 	@$(CC) $(CFLAGS) -I $(READLINE_I)  -c $< -o $@
-	@printf "                                                                                                                              \r" 
-	@printf "\t$(R){$(W) $(Y)Compiling ... %-30s $(W) to %s $(R)}$(W)\r" $< $@
+	@clear
+#@printf "                                                                                                                              \r" 
+	@printf "$(R){$(W) $(Y)Compiling ... %-30s $(W) to %s $(R)}$(W)\r" $< $@
 	
 clean : 
 	@$(RM) $(OBJ)
