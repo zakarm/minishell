@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:20 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/19 10:12:42 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/22 16:49:14 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,4 +95,20 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	}
 	dest[i] = '\0';
 	return (dest);
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	char	*st;
+	char	data;
+
+	st = (char *)s;
+	data = (char)c;
+	while (*st != data)
+	{
+		if (*st == '\0')
+			return (NULL);
+		st++;
+	}
+	return (st);
 }
