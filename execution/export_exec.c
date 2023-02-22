@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/21 15:11:09 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/22 10:59:27 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,36 +24,6 @@ int	len_matrix(char **matrix)
 	return (i);
 }
 
-
-// void sort_list(t_list* list) 
-// { 
-//     int swapped; 
-//     t_list *ptr1; 
-//     t_list *lptr = NULL; 
-
-//     if (list == NULL) 
-//         return; 
-
-//     do
-//     { 
-//         swapped = 0; 
-//         ptr1 = list; 
-
-//         while (ptr1->next != lptr) 
-//         { 
-//             if (strcmp(ptr1->value, ptr1->next->value) > 0) 
-//             {  
-//                 swap(ptr1, ptr1->next); 
-//                 swapped = 1; 
-//             } 
-//             ptr1 = ptr1->next; 
-//         } 
-//         lptr = ptr1; 
-//     } 
-//     while (swapped); 
-// }
-
-
 void	sort_linked_list(t_list **exp)
 {
 	t_list	*lst;
@@ -61,7 +31,6 @@ void	sort_linked_list(t_list **exp)
 	char	*swap;
 
 	lst = *exp;
-
 	while (lst)
 	{
 		lstn = *exp;
@@ -72,7 +41,6 @@ void	sort_linked_list(t_list **exp)
 				swap = lst->value;
 				lst->value = lstn->value;
 				lstn->value = swap;
-
 				swap = lst->key;
 				lst->key = lstn->key;
 				lstn->key = swap;
@@ -111,7 +79,6 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 	exit(0);
 	while (data[i])
 	{
-		//printf("%s", data[i]);
 		tab = ft_split(data[i], '=');
 		if (!tab)
 			return ;
