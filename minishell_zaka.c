@@ -122,7 +122,8 @@ int	main(int argc, char **argv, char **env)
 			//print_linked_list(tokens, "AFTER");
 			cmd = ft_command_line(tokens);
 			//print_linked_cmd(cmd, "last struct");
-			main_exec(cmd->value, env_head);
+			if (cmd->value[0])
+				main_exec(cmd->value, &env_head, &exp_head);
 			//export_exec(cmd->value, &env_head, &exp_head);
 			ft_lstclear_cmd(&cmd);
 			ft_lstclear(&tokens);

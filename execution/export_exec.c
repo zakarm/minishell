@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/22 11:08:23 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/22 15:31:05 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,8 @@ void	export_printer(t_list **exp)
 	{
 		if (lst->value)
 			printf("declare -x %s = %s\n", lst->key, lst->value);
+		else
+			printf("declare -x %s\n", lst->key);
 		lst = lst->next;
 	}
 }
@@ -72,6 +74,7 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 
 	i = 1;
 	tab = NULL;
+	sort_linked_list(exp);
 	if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
 		export_printer(exp);
 	while (data[i])
@@ -81,9 +84,14 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 			return ;
 		len_tab = len_matrix(tab);
 		if (len_matrix(tab) == 2)
+		{
 			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
 				ft_strdup(tab[1])));
-		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(tab[1])));
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+					ft_strdup(tab[1])));
+		}
+		else if (len_matrix(tab) == 1)
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 		ft_matclear(tab);
 		i++;
 	}

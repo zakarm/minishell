@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/22 13:24:50 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/22 15:26:00 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static char	**from_lst_to_matrix(t_list *env)
 		return (NULL);
 	while (env)
 	{
-		join = ft_strjoin(env->key, ft_strdup(""));
+		join = ft_strjoin(env->key, ft_strdup("="));
 		env_tab[i] = ft_strjoin(join, env->value);
 		i++;
 		env = env->next;
@@ -54,7 +54,7 @@ static char	**from_lst_to_matrix(t_list *env)
 	return (env_tab);
 }
 
-void	main_exec(char **exec_data, t_list *env)
+void	main_exec(char **exec_data, t_list **env, t_list **exp)
 {
 	int		err;
 	char	**splited;
@@ -67,9 +67,11 @@ void	main_exec(char **exec_data, t_list *env)
 		echo_exec("Hello", 1);
 	else if (!ft_strcmp(exec_data[0], "exit"))
 		exit_exec();
+	else if (!ft_strcmp(exec_data[0], "export"))
+		export_exec(exec_data, env, exp);
 	else
 	{
-		splited = ft_split(get_value_env(env, "PATH"), ':');
+		splited = ft_split(get_value_env(*env, "PATH"), ':');
 		while (err != 0 && splited[i])
 		{
 			join = ft_strjoin(splited[i], "/");
@@ -80,14 +82,13 @@ void	main_exec(char **exec_data, t_list *env)
 				if (pid == 0)
 				{
 					execve(ft_strjoin(join, exec_data[0]), &exec_data[0],
-					from_lst_to_matrix(env));
+					from_lst_to_matrix(*env));
 				}
 				else if (pid > 0)
 					wait(NULL);
 				else
 					exit(0);
 			}
-				
 			i++;
 		}
 		if (!splited[i] && err != 0)

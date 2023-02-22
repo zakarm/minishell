@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/21 21:34:19 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/22 14:42:04 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ void				ft_files(t_list *tokens, t_cmd **cmd);
 void				echo_exec(char *s, int bool);
 void				pwd_exec(void);
 void				exit_exec(void);
-void				main_exec(char **exec_data, t_list *env);
+void				main_exec(char **exec_data, t_list **env, t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
 
 //--------------------------PARS--------------------------
