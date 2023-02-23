@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/22 16:50:27 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/23 17:54:27 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,8 @@ char				**ft_split(char const *s, char c);
 int					ft_strcmp(char *s1, char *s2);
 int					ft_isalnum(int c);
 void				ft_matclear(char **s);
+int					ft_atoi(const char *str);
+char				*ft_itoa(int n);
 
 char				*ft_check_nl(const char *s);
 char				*test_zero(char *p);
@@ -120,6 +122,9 @@ void				pwd_exec(void);
 void				exit_exec(void);
 void				main_exec(char **exec_data, t_list **env, t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
+char				*get_value_env(t_list *env, char *key);
+void				ft_shlvl_increment(t_list **env);
+
 
 //--------------------------PARS--------------------------
 /* env_functions.c */

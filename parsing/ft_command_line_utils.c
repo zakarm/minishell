@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_command_line_utils.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 19:44:45 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/21 17:49:29 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/23 21:01:19 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ t_cmd	*ft_lstnew_cmd(char *key, char **value, int size)
 	if (!p)
 		return (NULL);
 	i = -1;
-	p->value = malloc(sizeof(char *) * size + 1);
+	p->value = malloc(sizeof(char *) * (size + 1));
 	while (value[++i])
 		p->value[i] = ft_strdup(value[i]);
 	p->key = key;

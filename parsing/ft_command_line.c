@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_command_line.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/21 21:32:41 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/23 20:47:38 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size)
 			(*size)++;
 		(*list) = (*list)->next;
 	}
-	tab = malloc(sizeof(char *) * (*size) + 1);
+	tab = malloc(sizeof(char *) * ((*size) + 1));
 	i = 0;
 	while ((*temp) && ft_strcmp((*temp)->key, "<PIPE>"))
 	{

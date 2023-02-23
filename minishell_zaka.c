@@ -71,7 +71,7 @@ void	ft_leaks(void)
 // 	}
 // 	return (0);
 // }
-
+int g_exit_global;
 int	main(int argc, char **argv, char **env)
 {
 	char	*prompt;
@@ -79,12 +79,13 @@ int	main(int argc, char **argv, char **env)
 	t_list	*tokens;
 	t_list	*exp_head;
 	t_cmd	*cmd;
-	
+	char	*p;
 
 	prompt = NULL;
 	env_head = NULL;
 	exp_head = NULL;
 	tokens = NULL;
+	cmd = NULL;
 	(void)argv;
 	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
@@ -93,14 +94,32 @@ int	main(int argc, char **argv, char **env)
 	{
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
+		g_exit_global = 0;
+		//printf("%s\n", get_value_env(env_head, "SHLVL"));
 		//char *data[] = {"export", NULL};
+		//ft_shlvl_increment(&env_head);
 		while (1337)
 		{
-			prompt = readline("MINISHELL ❯ ");
+			p = NULL;
+			p = ft_strjoin(ft_strdup(" "), CYAN);
+			p = ft_strjoin(p, getenv("USER"));
+			if (!g_exit_global)
+				p = ft_strjoin(p, GREEN);
+			else
+				p = ft_strjoin(p, RED);
+			p = ft_strjoin(p, " ❯ ");
+			p = ft_strjoin(p, WHITE);
+			prompt = readline(p);
+			free(p);
+			// prompt = readline("MINISHELL ❯ ");
 			add_history(prompt);
 			if (!prompt)
+			{
+				//printf("exit\n");
 				return (ft_lstclear(&env_head), ft_lstclear(&tokens),
-					free(prompt), 0);
+					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head), 0);
+			}
+				
 			ft_tokenizer(&tokens, prompt);
 			//print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
@@ -110,20 +129,24 @@ int	main(int argc, char **argv, char **env)
 			{
 				if (ft_error_checker(tokens))
 				{
+					g_exit_global = 0;
 					ft_expend(tokens, env_head);
 					ft_join_nodes(&tokens);
 					ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
 					ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
 					ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
 					ft_trim_double_and_single(&tokens);
-					ft_remove(&tokens, "<SPACE>");
+					if (tokens)
+						ft_remove(&tokens, "<SPACE>");			//print_linked_list(tokens, "AFTER");
+					cmd = ft_command_line(tokens);
+					//print_linked_cmd(cmd, "last struct");
+					if (cmd->value[0])
+						main_exec(cmd->value, &env_head, &exp_head);
 				}
+				else 
+					g_exit_global = 1;
 			}
-			//print_linked_list(tokens, "AFTER");
-			cmd = ft_command_line(tokens);
-			//print_linked_cmd(cmd, "last struct");
-			if (cmd->value[0])
-				main_exec(cmd->value, &env_head, &exp_head);
+
 			//export_exec(cmd->value, &env_head, &exp_head);
 			ft_lstclear_cmd(&cmd);
 			ft_lstclear(&tokens);

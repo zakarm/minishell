@@ -6,13 +6,13 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/23 13:46:43 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/23 20:37:30 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = cc 
-CFLAGS = -Wall -Werror -Wextra -g -O1
+CFLAGS = -Wall -Werror -Wextra -g #-O1 #-fsanitize=address
 RM = rm -rf
 BIN = bin
 m = "commit"
@@ -31,12 +31,15 @@ UTILS =	./utils/ft_lstnew.c \
 		./utils/get_next_line.c \
 		./utils/get_next_line_utils.c \
 		./utils/ft_strtrim.c \
+		./utils/ft_atoi.c \
+		./utils/ft_itoa.c \
 
 EXEC =	./execution/echo_exec.c \
 		./execution/pwd_exec.c \
 		./execution/exit_exec.c \
 		./execution/export_exec.c \
 		./execution/main_exec.c \
+		./execution/ft_dynamic_var.c \
 
 PARS =	./parsing/env_functions.c \
 		./parsing/expand_variable_utils.c \

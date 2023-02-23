@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/20 23:26:43 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/23 18:29:31 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,10 +51,10 @@ int	main(int argc, char **argv, char **env)
 		while (1337)
 		{
 			prompt = readline("MINISHELL ❯ ");
-			add_history(prompt);
 			if (!prompt)
 				return (ft_lstclear(&env_head), ft_lstclear(&tokens),
 					free(prompt), 0);
+			add_history(prompt);
 			ft_tokenizer(&tokens, prompt);
 			print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
