@@ -86,7 +86,7 @@ int	main(int argc, char **argv, char **env)
 	exp_head = NULL;
 	tokens = NULL;
 	(void)argv;
-	//atexit(ft_leaks);
+	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/22 16:58:32 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/23 09:51:16 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,6 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup("\"\"")));
 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 		}
-			
 		ft_matclear(tab);
 		i++;
 	}
