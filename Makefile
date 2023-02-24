@@ -6,13 +6,13 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/24 13:49:26 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/24 19:36:12 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra #-g -O1 -fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
@@ -28,7 +28,7 @@ BANNER		= 	"\t███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)██
 				"\t██$(R)║╚$(W)██$(R)╔╝$(W)██$(R)║$(W)██$(R)║$(W)██$(R)║╚$(W)██$(R)╗$(W)██$(R)║$(W)██$(R)║╚════$(W)██$(R)║$(W)██$(R)╔══$(W)██$(R)║$(W)██$(R)╔══╝  $(W)██$(R)║     $(W)██$(R)║$(W)\n"\
 				"\t██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)\n"\
 				"\t$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)\n"\
-				"\t                                            by $(R)zmrabet$(W) && $(R)ael-mouz$(W)\n"\
+				"\t                                            by $(R)ael-mouz$(W) && $(R)zmrabet$(W)\n"\
 
 UTILS 		=	utils/ft_lstnew.c \
 				utils/ft_lstsize.c \
@@ -53,6 +53,7 @@ EXEC		=	execution/echo_exec.c \
 				execution/export_exec.c \
 				execution/main_exec.c \
 				execution/ft_dynamic_var.c \
+				execution/cd_exec.c \
 
 PARS		=	parsing/env_functions.c \
 				parsing/expand_variable_utils.c \

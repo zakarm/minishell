@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 14:51:11 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 19:18:11 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,8 @@ void	main_exec(char **exec_data, t_list **env, t_list **exp)
 		exit_exec();
 	else if (!ft_strcmp(exec_data[0], "export"))
 		export_exec(exec_data, env, exp);
+	else if (!ft_strcmp(exec_data[0], "cd"))
+		cd_exec(exec_data,env);
 	else
 	{
 		splited = ft_split(get_value_env(*env, "PATH"), ':');
@@ -108,7 +110,7 @@ void	main_exec(char **exec_data, t_list **env, t_list **exp)
 		}
 		if (splited)
 			ft_matclear(splited);
-		// if (!splited[i] && err != 0)
-		// 	printf("minishell: %s: command not found\n", exec_data[0]);
+		if (!splited && !splited[i] && err != 0)
+			printf("minishell: %s: command not found\n", exec_data[0]);
 	}
 }

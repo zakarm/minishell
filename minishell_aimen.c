@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 14:53:42 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 19:24:24 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	print_linked_list(t_list *head, char *key)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-			head->value, WHITE);
+				head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");
@@ -36,49 +36,34 @@ void	ft_leaks(void)
 char	*ft_prompt(int g_exit_global)
 {
 	char	*p;
+	char	*cwd;
+	char	**s;
+	int		i;
 
 	p = NULL;
 	p = ft_strjoin(ft_strdup(" "), CYAN);
+	cwd = getcwd(0, 0);
+	if (!cwd)
+		cwd = ft_strdup("/minishell");
+	s = ft_split(cwd, '/');
+	i = 0;
+	while (s[i])
+		i++;
 	p = ft_strjoin(p, getenv("USER"));
+	p = ft_strjoin(p, " ➪ ");
+	if (i > 0)
+		p = ft_strjoin(p, s[i - 1]);
+	else
+		p = ft_strjoin(p, "∅ /");
 	if (!g_exit_global)
 		p = ft_strjoin(p, GREEN);
 	else
 		p = ft_strjoin(p, RED);
 	p = ft_strjoin(p, " ❯ ");
 	p = ft_strjoin(p, WHITE);
-	return (p);
-}
-
-char	*ft_prompt_2(int g_exit_global)
-{
-	char	*cwd;
-	char	*dir;
-	char	**s;
-	int		i;
-
-	(void)g_exit_global;
-	cwd = getcwd(0, 0);
-	if (!cwd)
-		cwd = ft_strdup("/minishell");
-	i = 0;
-	s = ft_split(cwd, '/');
-	while (s[i])
-		i++;
-	dir = ft_strdup(WHITE);
-	dir = ft_strjoin(dir, "╭─  ");
-	dir = ft_strjoin(dir, CYAN);
-	dir = ft_strjoin(dir, s[i - 1]);
-	dir = ft_strjoin(dir, WHITE);
-	dir = ft_strjoin(dir, "\n╰─");
-	if (!g_exit_global)
-		dir = ft_strjoin(dir, GREEN);
-	else
-		dir = ft_strjoin(dir, RED);
-	dir = ft_strjoin(dir, " ❯ ");
-	dir = ft_strjoin(dir, WHITE);
 	ft_matclear(s);
 	free(cwd);
-	return (dir);
+	return (p);
 }
 
 int	main(int argc, char **argv, char **env)
@@ -119,10 +104,10 @@ int	main(int argc, char **argv, char **env)
 					0);
 			ft_tokenizer(&tokens, prompt);
 			// print_linked_list(tokens, "BEFORE");
-			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
 			if (tokens && ft_error_checker(tokens))
 			{
 				g_exit_global = 0;
+				ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
 				ft_expend(tokens, env_head);
@@ -150,6 +135,39 @@ int	main(int argc, char **argv, char **env)
 	}
 	return (0);
 }
+
+// char	*ft_prompt_2(int g_exit_global)
+// {
+// 	char	*cwd;
+// 	char	*dir;
+// 	char	**s;
+// 	int		i;
+
+// 	(void)g_exit_global;
+// 	cwd = getcwd(0, 0);
+// 	if (!cwd)
+// 		cwd = ft_strdup("/minishell");
+// 	i = 0;
+// 	s = ft_split(cwd, '/');
+// 	while (s[i])
+// 		i++;
+// 	dir = ft_strdup(WHITE);
+// 	dir = ft_strjoin(dir, "╭─  ");
+// 	dir = ft_strjoin(dir, CYAN);
+// 	dir = ft_strjoin(dir, s[i - 1]);
+// 	dir = ft_strjoin(dir, WHITE);
+// 	dir = ft_strjoin(dir, "\n╰─");
+// 	if (!g_exit_global)
+// 		dir = ft_strjoin(dir, GREEN);
+// 	else
+// 		dir = ft_strjoin(dir, RED);
+// 	dir = ft_strjoin(dir, " ❯ ");
+// 	dir = ft_strjoin(dir, WHITE);
+// 	ft_matclear(s);
+// 	free(cwd);
+// 	return (dir);
+// }
+
 // int		g_exit_global;
 
 // int	main(int argc, char **argv, char **env)
