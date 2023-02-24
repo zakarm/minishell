@@ -6,18 +6,21 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 14:48:57 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 21:39:09 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	print_l(t_list *list)
+void	print_l(t_list *files)
 {
+	t_list	*list;
+
+	list = files;
 	while (list)
 	{
 		printf("|	%s|%s %14s | %14s %s|%s	|\n", RED, PURPLE, list->key,
-			list->value, RED, WHITE);
+						list->value, RED, WHITE);
 		list = list->next;
 	}
 	printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
@@ -35,14 +38,15 @@ void	print_linked_cmd(t_cmd *head, char *key)
 	{
 		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
 		printf("|	%s|%s          %11s            %s|%s	|\n", RED, PURPLE,
-			head->key, RED, WHITE);
+						head->key, RED, WHITE);
 		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
 		i = -1;
 		while (head->value[++i])
 			printf("|	%s|%s        %15s          %s|%s	|\n", RED, PURPLE,
-				head->value[i], RED, WHITE);
+							head->value[i], RED, WHITE);
 		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
 		files = head->files;
+		print_l(files);
 		head = head->next;
 		if (head)
 			printf("|                       ⇵                       |\n");
@@ -126,7 +130,7 @@ t_cmd	*ft_command_line(t_list *tokens)
 		size = 0;
 		tab = ft_get_table_of_args(&list, &temp, &size);
 		ft_lstadd_back_cmd(&cmd, ft_lstnew_cmd(ft_strdup("<CMD-LINE>"), tab,
-				size));
+					size));
 		ft_matclear(tab);
 	}
 	return (cmd);
