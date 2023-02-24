@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/23 20:37:30 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/24 12:48:04 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = minishell
 CC = cc 
-CFLAGS = -Wall -Werror -Wextra -g #-O1 #-fsanitize=address
+CFLAGS = -Wall -Werror -Wextra #-g -O1 -fsanitize=address
 RM = rm -rf
 BIN = bin
 m = "commit"
@@ -62,7 +62,7 @@ PARS =	./parsing/env_functions.c \
 
 SIG =	./signal/ft_signal.c
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_zaka.c #minishell_aimen.c #minishell.c #minishell_zaka.c
+SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
 
 OBJ = $(SRC:.c=.o)
 

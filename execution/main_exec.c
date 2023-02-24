@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_exec.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/23 21:18:38 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 11:17:46 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ void	main_exec(char **exec_data, t_list **env, t_list **exp)
 		}
 		if (splited)
 			ft_matclear(splited);
-		if (!splited[i] && err != 0)
-			printf("minishell: %s: command not found\n", exec_data[0]);
+		// if (!splited[i] && err != 0)
+		// 	printf("minishell: %s: command not found\n", exec_data[0]);
 	}
 }

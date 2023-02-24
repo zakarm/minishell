@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/19 20:12:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 11:28:22 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ char	*ft_get_var(char *str, int *i, int *s, int *len)
 	{
 		while (str[*i] && str[*i] != '$')
 			(*i)++;
-		(*i)++;
+		if (str[*i] && str[*i] == '$')
+			(*i)++;
 		*s = *i;
 		while (str[*i] && ft_issymbol(str[*i]))
 			(*i)++;
@@ -47,18 +48,22 @@ char	*ft_get_value(t_list *env, char *var)
 {
 	t_list	*head;
 	char	*value;
+	char	*trim;
 
+	trim = NULL;
 	head = env;
 	value = NULL;
 	while (env)
 	{
-		if (!ft_strcmp(&var[1], env->key))
+		trim = ft_strtrim(var, "$");
+		if (!ft_strcmp(trim, env->key))
 			value = ft_strdup(env->value);
 		env = env->next;
 	}
 	if (!value)
 		value = ft_strdup("");
 	env = head;
+	free(trim);
 	free(var);
 	return (value);
 }
