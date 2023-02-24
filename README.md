@@ -51,7 +51,7 @@ exit:
 
 
 ```
-#include "minishell.h"
+#include "include/minishell.h"
 
 void	print_linked_list(t_list *head, char *key)
 {

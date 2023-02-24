@@ -6,11 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:57:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/11 23:35:00 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 void	get_env(t_list **head, char **env)
 {

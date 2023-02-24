@@ -6,11 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 19:58:18 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/17 14:09:19 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 void	ft_lexer_file(t_list **tokens, char *key, char *new)
 {

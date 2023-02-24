@@ -6,11 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 12:03:05 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 14:53:42 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "include/minishell.h"
 
 int		g_exit_global;
 
@@ -22,7 +22,7 @@ void	print_linked_list(t_list *head, char *key)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-				head->value, WHITE);
+			head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");
@@ -33,7 +33,7 @@ void	ft_leaks(void)
 	system("leaks minishell");
 }
 
-char	*ft_prompt(g_exit_global)
+char	*ft_prompt(int g_exit_global)
 {
 	char	*p;
 
@@ -49,7 +49,7 @@ char	*ft_prompt(g_exit_global)
 	return (p);
 }
 
-char	*ft_prompt_2(g_exit_global)
+char	*ft_prompt_2(int g_exit_global)
 {
 	char	*cwd;
 	char	*dir;
@@ -70,7 +70,7 @@ char	*ft_prompt_2(g_exit_global)
 	dir = ft_strjoin(dir, s[i - 1]);
 	dir = ft_strjoin(dir, WHITE);
 	dir = ft_strjoin(dir, "\n╰─");
-	if(!g_exit_global)
+	if (!g_exit_global)
 		dir = ft_strjoin(dir, GREEN);
 	else
 		dir = ft_strjoin(dir, RED);
@@ -109,10 +109,9 @@ int	main(int argc, char **argv, char **env)
 		//ft_shlvl_increment(&env_head);
 		while (1337)
 		{
-			p = ft_prompt_2(g_exit_global);
+			p = ft_prompt(g_exit_global);
 			prompt = readline(p);
 			free(p);
-			// prompt = readline("MINISHELL ❯ ");
 			add_history(prompt);
 			if (!prompt)
 				return (ft_lstclear(&env_head), ft_lstclear(&tokens),

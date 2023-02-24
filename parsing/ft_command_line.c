@@ -3,14 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   ft_command_line.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/23 20:47:38 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 14:48:57 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
+
+void	print_l(t_list *list)
+{
+	while (list)
+	{
+		printf("|	%s|%s %14s | %14s %s|%s	|\n", RED, PURPLE, list->key,
+			list->value, RED, WHITE);
+		list = list->next;
+	}
+	printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
+}
 
 void	print_linked_cmd(t_cmd *head, char *key)
 {
@@ -32,13 +43,6 @@ void	print_linked_cmd(t_cmd *head, char *key)
 				head->value[i], RED, WHITE);
 		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
 		files = head->files;
-		while (files)
-		{
-			printf("|	%s|%s %14s | %14s %s|%s	|\n", RED, PURPLE,
-				files->key, files->value, RED, WHITE);
-			files = files->next;
-		}
-		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
 		head = head->next;
 		if (head)
 			printf("|                       ⇵                       |\n");

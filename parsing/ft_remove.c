@@ -6,11 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 23:47:20 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 11:17:18 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 14:41:55 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 void	ft_free_node(t_list *temp)
 {
@@ -59,11 +59,11 @@ void	ft_remove(t_list **tokens, char *key)
 		if (ft_strcmp(list->key, key))
 		{
 			ft_lstadd_back(&new, ft_lstnew(ft_strdup(list->key),
-						ft_strdup(list->value)));
+					ft_strdup(list->value)));
 			list = list->next;
 		}
 		else if (list->next && !ft_strcmp(list->key, key)
-				&& !ft_strcmp(list->next->key, "<SPACE>"))
+			&& !ft_strcmp(list->next->key, "<SPACE>"))
 			list = list->next->next;
 		else
 			list = list->next;

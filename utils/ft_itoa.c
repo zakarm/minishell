@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/23 17:50:39 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/23 17:51:11 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 14:42:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 static int	ft_numbers(long n)
 {
@@ -40,9 +40,9 @@ static char	leeszero(long *nb)
 
 char	*ft_itoa(int n)
 {
-	char *p;
-	int k;
-	long nb;
+	char	*p;
+	int		k;
+	long	nb;
 
 	nb = n;
 	k = ft_numbers(n);

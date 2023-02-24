@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_command_line_utils.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 19:44:45 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/23 21:01:19 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 t_cmd	*ft_lstnew_cmd(char *key, char **value, int size)
 {

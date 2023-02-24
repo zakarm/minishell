@@ -1,4 +1,4 @@
-#include "minishell.h"
+#include "include/minishell.h"
 
 void	print_linked_list(t_list *head, char *key)
 {
@@ -45,7 +45,8 @@ void	ft_leaks(void)
 // 			prompt = readline("MINISHELL ❯ ");
 // 			add_history(prompt);
 // 			if (!prompt)
-// 				return (ft_lstclear(&env_head),ft_lstclear(&tokens), free(prompt), 0);
+// 				return (ft_lstclear(&env_head),ft_lstclear(&tokens),
+//						free(prompt), 0);
 // 			ft_tokenizer(&tokens, prompt);
 // 			print_linked_list(tokens, "BEFORE");
 // 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
@@ -71,7 +72,7 @@ void	ft_leaks(void)
 // 	}
 // 	return (0);
 // }
-int g_exit_global;
+int		g_exit_global;
 int	main(int argc, char **argv, char **env)
 {
 	char	*prompt;
@@ -117,9 +118,9 @@ int	main(int argc, char **argv, char **env)
 			{
 				//printf("exit\n");
 				return (ft_lstclear(&env_head), ft_lstclear(&tokens),
-					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head), 0);
+					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
+					0);
 			}
-				
 			ft_tokenizer(&tokens, prompt);
 			//print_linked_list(tokens, "BEFORE");
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
@@ -137,16 +138,16 @@ int	main(int argc, char **argv, char **env)
 					ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
 					ft_trim_double_and_single(&tokens);
 					if (tokens)
-						ft_remove(&tokens, "<SPACE>");			//print_linked_list(tokens, "AFTER");
+						ft_remove(&tokens, "<SPACE>");
+					//print_linked_list(tokens, "AFTER");
 					cmd = ft_command_line(tokens);
 					//print_linked_cmd(cmd, "last struct");
 					if (cmd->value[0])
 						main_exec(cmd->value, &env_head, &exp_head);
 				}
-				else 
+				else
 					g_exit_global = 1;
 			}
-
 			//export_exec(cmd->value, &env_head, &exp_head);
 			ft_lstclear_cmd(&cmd);
 			ft_lstclear(&tokens);
@@ -157,7 +158,6 @@ int	main(int argc, char **argv, char **env)
 	}
 	return (0);
 }
-
 
 // char	*ft_prompt(void)
 // {

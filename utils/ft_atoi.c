@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/23 17:49:05 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/23 17:49:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 14:42:33 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 int	ft_atoi(const char *str)
 {
-	int signe;
-	int res;
-	int i;
+	int	signe;
+	int	res;
+	int	i;
 
 	signe = 1;
 	res = 0;

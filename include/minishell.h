@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/23 17:54:27 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 14:43:15 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,7 +124,6 @@ void				main_exec(char **exec_data, t_list **env, t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
 char				*get_value_env(t_list *env, char *key);
 void				ft_shlvl_increment(t_list **env);
-
 
 //--------------------------PARS--------------------------
 /* env_functions.c */

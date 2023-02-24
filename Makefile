@@ -6,72 +6,80 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/24 12:48:04 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/24 13:49:26 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = minishell
-CC = cc 
-CFLAGS = -Wall -Werror -Wextra #-g -O1 -fsanitize=address
-RM = rm -rf
-BIN = bin
-m = "commit"
+NAME		=	minishell
+CC			=	cc
+CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+RM			=	rm -rf
+BIN			=	obj/
+m			=	"commit"
+W			=	$(shell tput -Txterm setaf 7)
+R			=	$(shell tput -Txterm setaf 1)
+Y			=	$(shell tput -Txterm setaf 3)
+READLINE_L	=	$(shell brew --prefix readline)/lib
+READLINE_I	=	$(shell brew --prefix readline)/include
 
-UTILS =	./utils/ft_lstnew.c \
-		./utils/ft_lstsize.c \
-		./utils/ft_lstlast.c \
-		./utils/ft_lstadd_back.c \
-		./utils/str_functions.c \
-		./utils/ft_puts.c \
-		./utils/ft_split.c \
-		./utils/ft_strcmp.c \
-		./utils/ft_isalnum.c \
-		./utils/ft_lstclear.c \
-		./utils/ft_matclear.c \
-		./utils/get_next_line.c \
-		./utils/get_next_line_utils.c \
-		./utils/ft_strtrim.c \
-		./utils/ft_atoi.c \
-		./utils/ft_itoa.c \
+BANNER		= 	"\t███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)\n"\
+				"\t████$(R)╗$(W) ████$(R)║$(W)██$(R)║$(W)████$(R)╗$(W)  ██$(R)║$(W)██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)  ██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)     ██$(R)║$(W)\n"\
+				"\t██$(R)╔$(W)████$(R)╔$(W)██$(R)║$(W)██$(R)║$(W)██$(R)╔$(W)██$(R)╗ $(W)██$(R)║$(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)║$(W)█████$(R)╗  $(W)██$(R)║     $(W)██$(R)║$(W)\n"\
+				"\t██$(R)║╚$(W)██$(R)╔╝$(W)██$(R)║$(W)██$(R)║$(W)██$(R)║╚$(W)██$(R)╗$(W)██$(R)║$(W)██$(R)║╚════$(W)██$(R)║$(W)██$(R)╔══$(W)██$(R)║$(W)██$(R)╔══╝  $(W)██$(R)║     $(W)██$(R)║$(W)\n"\
+				"\t██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)\n"\
+				"\t$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)\n"\
+				"\t                                            by $(R)zmrabet$(W) && $(R)ael-mouz$(W)\n"\
 
-EXEC =	./execution/echo_exec.c \
-		./execution/pwd_exec.c \
-		./execution/exit_exec.c \
-		./execution/export_exec.c \
-		./execution/main_exec.c \
-		./execution/ft_dynamic_var.c \
+UTILS 		=	utils/ft_lstnew.c \
+				utils/ft_lstsize.c \
+				utils/ft_lstlast.c \
+				utils/ft_lstadd_back.c \
+				utils/str_functions.c \
+				utils/ft_puts.c \
+				utils/ft_split.c \
+				utils/ft_strcmp.c \
+				utils/ft_isalnum.c \
+				utils/ft_lstclear.c \
+				utils/ft_matclear.c \
+				utils/get_next_line.c \
+				utils/get_next_line_utils.c \
+				utils/ft_strtrim.c \
+				utils/ft_atoi.c \
+				utils/ft_itoa.c \
 
-PARS =	./parsing/env_functions.c \
-		./parsing/expand_variable_utils.c \
-		./parsing/expend_double_q.c \
-		./parsing/expend_variable.c \
-		./parsing/ft_command_line_utils.c \
-		./parsing/ft_command_line.c \
-		./parsing/ft_error_checker_utils_2.c \
-		./parsing/ft_error_checker_utils.c \
-		./parsing/ft_error_checker.c \
-		./parsing/ft_heredoc.c \
-		./parsing/ft_join_nodes_utils.c \
-		./parsing/ft_join_nodes.c \
-		./parsing/ft_lexer_file.c \
-		./parsing/ft_lexer.c \
-		./parsing/ft_open_file.c \
-		./parsing/ft_remove.c \
-		./parsing/ft_tokenizer_utils.c \
-		./parsing/ft_tokenizer.c \
+EXEC		=	execution/echo_exec.c \
+				execution/pwd_exec.c \
+				execution/exit_exec.c \
+				execution/export_exec.c \
+				execution/main_exec.c \
+				execution/ft_dynamic_var.c \
 
-SIG =	./signal/ft_signal.c
+PARS		=	parsing/env_functions.c \
+				parsing/expand_variable_utils.c \
+				parsing/expend_double_q.c \
+				parsing/expend_variable.c \
+				parsing/ft_command_line_utils.c \
+				parsing/ft_command_line.c \
+				parsing/ft_error_checker_utils_2.c \
+				parsing/ft_error_checker_utils.c \
+				parsing/ft_error_checker.c \
+				parsing/ft_heredoc.c \
+				parsing/ft_join_nodes_utils.c \
+				parsing/ft_join_nodes.c \
+				parsing/ft_lexer_file.c \
+				parsing/ft_lexer.c \
+				parsing/ft_open_file.c \
+				parsing/ft_remove.c \
+				parsing/ft_tokenizer_utils.c \
+				parsing/ft_tokenizer.c \
 
-SRC = $(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
+SIG			=	signal/ft_signal.c
 
-OBJ = $(SRC:.c=.o)
+SRC			=	$(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
 
-W = $(shell tput -Txterm setaf 7)
-R = $(shell tput -Txterm setaf 1)
-Y = $(shell tput -Txterm setaf 3)
+OBJ			=	$(addprefix $(BIN),$(SRC:.c=.o))
 
-READLINE_L = $(shell brew --prefix readline)/lib
-READLINE_I = $(shell brew --prefix readline)/include
+HEADER		=	include/minishell.h
 
 all : $(NAME)
 
@@ -80,26 +88,15 @@ $(NAME) : $(OBJ)
 	@echo
 	@echo "$(Y)Generate  ... $@$(W)"  "executable"
 	@clear
-	@echo
-	@echo "\t███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)███$(R)╗$(W)   ██$(R)╗$(W)██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)  ██$(R)╗$(W)███████$(R)╗$(W)██$(R)╗$(W)     ██$(R)╗$(W)"
-	@echo "\t████$(R)╗$(W) ████$(R)║$(W)██$(R)║$(W)████$(R)╗$(W)  ██$(R)║$(W)██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)  ██$(R)║$(W)██$(R)╔════╝$(W)██$(R)║$(W)     ██$(R)║$(W)"
-	@echo "\t██$(R)╔$(W)████$(R)╔$(W)██$(R)║$(W)██$(R)║$(W)██$(R)╔$(W)██$(R)╗ $(W)██$(R)║$(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)║$(W)█████$(R)╗  $(W)██$(R)║     $(W)██$(R)║$(W)"
-	@echo "\t██$(R)║╚$(W)██$(R)╔╝$(W)██$(R)║$(W)██$(R)║$(W)██$(R)║╚$(W)██$(R)╗$(W)██$(R)║$(W)██$(R)║╚════$(W)██$(R)║$(W)██$(R)╔══$(W)██$(R)║$(W)██$(R)╔══╝  $(W)██$(R)║     $(W)██$(R)║$(W)"
-	@echo "\t██$(R)║ ╚═╝ $(W)██$(R)║$(W)██$(R)║$(W)██$(R)║ ╚$(W)████$(R)║$(W)██$(R)║$(W)███████$(R)║$(W)██$(R)║  $(W)██$(R)║$(W)███████$(R)╗$(W)███████$(R)╗$(W)███████$(R)╗$(W)"
-	@echo "\t$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)"
-	@echo "\t                                            by $(R)zmrabet$(W) && $(R)ael-mouz$(W)"
-	@echo
-	
-%.o : %.c minishell.h
+	@echo $(BANNER)
+
+$(BIN)%.o : %.c $(HEADER)
+	@mkdir -p $(@D)
 	@$(CC) $(CFLAGS) -I $(READLINE_I)  -c $< -o $@
 	@clear
-#@printf "                                                                                                                              \r" 
 	@printf "$(R){$(W) $(Y)Compiling ... %-30s $(W) to %s $(R)}$(W)\r" $< $@
 
-# $(BIN):
-# 	mkdir $(BINDIR)
-	
-clean : 
+clean :
 	@$(RM) $(OBJ)
 	@echo
 	@echo "[$(R)Delete Object Files : $(W)$(OBJ)]"

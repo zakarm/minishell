@@ -6,11 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 11:17:46 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/24 14:51:11 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 static void	init_data(int *err, char ***splited, char **join, int *i)
 {
@@ -76,7 +76,6 @@ void	main_exec(char **exec_data, t_list **env, t_list **exp)
 		data = NULL;
 		while (err != 0 && splited[i])
 		{
-			
 			if (exec_data[0][0] != '.' && !ft_strchr(exec_data[0], '/'))
 			{
 				join = ft_strjoin(ft_strdup(splited[i]), "/");

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   export_exec.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/23 09:51:16 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/24 14:50:23 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "../include/minishell.h"
 
 int	len_matrix(char **matrix)
 {
@@ -45,7 +45,7 @@ void	sort_linked_list(t_list **exp)
 				lst->key = lstn->key;
 				lstn->key = swap;
 			}
-			lstn = lstn ->next;
+			lstn = lstn->next;
 		}
 		lst = lst->next;
 	}
@@ -86,14 +86,15 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 		if (len_matrix(tab) == 2)
 		{
 			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
-				ft_strdup(tab[1])));
+					ft_strdup(tab[1])));
 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
 					ft_strdup(tab[1])));
 		}
 		else if (len_matrix(tab) == 1)
 		{
 			if (ft_strchr(data[i], '='))
-				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup("\"\"")));
+				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
+						ft_strdup("\"\"")));
 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 		}
 		ft_matclear(tab);
