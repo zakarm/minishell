@@ -10,7 +10,7 @@ void	print_linked_list(t_list *head, char *key)
 	while (head)
 	{
 		printf("| %s%15s%s | %s%15s%s |\n", YELLOW, head->key, WHITE, GREEN,
-				head->value, WHITE);
+			head->value, WHITE);
 		head = head->next;
 	}
 	printf("-------------------------------------\n");
@@ -32,7 +32,7 @@ char	*ft_prompt(int g_exit_global)
 	p = ft_strjoin(ft_strdup(" "), CYAN);
 	cwd = getcwd(0, 0);
 	if (!cwd)
-		cwd = ft_strdup("/minishell");
+		cwd = ft_strdup("∅/");
 	s = ft_split(cwd, '/');
 	i = 0;
 	while (s[i])
@@ -42,7 +42,7 @@ char	*ft_prompt(int g_exit_global)
 	if (i > 0)
 		p = ft_strjoin(p, s[i - 1]);
 	else
-		p = ft_strjoin(p, "∅ /");
+		p = ft_strjoin(p, "∅/");
 	if (!g_exit_global)
 		p = ft_strjoin(p, GREEN);
 	else
@@ -77,9 +77,7 @@ int	main(int argc, char **argv, char **env)
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
 		g_exit_global = 0;
-		//printf("%s\n", get_value_env(env_head, "SHLVL"));
-		//char *data[] = {"export", NULL};
-		//ft_shlvl_increment(&env_head);
+		ft_shell_lvl(&env_head);
 		while (1337)
 		{
 			p = ft_prompt(g_exit_global);
@@ -91,12 +89,14 @@ int	main(int argc, char **argv, char **env)
 					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
 					0);
 			ft_tokenizer(&tokens, prompt);
-			print_linked_list(tokens, "BEFORE");
+			// print_linked_list(tokens, "BEFORE");
+			// herdoc beffor parse err
+			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
+			ft_join_delimiter(&tokens);
+			// herdoc beffor parse err
 			if (tokens && ft_error_checker(tokens))
 			{
 				g_exit_global = 0;
-				ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
-				ft_join_delimiter(&tokens);
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
 				ft_expend(tokens, env_head);
@@ -106,9 +106,10 @@ int	main(int argc, char **argv, char **env)
 				ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
 				ft_trim_double_and_single(&tokens);
 				ft_remove(&tokens, "<SPACE>");
-				print_linked_list(tokens, "AFTER");
+				// print_linked_list(tokens, "AFTER");
 				cmd = ft_command_line(tokens);
-				print_linked_cmd(cmd, "last struct");
+				ft_files(tokens, &cmd);
+				// print_linked_cmd(cmd, "last struct");
 				if (cmd->value[0])
 					main_exec(cmd->value, &env_head, &exp_head);
 			}
@@ -124,3 +125,35 @@ int	main(int argc, char **argv, char **env)
 	}
 	return (0);
 }
+
+// char	*ft_prompt_2(int g_exit_global)
+// {
+// 	char	*cwd;
+// 	char	*dir;
+// 	char	**s;
+// 	int		i;
+
+// 	(void)g_exit_global;
+// 	cwd = getcwd(0, 0);
+// 	if (!cwd)
+// 		cwd = ft_strdup("/minishell");
+// 	i = 0;
+// 	s = ft_split(cwd, '/');
+// 	while (s[i])
+// 		i++;
+// 	dir = ft_strdup(WHITE);
+// 	dir = ft_strjoin(dir, "╭─  ");
+// 	dir = ft_strjoin(dir, CYAN);
+// 	dir = ft_strjoin(dir, s[i - 1]);
+// 	dir = ft_strjoin(dir, WHITE);
+// 	dir = ft_strjoin(dir, "\n╰─");
+// 	if (!g_exit_global)
+// 		dir = ft_strjoin(dir, GREEN);
+// 	else
+// 		dir = ft_strjoin(dir, RED);
+// 	dir = ft_strjoin(dir, " ❯ ");
+// 	dir = ft_strjoin(dir, WHITE);
+// 	ft_matclear(s);
+// 	free(cwd);
+// 	return (dir);
+// }

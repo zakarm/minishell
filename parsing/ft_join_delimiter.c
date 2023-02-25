@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_join_delimiter.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/25 13:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/25 14:00:58 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/25 15:43:24 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,15 @@
 static void	ft_joiner_command_flag_double_single(t_list **tokens, t_list *lst,
 		int *counter)
 {
-	char *data;
+	char	*data;
 
 	data = NULL;
 	if ((!ft_strcmp(lst->key, "<DELIMITER>")) && lst->next
 		&& (!ft_strcmp(lst->next->key, "<COMMAND>")
 			|| !ft_strcmp(lst->next->key, "<FLAG>")
 			|| !ft_strcmp(lst->next->key, "<SINGLE-Q>")
-			|| !ft_strcmp(lst->next->key, "<DOUBLE-Q>")))
+			|| !ft_strcmp(lst->next->key, "<DOUBLE-Q>")
+			|| !ft_strcmp(lst->next->key, "<VARIABLE>")))
 	{
 		if (!ft_strcmp(lst->next->key, "<DOUBLE-Q>"))
 		{

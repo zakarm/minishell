@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/25 13:52:59 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/25 22:40:56 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <stdio.h>
 # include <fcntl.h>
-# include <readline/history.h>
+# include <stdio.h>
 # include <readline/readline.h>
+# include <readline/history.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -118,13 +118,16 @@ void				ft_files(t_list *tokens, t_cmd **cmd);
 
 //--------------------------EXEC--------------------------
 void				echo_exec(char *s, int bool);
-void				pwd_exec(void);
+void				pwd_exec(t_list **env);
 void				exit_exec(void);
 void				cd_exec(char **p, t_list **env);
+void				unset_exec(void);
+void				set_env(t_list **env, char *key, char *new_value);
 void				main_exec(char **exec_data, t_list **env, t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
 char				*get_value_env(t_list *env, char *key);
-void				ft_shlvl_increment(t_list **env);
+void				ft_shell_lvl(t_list **env);
+// void				ft_shlvl_increment(t_list **env);
 
 //--------------------------PARS--------------------------
 /* env_functions.c */
