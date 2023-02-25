@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/24 21:57:24 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/25 13:49:29 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -67,6 +67,7 @@ PARS		=	parsing/env_functions.c \
 				parsing/ft_heredoc.c \
 				parsing/ft_join_nodes_utils.c \
 				parsing/ft_join_nodes.c \
+				parsing/ft_join_delimiter.c \
 				parsing/ft_lexer_file.c \
 				parsing/ft_lexer.c \
 				parsing/ft_open_file.c \
@@ -76,7 +77,7 @@ PARS		=	parsing/env_functions.c \
 
 SIG			=	signal/ft_signal.c
 
-SRC			=	$(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_aimen.c #minishell.c #minishell_zaka.c
+SRC			=	$(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) minishell_zaka.c #minishell_aimen.c #minishell.c
 
 OBJ			=	$(addprefix $(BIN),$(SRC:.c=.o))
 

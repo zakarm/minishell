@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 19:26:26 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/25 13:52:59 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <fcntl.h>
 # include <stdio.h>
-# include <readline/readline.h>
+# include <fcntl.h>
 # include <readline/history.h>
+# include <readline/readline.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -120,7 +120,7 @@ void				ft_files(t_list *tokens, t_cmd **cmd);
 void				echo_exec(char *s, int bool);
 void				pwd_exec(void);
 void				exit_exec(void);
-void				cd_exec(char **p,t_list **env);
+void				cd_exec(char **p, t_list **env);
 void				main_exec(char **exec_data, t_list **env, t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
 char				*get_value_env(t_list *env, char *key);
@@ -184,6 +184,7 @@ void				ft_join_nodes(t_list **tokens);
 /* ft_join_nodes_utils.c */
 void				join_double_single_with_etc(t_list **tokens, t_list *lst,
 						int *counter);
+void				ft_join_delimiter(t_list **tokens);
 
 //---------------------------SIGNAL----------------------------
 void				sigint_handler(int signum);
