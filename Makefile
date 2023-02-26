@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
+#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/26 13:19:31 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/26 16:23:54 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -122,6 +122,9 @@ git : fclean
 	git status
 	git commit -m "$(m)"
 	git push
+
+norm : 
+	@./tools/norm.sh
 
 .SILENT : $(NAME)
 

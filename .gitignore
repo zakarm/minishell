@@ -1,5 +1,8 @@
-./READEME.md
-./errrrrrr.text
-./.tldr
+.vscode
+tools/.tldr
+tools/errrrrrr.text
+tools/targets.log
+tools/dryrun.log
 obj
+READEME.md
 minishell.dSYM
