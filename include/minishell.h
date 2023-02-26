@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/26 18:13:05 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/26 18:15:58 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -191,6 +191,7 @@ void				ft_join_nodes(t_list **tokens);
 void				join_double_single_with_etc(t_list **tokens, t_list *lst,
 						int *counter);
 void				ft_join_delimiter(t_list **tokens);
+void				double_sinngle_trimmer(t_list **tokens);
 
 //---------------------------SIGNAL----------------------------
 void				sigint_handler(int signum);
