@@ -1,4 +1,16 @@
-#include "include/minishell.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   shell_ael-mouz.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
+/*   Updated: 2023/02/26 16:34:22 by zmrabet          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/minishell.h"
 
 int		g_exit_global;
 
@@ -89,7 +101,7 @@ int	main(int argc, char **argv, char **env)
 					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
 					0);
 			ft_tokenizer(&tokens, prompt);
-			// print_linked_list(tokens, "BEFORE");
+			// print_linked_list(tokens,"BEFORE");
 			// herdoc beffor parse err
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
 			ft_join_delimiter(&tokens);
