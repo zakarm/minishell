@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_double_q.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/26 15:34:58 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,11 +59,11 @@ char	*ft_get_value(t_list *env, char *var)
 		if (!ft_strcmp(trim, env->key))
 			value = ft_strdup(env->value);
 		env = env->next;
+		free(trim);
 	}
 	if (!value)
 		value = ft_strdup("");
 	env = head;
-	free(trim);
 	free(var);
 	return (value);
 }

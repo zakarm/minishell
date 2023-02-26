@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/25 22:40:56 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/26 13:01:51 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,7 @@ char				*ft_strtrim(char const *s1, char const *set);
 
 /* ft_clear.c */
 void				ft_lstclear(t_list **lst);
+
 //--------------------------REDIR-------------------------
 /* ft_heredoc.c */
 void				ft_heredoc(char *delimiter);
@@ -127,7 +128,8 @@ void				main_exec(char **exec_data, t_list **env, t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
 char				*get_value_env(t_list *env, char *key);
 void				ft_shell_lvl(t_list **env);
-// void				ft_shlvl_increment(t_list **env);
+void				ft_execution(char **exec_data, t_list **env,
+						char **splited);
 
 //--------------------------PARS--------------------------
 /* env_functions.c */
@@ -164,6 +166,7 @@ int					ft_error_checker(t_list *tokens);
 /* ft_lexer.c */
 void				ft_add_in_list(t_list **tokens_lst, char *token, char *key);
 void				ft_lexer(t_list **tokens_lst, char *token);
+
 /* ft_remove.c*/
 void				ft_free_node(t_list *temp);
 void				ft_remove_node(t_list **tokens, t_list *list);

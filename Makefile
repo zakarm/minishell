@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/25 22:58:06 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/26 13:19:31 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra -g -O1 #-fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
@@ -51,10 +51,11 @@ EXEC		=	execution/echo_exec.c \
 				execution/pwd_exec.c \
 				execution/exit_exec.c \
 				execution/export_exec.c \
-				execution/main_exec.c \
+				execution/ft_main_exec.c \
 				execution/ft_dynamic_var.c \
 				execution/cd_exec.c \
 				execution/unset_exec.c \
+				execution/ft_execution_utils.c \
 
 PARS		=	parsing/env_functions.c \
 				parsing/expand_variable_utils.c \
