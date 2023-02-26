@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/26 14:30:06 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/26 17:02:51 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	main_exec(char **exec_data, t_list **env, t_list **exp)
 	else if (!ft_strcmp(exec_data[0], "pwd"))
 		pwd_exec(env);
 	else if (!ft_strcmp(exec_data[0], "unset"))
-		unset_exec();
+		unset_exec(env, exp, exec_data);
 	else
 	{
 		splited = ft_split(get_value_env(*env, "PATH"), ':');

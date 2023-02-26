@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   shell_ael-mouz.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/26 16:34:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/26 18:13:22 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,16 @@ void	print_linked_list(t_list *head, char *key)
 
 void	ft_leaks(void)
 {
-	system("leaks minishell");
+	int		i;
+	char	*p;
+	char	*pe;
+
+	i = getpid();
+	p = ft_itoa(i);
+	pe = ft_strjoin(ft_strdup("leaks "), p);
+	system(pe);
+	free(pe);
+	free(p);
 }
 
 char	*ft_prompt(int g_exit_global)
