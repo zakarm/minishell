@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/27 17:36:14 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/27 18:50:05 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,7 +48,7 @@ UTILS 		=	utils/ft_lstnew.c \
 EXEC		=	execution/echo_exec.c \
 				execution/pwd_exec.c \
 				execution/exit_exec.c \
-				execution/export_exec.c \
+				execution/ft_export_exec.c \
 				execution/ft_main_exec.c \
 				execution/ft_dynamic_var.c \
 				execution/cd_exec.c \
