@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expend_double_q.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/26 15:34:58 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/27 06:32:02 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,103 +24,88 @@ int	ft_issymbol(char c)
 		return (0);
 }
 
-char	*ft_get_var(char *str, int *i, int *s, int *len)
+char	*ft_get_string_(char *temp, int *counter)
 {
-	char	*var;
+	int		start;
+	int		len;
+	char	*str;
 
-	var = NULL;
-	if (str[*i])
+	start = *counter;
+	len = 0;
+	str = NULL;
+	while (temp[*counter] && temp[*counter] != '$')
 	{
-		while (str[*i] && str[*i] != '$')
-			(*i)++;
-		if (str[*i] && str[*i] == '$')
-			(*i)++;
-		*s = *i;
-		while (str[*i] && ft_issymbol(str[*i]))
-			(*i)++;
-		var = ft_substr(str, *s - 1, *i - *s + 1);
-		*len = *i - *s + 1;
+		len++;
+		(*counter)++;
 	}
-	return (var);
+	if (len)
+		str = ft_substr(temp, start, len);
+	return (str);
 }
 
-char	*ft_get_value(t_list *env, char *var)
+char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 {
-	t_list	*head;
+	int		start;
+	int		len;
+	char	*var;
 	char	*value;
-	char	*trim;
 
-	trim = NULL;
-	head = env;
+	len = 0;
+	var = NULL;
 	value = NULL;
-	while (env)
+	if (temp[*counter])
+		(*counter)++;
+	start = *counter;
+	while (temp[*counter] && ft_issymbol(temp[*counter]))
 	{
-		trim = ft_strtrim(var, "$");
-		if (!ft_strcmp(trim, env->key))
-			value = ft_strdup(env->value);
-		env = env->next;
-		free(trim);
+		len++;
+		(*counter)++;
 	}
-	if (!value)
-		value = ft_strdup("");
-	env = head;
+	if (len)
+		var = ft_substr(temp, start, len);
+	if (var)
+		value = get_value_env(env, var);
 	free(var);
 	return (value);
 }
 
-char	*ft_get_string(t_list *env, int *i, char *Q)
+char	*ft_get_string(char *temp, t_list *env)
 {
-	t_expend	expend;
+	int		counter;
+	char	*resault;
+	char	*str;
+	char	*value;
 
-	expend.len = 0;
-	expend.s = 0;
-	expend.var = NULL;
-	expend.value = NULL;
-	expend.ptr = NULL;
-	expend.e_res = NULL;
-	expend.e_res = ft_strdup("");
-	expend.var = ft_get_var(Q, i, &expend.s, &expend.len);
-	expend.ptr = ft_substr(Q, 0, expend.s - 1);
-	expend.e_res = ft_strjoin(expend.e_res, expend.ptr);
-	free(expend.ptr);
-	while (expend.var)
+	counter = 0;
+	resault = ft_strdup("");
+	while (temp[counter])
 	{
-		expend.k = *i;
-		expend.value = ft_get_value(env, expend.var);
-		expend.e_res = ft_strjoin(expend.e_res, expend.value);
-		free(expend.value);
-		expend.var = ft_get_var(Q, i, &expend.s, &expend.len);
-		expend.ptr = ft_substr(Q, expend.k, *i - expend.k - expend.len);
-		expend.e_res = ft_strjoin(expend.e_res, expend.ptr);
-		free(expend.ptr);
+		str = ft_get_string_(temp, &counter);
+		if (str)
+			resault = ft_strjoin(resault, str);
+		free(str);
+		value = ft_get_string_value(temp, &counter, env);
+		if (value)
+			resault = ft_strjoin(resault, value);
 	}
-	return (expend.e_res);
+	return (resault);
 }
 
-void	ft_expend(t_list *tokens, t_list *env)
+void	ft_expend(t_list **tokens, t_list *env)
 {
-	t_list	*head;
-	char	*str;
-	char	*temp;
-	int		i;
+	t_list	*list;
+	char	*resault;
 
-	str = NULL;
-	head = tokens;
-	while (tokens)
+	list = *tokens;
+	while (list)
 	{
-		if (!ft_strcmp(tokens->key, "<DOUBLE-Q>"))
+		if (!ft_strcmp(list->key, "<DOUBLE-Q>"))
 		{
-			if (ft_strcmp(tokens->value, "\"") && ft_strcmp(tokens->value,
-					"\"\""))
-			{
-				i = 0;
-				temp = tokens->value;
-				str = ft_get_string(env, &i, temp);
-				free(temp);
-				tokens->value = str;
-			}
+			resault = ft_get_string(list->value, env);
+			free(list->value);
+			list->value = ft_strdup(resault);
+			free(resault);
 		}
-		tokens = tokens->next;
+		list = list->next;
 	}
-	tokens = head;
 }

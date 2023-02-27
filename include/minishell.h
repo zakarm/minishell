@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/26 18:15:58 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 05:59:51 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,14 @@ typedef struct s_cmd
 	struct s_cmd	*prev;
 }					t_cmd;
 
+typedef struct s_files
+{
+	int				o_fd_out;
+	int				o_fd_in;
+	int				fd_out;
+	int				fd_in;
+}					t_files;
+
 t_list				*ft_lstnew(char *key, char *value);
 t_list				*ft_lstlast(t_list *lst);
 void				ft_lstadd_back(t_list **lst, t_list *new);
@@ -95,7 +103,7 @@ void				ft_lstclear(t_list **lst);
 
 //--------------------------REDIR-------------------------
 /* ft_heredoc.c */
-void				ft_heredoc(char *delimiter);
+void				ft_heredoc(t_list **tokens, t_list *env);
 
 /* ft_lexer_file.c */
 void				ft_lexer_file(t_list **tokens, char *key, char *new);
@@ -124,12 +132,13 @@ void				exit_exec(void);
 void				cd_exec(char **p, t_list **env);
 void				unset_exec(t_list **env, t_list **exp, char **cmd);
 void				set_env(t_list **env, char *key, char *new_value);
-void				main_exec(char **exec_data, t_list **env, t_list **exp);
+void				main_exec(char **exec_data, t_list **files, t_list **env,
+						t_list **exp);
 void				export_exec(char **data, t_list **env, t_list **exp);
 char				*get_value_env(t_list *env, char *key);
 void				ft_shell_lvl(t_list **env);
-void				ft_execution(char **exec_data, t_list **env,
-						char **splited);
+void				ft_execution(char **exec_data, t_list **env, char **splited,
+						t_files *fd);
 
 //--------------------------PARS--------------------------
 /* env_functions.c */
@@ -137,10 +146,11 @@ void				get_env(t_list **head, char **env);
 
 /* expend_double_q.c */
 int					ft_issymbol(char c);
-char				*ft_get_var(char *str, int *i, int *s, int *len);
-char				*ft_get_value(t_list *env, char *var);
-char				*ft_get_string(t_list *env, int *i, char *Q);
-void				ft_expend(t_list *tokens, t_list *env);
+// char				*ft_get_var(char *str, int *i, int *s, int *len);
+// char				*ft_get_value(t_list *env, char *var);
+// char				*ft_get_string(t_list *env, int *i, char *Q);
+char				*ft_get_string(char *temp, t_list *env);
+void				ft_expend(t_list **tokens, t_list *env);
 
 /* expend_double_q.c */
 char				*ft_get_var_value(t_list *env, char *var);
@@ -164,7 +174,7 @@ int					special_char_error(t_list *tokens);
 int					ft_error_checker(t_list *tokens);
 
 /* ft_lexer.c */
-void				ft_add_in_list(t_list **tokens_lst, char *token, char *key);
+void				ft_add_in_list(t_list **tokens_lst, char *key, char *token);
 void				ft_lexer(t_list **tokens_lst, char *token);
 
 /* ft_remove.c*/

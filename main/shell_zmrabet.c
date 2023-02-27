@@ -18,7 +18,16 @@ void	print_linked_list(t_list *head, char *key)
 
 void	ft_leaks(void)
 {
-	system("leaks minishell");
+	int		i;
+	char	*p;
+	char	*pe;
+
+	i = getpid();
+	p = ft_itoa(i);
+	pe = ft_strjoin(ft_strdup("leaks "), p);
+	system(pe);
+	free(pe);
+	free(p);
 }
 
 char	*ft_prompt(int g_exit_global)
@@ -111,8 +120,8 @@ int	main(int argc, char **argv, char **env)
 				cmd = ft_command_line(tokens);
 				ft_files(tokens, &cmd);
 				// print_linked_cmd(cmd, "last struct");
-				if (cmd->value[0])
-					main_exec(cmd->value, &env_head, &exp_head);
+				// if (cmd->value[0])
+					// main_exec(cmd->value, &env_head, &exp_head);
 			}
 			else
 				g_exit_global = 1;

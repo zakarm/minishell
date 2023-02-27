@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_join_delimiter.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/25 13:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/26 17:53:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/27 06:27:34 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ void	ft_join_delimiter(t_list **tokens)
 		{
 			ft_joiner_command_flag_double_single(tokens, lst, &counter);
 			lst = lst->next;
-			printf("%d", counter);
 		}
 	}
 }

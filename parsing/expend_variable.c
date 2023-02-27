@@ -6,31 +6,65 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 06:26:45 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-char	*ft_get_var_value(t_list *env, char *var)
+static void	ft_from_tab_to_lst(t_list **expanded, char *value)
 {
-	t_list	*head;
-	char	*value;
+	char	**tab;
+	int		i;
 
-	head = env;
-	value = NULL;
-	while (env)
+	i = 0;
+	tab = ft_split(value, ' ');
+	while (tab[i])
 	{
-		if (!ft_strcmp(&var[1], env->key))
-			value = ft_strdup(env->value);
-		env = env->next;
+		ft_add_in_list(expanded, "<COMMAND>", tab[i]);
+		if (tab[i + 1])
+			ft_add_in_list(expanded, "<SPACE>", " ");
+		i++;
 	}
-	env = head;
-	return (value);
+	ft_matclear(tab);
+	free(value);
 }
 
-void	ft_free_chars(t_list *list)
+void	ft_normal_var(t_list **expanded, t_list *list)
 {
-	free(list->key);
-	free(list->value);
+	if (!ft_strcmp(list->value, "$") || !ft_issymbol(list->value[1]))
+	{
+		free(list->key);
+		list->key = ft_strdup("<COMMAND>");
+	}
+	ft_add_in_list(expanded, list->key, list->value);
+}
+
+void	ft_expend_var(t_list **tokens, t_list *env)
+{
+	t_list	*list;
+	t_list	*expanded;
+	char	*value;
+	char	*trim;
+
+	list = *tokens;
+	expanded = NULL;
+	while (list)
+	{
+		if (!ft_strcmp(list->key, "<VARIABLE>"))
+		{
+			trim = ft_strtrim(list->value, "$");
+			value = get_value_env(env, trim);
+			free(trim);
+			if (value)
+				ft_from_tab_to_lst(&expanded, ft_strdup(value));
+			else
+				ft_normal_var(&expanded, list);
+		}
+		else
+			ft_add_in_list(&expanded, list->key, list->value);
+		list = list->next;
+	}
+	ft_lstclear(tokens);
+	*tokens = expanded;
 }

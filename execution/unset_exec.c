@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/25 22:09:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/26 18:14:59 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 06:29:27 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ void	unset_exec(t_list **env, t_list **exp, char **cmd)
 	list = *env;
 	while (list)
 	{
-		ft_lstadd_back(new_env, ft_lstnew(ft_strdup(list->key),
-			ft_strdup(list->value)));
+		ft_add_in_list(new_env, list->key, list->value);
 		list = list->next;
 	}
 	list = *exp;

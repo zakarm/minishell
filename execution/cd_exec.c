@@ -6,44 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/25 22:10:36 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 06:28:10 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-void	set_env(t_list **env, char *key, char *new_value)
-{
-	t_list	*list;
-
-	list = *env;
-	while (list && ft_strcmp((list)->key, key))
-	{
-		list = (list)->next;
-	}
-	if (list && new_value)
-	{
-		free((list)->value);
-		(list)->value = ft_strdup(new_value);
-	}
-}
-
-void	cd_home(t_list **env)
-{
-	char	*env_home;
-
-	env_home = get_value_env(*env, "HOME");
-	if (env_home)
-	{
-		if (chdir(env_home) != 0)
-		{
-			write(2, "minishell: cd : ", 16);
-			perror(env_home);
-		}
-	}
-	else
-		write(2, "minishell: cd : HOME not set\n", 30);
-}
 
 void	concat_pwd(t_list **env, char *cmd)
 {
@@ -53,7 +20,7 @@ void	concat_pwd(t_list **env, char *cmd)
 	char	*cmd_;
 
 	env_pwd = get_value_env(*env, "PWD");
-	if (env_pwd)
+	if (env_pwd && cmd)
 	{
 		cmd_ = ft_strdup(cmd);
 		pwd = ft_strdup(env_pwd);
@@ -73,8 +40,8 @@ void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 	if (!cwd)
 	{
 		write(2, "cd : ", 6);
-		perror("error retrieving current directory: getcwd:\
-		cannot access parent directories: ");
+		perror("error retrieving current directory: getcwd: \
+cannot access parent directories: ");
 		concat_pwd(env, cmd);
 	}
 	else
@@ -84,17 +51,61 @@ void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 	free(old_pwd);
 }
 
+void	cd_home(t_list **env, char *old_pwd, char *cmd)
+{
+	char	*env_home;
+
+	env_home = get_value_env(*env, "HOME");
+	if (env_home)
+	{
+		if (chdir(env_home) != 0)
+		{
+			write(2, "minishell: cd : ", 16);
+			perror(env_home);
+		}
+		else
+			set_pwd(env, old_pwd, cmd);
+	}
+	else
+		write(2, "minishell: cd : HOME not set\n", 30);
+}
+
+void	cd_old_pwd(t_list **env, char *old_pwd, char *cmd)
+{
+	char	*env_old_pwd;
+
+	env_old_pwd = get_value_env(*env, "OLDPWD");
+	if (env_old_pwd)
+	{
+		if (chdir(env_old_pwd) != 0)
+		{
+			write(2, "minishell: cd : ", 16);
+			perror(env_old_pwd);
+		}
+		else
+		{
+			printf("%s\n", env_old_pwd);
+			set_pwd(env, old_pwd, cmd);
+		}
+	}
+	else
+		write(2, "minishell: cd : OLDPWD not set\n", 32);
+}
+
 void	cd_exec(char **cmd, t_list **env)
 {
 	char	*old_pwd;
 
+	old_pwd = NULL;
+	old_pwd = getcwd(0, 0);
 	if (!cmd[0])
 		return ;
-	else if (!cmd[1])
-		cd_home(env);
+	else if (!cmd[1] || !ft_strcmp(cmd[1], "~"))
+		cd_home(env, old_pwd, cmd[1]);
+	else if (!ft_strcmp(cmd[1], "-"))
+		cd_old_pwd(env, old_pwd, cmd[1]);
 	else
 	{
-		old_pwd = getcwd(0, 0);
 		if (chdir(cmd[1]) != 0)
 		{
 			write(2, "minishell: cd : ", 16);
