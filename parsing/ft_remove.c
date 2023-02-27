@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 23:47:20 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 14:41:55 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 08:28:08 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,27 +71,3 @@ void	ft_remove(t_list **tokens, char *key)
 	ft_lstclear(tokens);
 	*tokens = new;
 }
-
-// void	ft_remove(t_list **tokens, char *key)
-// {
-// 	t_list	*list;
-
-// 	// t_list 	*tmp;
-// 	list = *tokens;
-// 	while (list)
-// 	{
-// 		if (!ft_strcmp(list->key, key))
-// 		{
-// 			// tmp = list->prev;
-// 			ft_remove_node(tokens, list);
-// 			// list = tmp;
-// 			// if (list->next && !ft_strcmp(list->next->key, "<SPACE>"))
-// 			// {
-// 			// 	ft_remove_node(tokens, list->next);
-// 			// 	// 	// list = tmp;
-// 			// }
-// 		}
-// 		else
-// 			list = list->next;
-// 	}
-// }

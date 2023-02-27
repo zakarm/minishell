@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 06:07:57 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 09:06:41 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,12 @@ char	*ft_word(char *str, int *i, char d)
 
 	buf = NULL;
 	l = *i;
-	(*i)++;
+	if (str[*i])
+		(*i)++;
 	while (str[*i] && str[*i] != d)
 		(*i)++;
-	(*i)++;
+	if (str[*i])
+		(*i)++;
 	buf = ft_substr(str, l, (*i) - l);
 	return (buf);
 }
@@ -47,7 +49,8 @@ char	*ft_word_(char *str, int *i)
 
 	buf = NULL;
 	l = *i;
-	(*i)++;
+	if (str[*i])
+		(*i)++;
 	while (str[*i] && str[*i] != ' ' && str[*i] != '|' && str[*i] != '$'
 		&& str[*i] != '>' && str[*i] != '<' && str[*i] != '\''
 		&& str[*i] != '\"')
@@ -63,7 +66,8 @@ char	*ft_variable(char *str, int *i)
 
 	buf = NULL;
 	l = *i;
-	(*i)++;
+	if (str[*i])
+		(*i)++;
 	if (str[*i] && str[*i] != ' ' && str[*i] != '\"')
 		(*i)++;
 	while (str[*i] && ft_issymbol(str[*i]))

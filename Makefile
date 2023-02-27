@@ -6,13 +6,13 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/27 05:46:37 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/27 10:45:52 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra #-g -O1 -fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
@@ -58,7 +58,6 @@ EXEC		=	execution/echo_exec.c \
 				execution/ft_execution_utils.c \
 
 PARS		=	parsing/env_functions.c \
-				parsing/expand_variable_utils.c \
 				parsing/expend_double_q.c \
 				parsing/expend_variable.c \
 				parsing/ft_command_line_utils.c \
@@ -70,9 +69,8 @@ PARS		=	parsing/env_functions.c \
 				parsing/ft_join_nodes_utils.c \
 				parsing/ft_join_nodes.c \
 				parsing/ft_join_delimiter.c \
-				parsing/ft_lexer_file.c \
 				parsing/ft_lexer.c \
-				parsing/ft_open_file.c \
+				parsing/ft_command_line_file.c \
 				parsing/ft_remove.c \
 				parsing/ft_tokenizer_utils.c \
 				parsing/ft_tokenizer.c \

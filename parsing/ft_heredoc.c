@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 06:33:04 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 11:14:06 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,45 +58,60 @@ void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 				free(prompt);
 				prompt = ft_strdup(str);
 				free(str);
-				ft_putendl_fd(prompt, fd);
-				free(prompt);
 			}
-			else
-				ft_putendl_fd(prompt, fd);
+			ft_putendl_fd(prompt, fd);
+			free(prompt);
 		}
 		else
 			break ;
 	}
 }
 
-void	ft_heredoc(t_list **tokens, t_list *env)
+char	*ft_open_generate_file(t_list *env, t_list *list)
 {
-	t_list	*list;
 	char	*file;
 	int		fd;
 	int		i;
 
-	list = *tokens;
 	i = 0;
 	file = NULL;
+	file = ft_generate_file(i);
+	while (!file)
+		file = ft_generate_file(i++);
+	printf("generate file : %s \n", file);
+	fd = open(file, O_RDWR | O_CREAT, 0644);
+	if (fd < 0)
+	{
+		write(2, "minishell : open : error", 25);
+		return (NULL);
+	}
+	printf("delimiter :%s\n", list->value);
+	ft_open_heredoc(env, file, fd, list);
+	close(fd);
+	return (file);
+}
+
+void	ft_heredoc(t_list **tokens, t_list *env)
+{
+	t_list	*list;
+	char	*file;
+
+	file = NULL;
+	list = *tokens;
 	while (list)
 	{
 		if (!ft_strcmp(list->key, "<DELIMITER>") || !ft_strcmp(list->key,
 				"<DELIMITER-E>"))
 		{
-			file = ft_generate_file(i);
-			while (!file)
-				file = ft_generate_file(i++);
-			printf("generate file : %s \n", file);
-			fd = open(file, O_RDWR | O_CREAT, 0644);
-			if (fd < 0)
+			file = ft_open_generate_file(env, list);
+			if (file)
 			{
-				write(2, "minishell : open : error", 25);
-				return ;
+				free(list->key);
+				list->key = ft_strdup("<FILE-IN>");
+				free(list->value);
+				list->value = ft_strdup(file);
+				free(file);
 			}
-			ft_open_heredoc(env, file, fd, list);
-			close(fd);
-			free(file);
 		}
 		list = list->next;
 	}

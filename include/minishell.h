@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 05:59:51 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 08:36:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,9 +146,6 @@ void				get_env(t_list **head, char **env);
 
 /* expend_double_q.c */
 int					ft_issymbol(char c);
-// char				*ft_get_var(char *str, int *i, int *s, int *len);
-// char				*ft_get_value(t_list *env, char *var);
-// char				*ft_get_string(t_list *env, int *i, char *Q);
 char				*ft_get_string(char *temp, t_list *env);
 void				ft_expend(t_list **tokens, t_list *env);
 
@@ -201,7 +198,7 @@ void				ft_join_nodes(t_list **tokens);
 void				join_double_single_with_etc(t_list **tokens, t_list *lst,
 						int *counter);
 void				ft_join_delimiter(t_list **tokens);
-void				double_sinngle_trimmer(t_list **tokens);
+// void				double_sinngle_trimmer(t_list **tokens);
 
 //---------------------------SIGNAL----------------------------
 void				sigint_handler(int signum);

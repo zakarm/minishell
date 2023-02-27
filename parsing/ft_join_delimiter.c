@@ -6,33 +6,35 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/25 13:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 06:27:34 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 08:36:00 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	double_sinngle_trimmer(t_list **tokens)
+void	ft_trim_double_and_single(t_list **tokens)
 {
+	t_list	*list;
 	char	*trim;
-	t_list	*lst;
 
-	lst = *tokens;
-	while (lst)
+	list = *tokens;
+	while (list)
 	{
-		if (!ft_strcmp(lst->key, "<DOUBLE-Q>"))
+		if (!ft_strcmp(list->key, "<DOUBLE-Q>"))
 		{
-			trim = ft_strtrim(lst->value, "\"");
-			free(lst->value);
-			lst->value = trim;
+			trim = ft_strtrim(list->value, "\"");
+			free(list->value);
+			list->value = ft_strdup(trim);
+			free(trim);
 		}
-		else if (!ft_strcmp(lst->key, "<SINGLE-Q>"))
+		else if (!ft_strcmp(list->key, "<SINGLE-Q>"))
 		{
-			trim = ft_strtrim(lst->value, "\'");
-			free(lst->value);
-			lst->value = trim;
+			trim = ft_strtrim(list->value, "\'");
+			free(list->value);
+			list->value = ft_strdup(trim);
+			free(trim);
 		}
-		lst = lst->next;
+		list = list->next;
 	}
 }
 

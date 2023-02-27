@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 05:53:20 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 11:12:57 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,9 +95,9 @@ int	main(int argc, char **argv, char **env)
 	// signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{
+		g_exit_global = 0;
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
-		g_exit_global = 0;
 		ft_shell_lvl(&env_head);
 		while (1337)
 		{
@@ -110,19 +110,18 @@ int	main(int argc, char **argv, char **env)
 					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
 					0);
 			ft_tokenizer(&tokens, prompt);
-			print_linked_list(tokens, "BEFORE");
+			// print_linked_list(tokens, "BEFORE");
 			// herdoc beffor parse err
 			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
-			// print_linked_list(tokens, "AFTER");
+			ft_trim_double_and_single(&tokens);
+			ft_join_delimiter(&tokens);
 			ft_heredoc(&tokens, env_head);
 			// herdoc beffor parse err
+			////////////kayn mochkile fe lparse error
 			if (tokens && ft_error_checker(tokens))
 			{
+
 				g_exit_global = 0;
-				////errrrrrrrrrrrrrrrrrr "E"$USER
-				double_sinngle_trimmer(&tokens);
-				ft_join_delimiter(&tokens);
-				////errrrrrrrrrrrrrrrrrr "E"$USER
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
 				ft_expend(&tokens, env_head);
@@ -130,9 +129,8 @@ int	main(int argc, char **argv, char **env)
 				ft_lexer_file(&tokens, "<OUT-REDIR>", "<FILE-OUT>");
 				ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
 				ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
-				ft_trim_double_and_single(&tokens);
 				ft_remove(&tokens, "<SPACE>");
-				print_linked_list(tokens, "AFTER");
+				// print_linked_list(tokens, "AFTER");
 				cmd = ft_command_line(tokens);
 				ft_files(tokens, &cmd);
 				// print_linked_cmd(cmd, "last struct");

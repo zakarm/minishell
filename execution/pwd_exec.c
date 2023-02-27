@@ -6,27 +6,11 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:39 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 06:28:20 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 07:23:02 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-void	set_env(t_list **env, char *key, char *new_value)
-{
-	t_list	*list;
-
-	list = *env;
-	while (list && ft_strcmp((list)->key, key))
-	{
-		list = (list)->next;
-	}
-	if (list && new_value)
-	{
-		free((list)->value);
-		(list)->value = ft_strdup(new_value);
-	}
-}
 
 void	pwd_exec(t_list **env)
 {
