@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 11:44:12 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/27 17:23:13 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,17 +85,38 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 		len_tab = len_matrix(tab);
 		if (len_matrix(tab) == 2)
 		{
-			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
-					ft_strdup(tab[1])));
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-					ft_strdup(tab[1])));
+			if (!get_value_env(*env, tab[0]))
+			{
+				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
+						ft_strdup(tab[1])));
+				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+						ft_strdup(tab[1])));
+			}
+			else if (get_value_env(*env, tab[0]))
+			{
+				set_env(env, tab[0], ft_strdup(tab[1]));
+				set_env(exp, tab[0], ft_strdup(tab[1]));
+			}
 		}
 		else if (len_matrix(tab) == 1)
 		{
 			if (ft_strchr(data[i], '='))
-				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
-						ft_strdup("\"\"")));
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
+			{
+				if (!get_value_env(*env, tab[0]))
+				{
+					ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+							ft_strdup("")));
+					ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
+							NULL));
+				}
+				else if (get_value_env(*env, tab[0]))
+				{
+					set_env(env, tab[0], ft_strdup(""));
+					set_env(exp, tab[0], ft_strdup(""));
+				}
+			}
+			else if (!get_value_env(*exp, tab[0]))
+				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 		}
 		ft_matclear(tab);
 		i++;

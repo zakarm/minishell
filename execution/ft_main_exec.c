@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 14:08:01 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/27 17:30:31 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,8 @@ void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
 			pwd_exec(env);
 		else if (!ft_strcmp(exec_data[0], "unset"))
 			unset_exec(env, exp, exec_data);
+		else if (!ft_strcmp(exec_data[0], "env"))
+			ft_env_exec(env);
 		else
 		{
 			splited = ft_split(get_value_env(*env, "PATH"), ':');

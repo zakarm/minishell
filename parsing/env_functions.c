@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env_functions.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:57:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 07:23:08 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 16:47:12 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,7 @@ void	set_env(t_list **env, char *key, char *new_value)
 
 	list = *env;
 	while (list && ft_strcmp((list)->key, key))
-	{
 		list = (list)->next;
-	}
 	if (list && new_value)
 	{
 		free((list)->value);

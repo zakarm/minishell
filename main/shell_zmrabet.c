@@ -86,7 +86,7 @@ int	main(int argc, char **argv, char **env)
 		g_exit_global = 0;
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
-		ft_shell_lvl(&env_head);
+		ft_shell_lvl(&env_head, &exp_head);
 		while (1337)
 		{
 			p = ft_prompt(g_exit_global);
