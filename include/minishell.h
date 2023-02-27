@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 13:53:46 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/27 15:18:07 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 # include <readline/history.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+// #define malloc(x) NULL
 
 # define BLACK "\033[0;30m"
 # define RED "\033[0;31m"

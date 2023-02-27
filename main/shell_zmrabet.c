@@ -122,7 +122,7 @@ int	main(int argc, char **argv, char **env)
 				cmd = ft_command_line(tokens);
 				ft_files(tokens, &cmd);
 				// print_linked_cmd(cmd, "last struct");
-				if (cmd->value[0])
+				if (cmd && cmd->value[0])
 					main_exec(cmd->value, &cmd->files, &env_head, &exp_head);
 			}
 			else

@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 11:12:57 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 15:24:47 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int		g_exit_global;
 
 void	print_linked_list(t_list *head, char *key)
 {
-	printf("\n-------------------------------------\n");
+	printf("-------------------------------------\n");
 	printf("|          %10s               |\n", key);
 	printf("-------------------------------------\n");
 	while (head)
@@ -110,18 +110,18 @@ int	main(int argc, char **argv, char **env)
 					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
 					0);
 			ft_tokenizer(&tokens, prompt);
+			///////****""''*****////
 			// print_linked_list(tokens, "BEFORE");
 			// herdoc beffor parse err
-			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
-			ft_trim_double_and_single(&tokens);
-			ft_join_delimiter(&tokens);
-			ft_heredoc(&tokens, env_head);
 			// herdoc beffor parse err
 			////////////kayn mochkile fe lparse error
 			if (tokens && ft_error_checker(tokens))
 			{
-
 				g_exit_global = 0;
+				ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
+				ft_trim_double_and_single(&tokens);
+				ft_join_delimiter(&tokens);
+				ft_heredoc(&tokens, env_head);
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
 				ft_expend(&tokens, env_head);
@@ -134,7 +134,7 @@ int	main(int argc, char **argv, char **env)
 				cmd = ft_command_line(tokens);
 				ft_files(tokens, &cmd);
 				// print_linked_cmd(cmd, "last struct");
-				if (cmd->value[0])
+				if (cmd && cmd->value[0])
 					main_exec(cmd->value, &cmd->files, &env_head, &exp_head);
 			}
 			else

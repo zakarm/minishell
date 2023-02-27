@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:57:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 07:23:08 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 15:44:24 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ void	get_env(t_list **head, char **env)
 	while (env[i])
 	{
 		splited = ft_split(env[i], '=');
-		ft_lstadd_back(head, ft_lstnew(ft_strdup(splited[0]),
-				ft_strdup(splited[1])));
+		if (splited && splited[0] && splited[1])
+			ft_add_in_list(head, splited[0], splited[1]);
 		ft_matclear(splited);
 		i++;
 	}

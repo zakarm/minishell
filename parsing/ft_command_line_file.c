@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:42:03 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 10:21:59 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 15:42:52 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,15 @@ t_list	*ft_get_list_of_file(t_list **list)
 void	ft_files(t_list *tokens, t_cmd **cmd)
 {
 	t_list	*list;
+	t_list	*files;
 	t_cmd	*head;
 
+	files = NULL;
 	list = tokens;
 	head = *cmd;
-	(*cmd)->files = ft_get_list_of_file(&list);
+	files = ft_get_list_of_file(&list);
+	if (files)
+		(*cmd)->files = files;
 	while (list)
 	{
 		list = list->next;

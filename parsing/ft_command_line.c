@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 08:38:49 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 15:42:40 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,8 @@ char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size)
 		(*list) = (*list)->next;
 	}
 	tab = malloc(sizeof(char *) * ((*size) + 1));
+	if (!tab)
+		return (NULL);
 	i = 0;
 	while ((*temp) && ft_strcmp((*temp)->key, "<PIPE>"))
 	{
