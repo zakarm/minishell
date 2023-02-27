@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 19:44:45 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 15:16:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,10 @@ t_cmd	*ft_lstnew_cmd(char *key, char **value, int size)
 	if (!p)
 		return (NULL);
 	i = -1;
+	(void)size;
 	p->value = malloc(sizeof(char *) * (size + 1));
+	if (!p->value)
+		return (NULL);
 	while (value[++i])
 		p->value[i] = ft_strdup(value[i]);
 	p->key = key;

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 17:31:56 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/27 17:36:24 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@
 # include <readline/history.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+// #define malloc(x) NULL
 
 # define BLACK "\033[0;30m"
 # define RED "\033[0;31m"
