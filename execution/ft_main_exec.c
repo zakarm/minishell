@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/26 23:39:19 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 14:08:01 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
 	fd.o_fd_out = dup(1);
 	fd.o_fd_in = dup(0);
 	splited = NULL;
+	(void)files;
 	if (open_file_and_dup(files, &fd))
 	{
 		if (!ft_strcmp(exec_data[0], "echo"))

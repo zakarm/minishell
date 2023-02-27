@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/27 10:45:52 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/02/27 14:09:52 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -41,8 +41,6 @@ UTILS 		=	utils/ft_lstnew.c \
 				utils/ft_isalnum.c \
 				utils/ft_lstclear.c \
 				utils/ft_matclear.c \
-				utils/get_next_line.c \
-				utils/get_next_line_utils.c \
 				utils/ft_strtrim.c \
 				utils/ft_atoi.c \
 				utils/ft_itoa.c \

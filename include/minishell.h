@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 08:36:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 13:53:46 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,16 +43,7 @@ typedef struct s_list
 }					t_list;
 
 /*expend struct*/
-typedef struct s_expend
-{
-	char			*var;
-	char			*value;
-	char			*ptr;
-	char			*e_res;
-	int				s;
-	int				k;
-	int				len;
-}					t_expend;
+// 
 
 typedef struct s_cmd
 {
@@ -154,8 +145,8 @@ char				*ft_get_var_value(t_list *env, char *var);
 void				ft_expend_var(t_list **tokens, t_list *env);
 
 /* ft_error_checker_utils_2.c */
-int					redir_in_error(t_list *next, t_list *prev);
-int					redir_out_error(t_list *next, t_list *prev);
+int					redir_in_out_error(t_list *next, t_list *prev,
+						char *redir_test, char *not_this);
 int					pipe_error(t_list *next, t_list *prev);
 int					herdoc_error(t_list *next, t_list *prev);
 int					append_error(t_list *next, t_list *prev);

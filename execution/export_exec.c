@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export_exec.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 14:50:23 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 11:44:12 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void	export_printer(t_list **exp)
 	while (lst)
 	{
 		if (lst->value)
-			printf("declare -x %s = %s\n", lst->key, lst->value);
+			printf("declare -x %s=\"%s\"\n", lst->key, lst->value);
 		else
 			printf("declare -x %s\n", lst->key);
 		lst = lst->next;

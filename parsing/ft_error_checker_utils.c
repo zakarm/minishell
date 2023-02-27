@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_error_checker_utils.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 19:42:08 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 08:42:26 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 13:45:02 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,10 @@ void	error_printer(char *data)
 		printf("minishell: parse error near `<`\n");
 	else if (!ft_strcmp(data, "<OUT-REDIR>"))
 		printf("minishell: parse error near `>`\n");
-	// else if (!ft_strcmp(data, "<DOUBLE-Q>"))
-	// 	printf("minishell: syntax error double quotes\n");
-	// else if (!ft_strcmp(data, "<SINGLE-Q>"))
-	// 	printf("minishell: syntax error single quotes\n");
+	else if (!ft_strcmp(data, "<DOUBLE-Q>"))
+		printf("minishell: syntax error double quotes\n");
+	else if (!ft_strcmp(data, "<SINGLE-Q>"))
+		printf("minishell: syntax error single quotes\n");
 }
 
 void	space_test(t_list **next, t_list **prev)

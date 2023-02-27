@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_error_checker.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/27 13:53:43 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,14 @@ static int	redirections(t_list *lst)
 {
 	if (!ft_strcmp(lst->key, "<IN-REDIR>"))
 	{
-		if (!redir_in_error(lst->next, lst->prev))
+		if (!redir_in_out_error(lst->next, lst->prev, "<IN-REDIR>",
+				""))
 			return (0);
 	}
 	if (!ft_strcmp(lst->key, "<OUT-REDIR>"))
 	{
-		if (!redir_out_error(lst->next, lst->prev))
+		if (!redir_in_out_error(lst->next, lst->prev, "<OUT-REDIR>",
+				"<IN-REDIR>"))
 			return (0);
 	}
 	return (1);
@@ -77,8 +79,8 @@ int	ft_error_checker(t_list *tokens)
 		return (0);
 	while (lst)
 	{
-		if (!redirections(lst) || !herdoc_append(lst)
-			|| !single_double_pipe(lst) || special_char_error(lst))
+		if (!redirections(lst) || !herdoc_append(lst) || !single_double_pipe(lst)
+			|| special_char_error(lst))
 			return (0);
 		lst = lst->next;
 	}

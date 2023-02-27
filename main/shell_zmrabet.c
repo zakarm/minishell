@@ -98,17 +98,18 @@ int	main(int argc, char **argv, char **env)
 					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
 					0);
 			ft_tokenizer(&tokens, prompt);
+			///////****""''*****////
 			// print_linked_list(tokens, "BEFORE");
 			// herdoc beffor parse err
-			ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
-			ft_trim_double_and_single(&tokens);
-			ft_join_delimiter(&tokens);
-			ft_heredoc(&tokens, env_head);
 			// herdoc beffor parse err
 			////////////kayn mochkile fe lparse error
 			if (tokens && ft_error_checker(tokens))
 			{
 				g_exit_global = 0;
+				ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
+				ft_trim_double_and_single(&tokens);
+				ft_join_delimiter(&tokens);
+				ft_heredoc(&tokens, env_head);
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
 				ft_expend(&tokens, env_head);
