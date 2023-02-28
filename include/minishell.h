@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 17:36:24 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 11:47:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ t_cmd				*ft_command_line(t_list *tokens);
 void				ft_files(t_list *tokens, t_cmd **cmd);
 
 //--------------------------EXEC--------------------------
-void				echo_exec(char *s, int bool);
+void				echo_exec(char **data);
 void				pwd_exec(t_list **env);
 void				exit_exec(void);
 void				cd_exec(char **p, t_list **env);

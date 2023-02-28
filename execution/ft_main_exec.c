@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 17:30:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 11:47:25 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
 	if (open_file_and_dup(files, &fd))
 	{
 		if (!ft_strcmp(exec_data[0], "echo"))
-			echo_exec("Hello", 1);
+			echo_exec(exec_data);
 		else if (!ft_strcmp(exec_data[0], "exit"))
 			exit_exec();
 		else if (!ft_strcmp(exec_data[0], "export"))
