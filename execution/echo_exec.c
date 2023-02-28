@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:43 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 12:34:46 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 12:47:23 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	isflagnl(char *s)
 	i = 0;
 	while (s[i] && s[i] == 'n')
 		i++;
-	if ((int)strlen(s) == i)
+	if ((int)ft_strlen(s) == i && ft_strlen(s) > 0)
 		return (1);
 	return (0);
 }
