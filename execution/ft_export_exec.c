@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_exec.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 15:59:40 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 22:26:24 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ int	len_matrix(char **matrix)
 void	sort_linked_list(t_list **exp)
 {
 	t_list	*lst;
-
 	t_list	*lstn;
 	char	*swap;
 
@@ -130,18 +129,16 @@ void	join_case(char *data, t_list **env, t_list **exp)
 		trim = ft_strtrim(tab[1], "=");
 		if (!get_value_env(*env, tab[0]))
 		{
-			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
-					ft_strdup(trim)));
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-					ft_strdup(trim)));
+			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
 			printf("1\n");
 		}
 		else if (get_value_env(*env, tab[0]))
 		{
 			set_env(env, tab[0], ft_strjoin(ft_strdup(get_value_env(*env,
-							tab[0])), trim));
+					tab[0])), trim));
 			set_env(exp, tab[0], ft_strjoin(ft_strdup(get_value_env(*exp,
-							tab[0])), trim));
+					tab[0])), trim));
 			printf("2\n");
 		}
 		free(trim);

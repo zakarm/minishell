@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 11:14:06 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/28 20:03:29 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,28 +42,25 @@ char	*ft_generate_file(int i)
 void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 {
 	char	*prompt;
-	char	*str;
 
-	prompt = NULL;
 	while (1)
 	{
+		prompt = NULL;
 		prompt = readline("heredoc > ");
-		if (!prompt || !ft_strcmp(prompt, list->value))
-			break ;
-		if (!access(file, F_OK) && !access(file, W_OK))
+		if (!prompt || access(file, F_OK) || access(file, W_OK)
+			|| !ft_strcmp(prompt, list->value))
 		{
-			if (!ft_strcmp(list->key, "<DELIMITER>"))
-			{
-				str = ft_get_string(prompt, env);
-				free(prompt);
-				prompt = ft_strdup(str);
-				free(str);
-			}
-			ft_putendl_fd(prompt, fd);
 			free(prompt);
+			break ;
 		}
 		else
-			break ;
+		{
+			if (!ft_strcmp(list->key, "<DELIMITER>"))
+				ft_putendl_fd(ft_get_string(prompt, env), fd);
+			else
+				ft_putendl_fd(prompt, fd);
+			free(prompt);
+		}
 	}
 }
 

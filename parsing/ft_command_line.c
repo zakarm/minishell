@@ -6,27 +6,24 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 15:42:40 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/28 20:12:00 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	print_l(t_list *files)
+void	print_linked_list(t_list *head, char *key)
 {
-	t_list	*list;
-
-	list = files;
-	if (list)
+	printf("-------------------------------------------------\n");
+	printf("|              %11s                      |\n", key);
+	printf("-------------------------------------------------\n");
+	while (head)
 	{
-		while (list)
-		{
-			printf("|	%s|%s %14s | %14s %s|%s	|\n", RED, PURPLE, list->key,
-				list->value, RED, WHITE);
-			list = list->next;
-		}
-		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
+		printf("| %s%20s%s  | %s%20s%s  |\n", YELLOW, head->key, WHITE, GREEN,
+			head->value, WHITE);
+		head = head->next;
 	}
+	printf("-------------------------------------------------\n");
 }
 
 void	print_linked_cmd(t_cmd *head, char *key)
@@ -39,30 +36,24 @@ void	print_linked_cmd(t_cmd *head, char *key)
 	printf("-------------------------------------------------\n");
 	while (head)
 	{
-		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
-		printf("|	%s|%s          %11s            %s|%s	|\n", RED, PURPLE,
-			head->key, RED, WHITE);
-		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
+		printf("%s|-----------------------------------------------|\n", RED);
+		printf("|                  %11s                  |\n", head->key);
+		printf("|-----------------------------------------------|\n");
 		i = -1;
 		while (head->value[++i])
-			printf("|	%s|%s        %15s          %s|%s	|\n", RED, PURPLE,
-				head->value[i], RED, WHITE);
-		printf("|	%s-----------------------------------%s	|\n", RED, WHITE);
+			printf("|%16s%11s%20s|\n", " ", head->value[i], " ");
+		printf("|-----------------------------------------------|%s\n", WHITE);
 		files = head->files;
-		print_l(files);
+		print_linked_list(files, "FILES");
 		head = head->next;
 		if (head)
-			printf("|                       ⇵                       |\n");
+			printf("%s%31s⇵\n", RED, "");
 	}
-	printf("-------------------------------------------------\n");
+	printf("-------------------------------------------------%s\n", WHITE);
 }
 
-char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size)
+void	ft_count_args(t_list **list, int *size)
 {
-	char	**tab;
-	int		i;
-
-	tab = NULL;
 	while ((*list) && ft_strcmp((*list)->key, "<PIPE>"))
 	{
 		if (!ft_strcmp((*list)->key, "<COMMAND>") || !ft_strcmp((*list)->key,
@@ -71,6 +62,15 @@ char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size)
 			(*size)++;
 		(*list) = (*list)->next;
 	}
+}
+
+char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size)
+{
+	char	**tab;
+	int		i;
+
+	tab = NULL;
+	ft_count_args(list, size);
 	tab = malloc(sizeof(char *) * ((*size) + 1));
 	if (!tab)
 		return (NULL);

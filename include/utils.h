@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 16:33:19 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 20:37:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,6 @@ typedef struct s_cmd
 /*----------------file struct----------------*/
 typedef struct s_files
 {
-	int				o_fd_out;
-	int				o_fd_in;
 	int				fd_out;
 	int				fd_in;
 }					t_files;

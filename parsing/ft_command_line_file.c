@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:42:03 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 15:42:52 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/28 20:34:47 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,7 @@ t_list	*ft_get_list_of_file(t_list **list)
 	while ((*list) && ft_strcmp((*list)->key, "<PIPE>"))
 	{
 		if (!ft_strcmp((*list)->key, "<FILE-OUT>") || !ft_strcmp((*list)->key,
-				"<FILE-A>") || !ft_strcmp((*list)->key, "<FILE-IN>")
-			|| !ft_strcmp((*list)->key, "<DELIMITER>"))
+				"<FILE-A>") || !ft_strcmp((*list)->key, "<FILE-IN>"))
 			ft_add_in_list(&file, (*list)->key, (*list)->value);
 		(*list) = (*list)->next;
 	}

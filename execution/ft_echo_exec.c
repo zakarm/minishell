@@ -1,31 +1,51 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   unset_exec.c                                       :+:      :+:    :+:   */
+/*   ft_echo_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/02/25 22:09:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 06:29:27 by ael-mouz         ###   ########.fr       */
+/*   Created: 2023/02/07 11:21:43 by zmrabet           #+#    #+#             */
+/*   Updated: 2023/02/28 22:38:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	unset_exec(t_list **env, t_list **exp, char **cmd)
+int	isflagnl(char *s)
 {
-	t_list	**new_env;
-	t_list	**new_exp;
-	t_list	*list;
+	int	i;
 
-	new_env = NULL;
-	new_exp = NULL;
-	(void)cmd;
-	list = *env;
-	while (list)
+	i = 0;
+	while (s[i] && s[i] == 'n')
+		i++;
+	if ((int)ft_strlen(s) == i && ft_strlen(s) > 0)
+		return (1);
+	return (0);
+}
+
+void	echo_exec(char **data)
+{
+	int	i;
+	int	nl;
+
+	i = 1;
+	nl = 0;
+	while (data[i] && data[i][0] == '-')
 	{
-		ft_add_in_list(new_env, list->key, list->value);
-		list = list->next;
+		if (isflagnl(&data[i][1]))
+			nl = 1;
+		else
+			break ;
+		i++;
 	}
-	list = *exp;
+	while (data[i])
+	{
+		printf("%s", data[i]);
+		if (data[i + 1])
+			printf(" ");
+		i++;
+	}
+	if (!nl)
+		printf("\n");
 }
