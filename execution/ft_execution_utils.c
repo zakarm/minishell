@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/26 13:00:09 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 17:32:07 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 16:20:18 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	ft_fork_process(char *join, t_list **env, char **exec_data, int err)
 }
 
 void	ft_execution(char **exec_data, t_list **env, char **splited,
-		t_files *fd)
+				t_files *fd)
 {
 	int		err;
 	char	*join;

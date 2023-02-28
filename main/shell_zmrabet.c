@@ -98,7 +98,6 @@ int	main(int argc, char **argv, char **env)
 					free(prompt), ft_lstclear_cmd(&cmd), ft_lstclear(&exp_head),
 					0);
 			ft_tokenizer(&tokens, prompt);
-			//print_linked_list(tokens, "AFTER");
 			///////****""''*****////
 			// herdoc beffor parse err
 			// herdoc beffor parse err
@@ -107,8 +106,9 @@ int	main(int argc, char **argv, char **env)
 			{
 				g_exit_global = 0;
 				ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
-				ft_trim_double_and_single(&tokens);
+				ft_trim_double_and_single(&tokens);				
 				ft_join_delimiter(&tokens);
+				print_linked_list(tokens, "AFTER");
 				ft_heredoc(&tokens, env_head);
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
@@ -118,10 +118,10 @@ int	main(int argc, char **argv, char **env)
 				ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
 				ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
 				ft_remove(&tokens, "<SPACE>");
-				//print_linked_list(tokens, "BEFORE");
+				print_linked_list(tokens, "BEFORE");
 				cmd = ft_command_line(tokens);
 				ft_files(tokens, &cmd);
-				// print_linked_cmd(cmd, "last struct");
+				print_linked_cmd(cmd, "last struct");
 				if (cmd && cmd->value[0])
 					main_exec(cmd->value, &cmd->files, &env_head, &exp_head);
 			}

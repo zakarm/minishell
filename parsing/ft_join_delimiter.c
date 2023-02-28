@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_join_delimiter.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/25 13:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 08:36:00 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/28 16:12:45 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,13 +52,13 @@ static void	ft_joiner_command_flag_double_single(t_list **tokens, t_list *lst,
 			|| !ft_strcmp(lst->next->key, "<VARIABLE>")))
 	{
 		lst->value = ft_strjoin(lst->value, lst->next->value);
-		ft_remove_node(tokens, (lst->next));
 		if (lst->next && (!ft_strcmp(lst->next->key, "<SINGLE-Q>")
 				|| !ft_strcmp(lst->next->key, "<DOUBLE-Q>")))
 		{
 			free(lst->key);
 			lst->key = ft_strdup("<DELIMITER-E>");
 		}
+		ft_remove_node(tokens, (lst->next));
 		(*counter)++;
 	}
 }

@@ -1,0 +1,95 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
+/*   Updated: 2023/02/28 16:33:19 by zmrabet          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef UTILS_H
+# define UTILS_H
+
+# include <stdio.h>
+# include <fcntl.h>
+# include <readline/history.h>
+# include <readline/readline.h>
+# include <stdlib.h>
+# include <unistd.h>
+
+# define BLACK "\033[0;30m"
+# define RED "\033[0;31m"
+# define GREEN "\033[0;32m"
+# define YELLOW "\033[0;33m"
+# define BLUE "\033[0;34m"
+# define PURPLE "\033[0;35m"
+# define CYAN "\033[0;36m"
+# define WHITE "\033[0;37m"
+
+//--------------------------------UTILS--------------------------------
+
+/*----------------linked list struct----------------*/
+typedef struct s_list
+{
+	char			*key;
+	char			*value;
+	struct s_list	*next;
+	struct s_list	*prev;
+}					t_list;
+
+/*----------------expend struct----------------*/
+typedef struct s_cmd
+{
+	char			*key;
+	char			**value;
+	struct s_list	*files;
+	struct s_cmd	*next;
+	struct s_cmd	*prev;
+}					t_cmd;
+
+/*----------------file struct----------------*/
+typedef struct s_files
+{
+	int				o_fd_out;
+	int				o_fd_in;
+	int				fd_out;
+	int				fd_in;
+}					t_files;
+
+/*----------------ft_lst_functions.c----------------*/
+t_list				*ft_lstnew(char *key, char *value);
+t_list				*ft_lstlast(t_list *lst);
+void				ft_lstadd_back(t_list **lst, t_list *new);
+int					ft_lstsize(t_list *lst);
+void				ft_lstclear(t_list **lst);
+
+/*----------------ft_str_functions*.c----------------*/
+size_t				ft_strlen(const char *s);
+char				*ft_strchr(const char *s, int c);
+char				*ft_strdup(const char *s1);
+char				*ft_strjoin(char const *s1, char const *s2);
+char				*ft_substr(char const *s, unsigned int start, size_t len);
+int					ft_strcmp(char *s1, char *s2);
+void				ft_matclear(char **s);
+int					ft_isalnum(int c);
+char				*ft_strnstr(const char *big, const char *little,
+						size_t len);
+
+/*----------------ft_lst_functions.c----------------*/
+int					ft_atoi(const char *str);
+char				*ft_itoa(int n);
+
+void				ft_putchar_fd(char c, int fd);
+void				ft_putstr_fd(char *s, int fd);
+void				ft_putendl_fd(char *s, int fd);
+
+/*----------------ft_split.c----------------*/
+char				**ft_split(char const *s, char c);
+
+/*----------------ft_strtrim.c----------------*/
+char				*ft_strtrim(char const *s1, char const *set);
+
+#endif

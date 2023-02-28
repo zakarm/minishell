@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   shell_ael-mouz.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 15:24:47 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/02/28 16:09:47 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ int	main(int argc, char **argv, char **env)
 		g_exit_global = 0;
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
-		ft_shell_lvl(&env_head);
+		ft_shell_lvl(&env_head, &exp_head);
 		while (1337)
 		{
 			p = ft_prompt(g_exit_global);
@@ -121,6 +121,7 @@ int	main(int argc, char **argv, char **env)
 				ft_lexer_file(&tokens, "<HERDOC>", "<DELIMITER>");
 				ft_trim_double_and_single(&tokens);
 				ft_join_delimiter(&tokens);
+				print_linked_list(tokens, "4AFTER");
 				ft_heredoc(&tokens, env_head);
 				ft_expend_var(&tokens, env_head);
 				ft_remove(&tokens, "<VARIABLE>");
@@ -130,7 +131,6 @@ int	main(int argc, char **argv, char **env)
 				ft_lexer_file(&tokens, "<APPEND>", "<FILE-A>");
 				ft_lexer_file(&tokens, "<IN-REDIR>", "<FILE-IN>");
 				ft_remove(&tokens, "<SPACE>");
-				// print_linked_list(tokens, "AFTER");
 				cmd = ft_command_line(tokens);
 				ft_files(tokens, &cmd);
 				// print_linked_cmd(cmd, "last struct");

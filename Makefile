@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/27 18:50:05 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/02/28 14:38:04 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,20 +30,13 @@ BANNER		= 	"\t███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)██
 				"\t$(R)╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝$(W)\n"\
 				"\t                                            by $(R)zmrabet$(W) && $(R)ael-mouz$(W)\n"\
 
-UTILS 		=	utils/ft_lstnew.c \
-				utils/ft_lstsize.c \
-				utils/ft_lstlast.c \
-				utils/ft_lstadd_back.c \
-				utils/str_functions.c \
+UTILS 		=	utils/ft_str_functions_1.c \
+				utils/ft_str_functions_2.c \
+				utils/ft_lst_functions.c \
+				utils/ft_cast_functions.c \
 				utils/ft_puts.c \
 				utils/ft_split.c \
-				utils/ft_strcmp.c \
-				utils/ft_isalnum.c \
-				utils/ft_lstclear.c \
-				utils/ft_matclear.c \
 				utils/ft_strtrim.c \
-				utils/ft_atoi.c \
-				utils/ft_itoa.c \
 
 EXEC		=	execution/echo_exec.c \
 				execution/pwd_exec.c \

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 19:12:03 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 15:59:40 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	len_matrix(char **matrix)
 void	sort_linked_list(t_list **exp)
 {
 	t_list	*lst;
+
 	t_list	*lstn;
 	char	*swap;
 
@@ -113,12 +114,68 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 	ft_matclear(tab);
 }
 
-int	error_checker(char *value)
+void	join_case(char *data, t_list **env, t_list **exp)
+{
+	char	**tab;
+	int		len_tab;
+	char	*trim;
+
+	tab = NULL;
+	tab = ft_split(data, '+');
+	if (!tab)
+		return ;
+	len_tab = len_matrix(tab);
+	if (len_matrix(tab) == 2)
+	{
+		trim = ft_strtrim(tab[1], "=");
+		if (!get_value_env(*env, tab[0]))
+		{
+			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
+					ft_strdup(trim)));
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+					ft_strdup(trim)));
+			printf("1\n");
+		}
+		else if (get_value_env(*env, tab[0]))
+		{
+			set_env(env, tab[0], ft_strjoin(ft_strdup(get_value_env(*env,
+							tab[0])), trim));
+			set_env(exp, tab[0], ft_strjoin(ft_strdup(get_value_env(*exp,
+							tab[0])), trim));
+			printf("2\n");
+		}
+		free(trim);
+	}
+	else if (len_matrix(tab) == 1)
+	{
+		if (ft_strchr(data, '='))
+		{
+			if (!get_value_env(*env, tab[0]))
+			{
+				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+						ft_strdup("")));
+				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), NULL));
+			}
+			else if (get_value_env(*env, tab[0]))
+			{
+				set_env(env, tab[0], ft_strdup(""));
+				set_env(exp, tab[0], ft_strdup(""));
+			}
+		}
+		else if (!get_value_env(*exp, tab[0]))
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
+	}
+	ft_matclear(tab);
+}
+
+int	error_checker(char *value, char splited)
 {
 	int		j;
 	char	**data;
 
-	data = ft_split(value, '=');
+	if (value[0] == splited)
+		return (0);
+	data = ft_split(value, splited);
 	if (data && data[0])
 	{
 		if ((data[0][0] < 'a' || data[0][0] > 'z') && (data[0][0] < 'A'
@@ -148,14 +205,28 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 		export_printer(exp);
 	while (data[i])
 	{
-		if (ft_strchr(data[i], '='))
+		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))
 		{
-			if (!error_checker(data[i]))
+			if (!error_checker(data[i], '+'))
+			{
+				printf("minishell: not a valid identifier\n");
+				break ;
+			}
+			join_case(data[i], env, exp);
+		}
+		else if (ft_strchr(data[i], '='))
+		{
+			if (!error_checker(data[i], '='))
 			{
 				printf("minishell: not a valid identifier\n");
 				break ;
 			}
 			equals_case(data[i], env, exp);
+		}
+		else
+		{
+			printf("minishell: not a valid identifier\n");
+			break ;
 		}
 		i++;
 	}
