@@ -27,4 +27,52 @@ void	echo_exec(char *s, int bool)
 		printf("\n");
 }
 
+#include <stdio.h>
+#include <string.h>
+
+int    isflagnl(char *s)
+{
+    int i;
+
+    i = 0;
+    while (s[i] && s[i] == 'n')
+        i++;
+    if ((int)strlen(s) == i)
+        return (1);
+    return (0);
+}
+
+void    echo(char **data)
+{
+    int i;
+    int nl;
+
+    i = 2;
+    nl = 0;
+    if (data[1] && data[1][0] == '-')
+    {
+        if (isflagnl(&data[1][1]))
+            nl = 1;
+        else
+            printf("%s", data[1]);
+    }
+    else
+        printf("%s", data[1]);
+    
+    while (data[i])
+    {
+        printf("%s", data[i]);
+        i++;
+    }
+    if (!nl)
+        printf("\n");
+}
+
+int main(void)
+{
+    char *data[] = {"echo", "-n", "-nnn", "dara", "-nnnnnnnnnn", NULL};
+    echo(data);
+}
+
+
 //bool == 1 with \n else not
