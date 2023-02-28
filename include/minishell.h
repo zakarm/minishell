@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 15:48:36 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/02/28 16:36:29 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,6 @@ t_cmd				*ft_command_line(t_list *tokens);
 
 /* ft_open_file.c */
 void				ft_files(t_list *tokens, t_cmd **cmd);
-
-
-
 
 // void				double_sinngle_trimmer(t_list **tokens);
 
