@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 22:20:01 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 12:47:55 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,17 @@ char	*get_value_env(t_list *env, char *key)
 	{
 		if (!ft_strcmp(env->key, key))
 			return (env->value);
+		env = env->next;
+	}
+	return (NULL);
+}
+
+t_list	*get_lst_env(t_list *env, char *key)
+{
+	while (env)
+	{
+		if (!ft_strcmp(env->key, key))
+			return (env);
 		env = env->next;
 	}
 	return (NULL);

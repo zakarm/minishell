@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/01 09:16:49 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/03/01 20:29:34 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,6 +46,7 @@ EXEC		=	execution/ft_cd_exec.c \
 				execution/ft_execution_utils.c \
 				execution/ft_exit_exec.c \
 				execution/ft_export_exec.c \
+				execution/ft_export_utils.c \
 				execution/ft_main_exec.c \
 				execution/ft_open_files_exc.c \
 				execution/ft_pwd_exec.c \

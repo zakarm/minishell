@@ -3,26 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_exec.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 22:26:24 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 21:16:21 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-int	len_matrix(char **matrix)
-{
-	int	i;
-
-	i = 0;
-	if (!matrix)
-		return (i);
-	while (matrix[i])
-		i++;
-	return (i);
-}
 
 void	sort_linked_list(t_list **exp)
 {
@@ -51,64 +39,51 @@ void	sort_linked_list(t_list **exp)
 	}
 }
 
-void	export_printer(t_list **exp)
-{
-	t_list	*lst;
-
-	lst = *exp;
-	while (lst)
-	{
-		if (lst->value)
-			printf("declare -x %s=\"%s\"\n", lst->key, lst->value);
-		else
-			printf("declare -x %s\n", lst->key);
-		lst = lst->next;
-	}
-}
-
 void	equals_case(char *data, t_list **env, t_list **exp)
 {
 	char	**tab;
-	int		len_tab;
+	char	**tmp;
 
 	tab = NULL;
 	tab = ft_split(data, '=');
 	if (!tab)
 		return ;
-	len_tab = len_matrix(tab);
+	tmp = ft_export_joiner(tab, data, '=');
+	if (tmp)
+	{
+		ft_matclear(tab);
+		tab = tmp;
+	}
 	if (len_matrix(tab) == 2)
 	{
-		if (!get_value_env(*env, tab[0]))
-		{
+		if (!get_lst_env(*env, tab[0]))
 			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
 					ft_strdup(tab[1])));
+		else
+			set_env(env, tab[0], ft_strdup(tab[1]));
+		if (!get_lst_env(*exp, tab[0]))
 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
 					ft_strdup(tab[1])));
-		}
-		else if (get_value_env(*env, tab[0]))
-		{
-			set_env(env, tab[0], ft_strdup(tab[1]));
+		else
 			set_env(exp, tab[0], ft_strdup(tab[1]));
-		}
 	}
 	else if (len_matrix(tab) == 1)
 	{
 		if (ft_strchr(data, '='))
 		{
-			if (!get_value_env(*env, tab[0]))
-			{
-				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-						ft_strdup("")));
-				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), NULL));
-			}
-			else if (get_value_env(*env, tab[0]))
-			{
+			if (!get_lst_env(*env, tab[0]))
+				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
+						NULL));
+			else
 				set_env(env, tab[0], ft_strdup(""));
+			if (!get_lst_env(*exp, tab[0]))
+				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+						NULL));
+			else
 				set_env(exp, tab[0], ft_strdup(""));
-			}
 		}
 		else if (!get_value_env(*exp, tab[0]))
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup("")));
 	}
 	ft_matclear(tab);
 }
@@ -116,51 +91,33 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 void	join_case(char *data, t_list **env, t_list **exp)
 {
 	char	**tab;
-	int		len_tab;
 	char	*trim;
+	char	**tmp;
 
 	tab = NULL;
 	tab = ft_split(data, '+');
 	if (!tab)
 		return ;
-	len_tab = len_matrix(tab);
+	tmp = ft_export_joiner(tab, data, '+');
+	if (tmp)
+	{
+		ft_matclear(tab);
+		tab = tmp;
+	}
 	if (len_matrix(tab) == 2)
 	{
 		trim = ft_strtrim(tab[1], "=");
-		if (!get_value_env(*env, tab[0]))
-		{
+		if (!get_lst_env(*env, tab[0]))
 			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
-			printf("1\n");
-		}
-		else if (get_value_env(*env, tab[0]))
-		{
+		else
 			set_env(env, tab[0], ft_strjoin(ft_strdup(get_value_env(*env,
-					tab[0])), trim));
+							tab[0])), trim));
+		if (!get_lst_env(*exp, tab[0]))
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
+		else
 			set_env(exp, tab[0], ft_strjoin(ft_strdup(get_value_env(*exp,
-					tab[0])), trim));
-			printf("2\n");
-		}
+							tab[0])), trim));
 		free(trim);
-	}
-	else if (len_matrix(tab) == 1)
-	{
-		if (ft_strchr(data, '='))
-		{
-			if (!get_value_env(*env, tab[0]))
-			{
-				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-						ft_strdup("")));
-				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), NULL));
-			}
-			else if (get_value_env(*env, tab[0]))
-			{
-				set_env(env, tab[0], ft_strdup(""));
-				set_env(exp, tab[0], ft_strdup(""));
-			}
-		}
-		else if (!get_value_env(*exp, tab[0]))
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 	}
 	ft_matclear(tab);
 }
@@ -171,6 +128,8 @@ int	error_checker(char *value, char splited)
 	char	**data;
 
 	if (value[0] == splited)
+		return (0);
+	if (ft_strnstr(value, "++=", ft_strlen(value)))
 		return (0);
 	data = ft_split(value, splited);
 	if (data && data[0])
@@ -188,8 +147,14 @@ int	error_checker(char *value, char splited)
 			j++;
 		}
 	}
-	ft_matclear(data);
-	return (1);
+	return (ft_matclear(data), 1);
+}
+
+void	sorting_and_print(t_list **exp, char **data)
+{
+	sort_linked_list(exp);
+	if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
+		export_printer(exp);
 }
 
 void	export_exec(char **data, t_list **env, t_list **exp)
@@ -197,9 +162,7 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 	int	i;
 
 	i = 1;
-	sort_linked_list(exp);
-	if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
-		export_printer(exp);
+	sorting_and_print(exp, data);
 	while (data[i])
 	{
 		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))
@@ -211,7 +174,7 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 			}
 			join_case(data[i], env, exp);
 		}
-		else if (ft_strchr(data[i], '='))
+		else
 		{
 			if (!error_checker(data[i], '='))
 			{
@@ -220,11 +183,24 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 			}
 			equals_case(data[i], env, exp);
 		}
-		else
-		{
-			printf("minishell: not a valid identifier\n");
-			break ;
-		}
 		i++;
 	}
 }
+
+// else if (len_matrix(tab) == 1)
+	// {
+	// 	if (ft_strchr(data, '='))
+	// 	{
+	// 		if (!get_value_env(*env, tab[0]))
+	// 			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), NULL));
+	// 		else
+	// 			set_env(env, tab[0], ft_strdup(""));
+	// 		if (!get_value_env(*exp, tab[0]))
+	// 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
+	// 					ft_strdup("")));
+	// 		else
+	// 			set_env(exp, tab[0], ft_strdup(""));
+	// 	}
+	// 	else if (!get_value_env(*exp, tab[0]))
+	// 		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup("")));
+	// }

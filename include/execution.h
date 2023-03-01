@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 09:30:58 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/01 21:15:35 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,9 @@ void	ft_shell_lvl(t_list **env, t_list **exp);
 void	ft_execution(char **exec_data, t_list **env, char **splited);
 void	ft_env_exec(t_list **env);
 int		open_file_and_dup(t_list **files);
+t_list	*get_lst_env(t_list *env, char *key);
+char	**ft_export_joiner(char **tab, char *data, char splited);
+void	export_printer(t_list **exp);
+int     len_matrix(char **matrix);
 
 #endif
