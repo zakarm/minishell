@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 12:47:55 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/01 22:52:01 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,12 @@ t_list	*get_lst_env(t_list *env, char *key)
 void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
 {
 	char	**splited;
+	t_files	fd;
 
+	fd.fd_in = -1;
+	fd.fd_out = -1;
 	splited = NULL;
-	if (open_file_and_dup(files))
+	if (open_file_and_dup(files,&fd))
 	{
 		if (!ft_strcmp(exec_data[0], "echo"))
 			echo_exec(exec_data);

@@ -6,13 +6,13 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/01 20:29:34 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/03/01 22:52:56 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra #-g -O1 -fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
@@ -51,6 +51,7 @@ EXEC		=	execution/ft_cd_exec.c \
 				execution/ft_open_files_exc.c \
 				execution/ft_pwd_exec.c \
 				execution/ft_unset_exec.c \
+				execution/ft_exec.c \
 
 PARS		=	parsing/ft_command_line_file.c \
 				parsing/ft_command_line.c \

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:19:54 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 09:32:23 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/01 11:07:34 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ int		append_error(t_list *next, t_list *prev);
 void	ft_add_in_list(t_list **tokens_lst, char *key, char *token);
 void	ft_lexer(t_list **tokens_lst, char *token);
 void	ft_lexer_file(t_list **tokens, char *key, char *new);
+void	ft_delimeter_expend(t_list **tokens);
 
 /*----------------ft_remove.c----------------*/
 void	ft_free_node(t_list *temp);

@@ -39,6 +39,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	cmd = NULL;
 	// print_linked_list(*tokens, "BEFORE");
 	ft_lexer_file(tokens, "<HERDOC>", "<DELIMITER>");
+	ft_delimeter_expend(tokens);
 	ft_trim_double_and_single(tokens);
 	ft_join_delimiter(tokens);
 	ft_heredoc(tokens, env_head);
@@ -87,7 +88,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
 		if (cmd && cmd->value[0])
-			main_exec(cmd->value, &cmd->files, env_head, exp_head);
+			main_exec(cmd->value, cmd->files, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
 }
