@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/02/28 22:43:46 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/03/01 09:16:49 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,7 +32,7 @@ BANNER		= 	"\t███$(R)╗$(W)   ███$(R)╗$(W)██$(R)╗$(W)██
 
 UTILS 		=	utils/ft_str_functions_1.c \
 				utils/ft_str_functions_2.c \
-				utils/ft_command_line_utils.c \
+				utils/ft_cmd_functions.c \
 				utils/ft_lst_functions.c \
 				utils/ft_cast_functions.c \
 				utils/ft_puts.c \

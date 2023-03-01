@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   expend_double_q.c                                  :+:      :+:    :+:   */
+/*   ft_expend_double_q.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 06:32:02 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 09:27:52 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	ft_issymbol(char c)
 		return (0);
 }
 
-char	*ft_get_string_(char *temp, int *counter)
+static char	*ft_get_string_(char *temp, int *counter)
 {
 	int		start;
 	int		len;
@@ -43,7 +43,7 @@ char	*ft_get_string_(char *temp, int *counter)
 	return (str);
 }
 
-char	*ft_get_string_value(char *temp, int *counter, t_list *env)
+static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 {
 	int		start;
 	int		len;

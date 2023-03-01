@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execution_utils.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/26 13:00:09 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 22:20:15 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 10:20:26 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,12 @@ void	ft_execution(char **exec_data, t_list **env, char **splited)
 		}
 	}
 	else
-		err = access(exec_data[0], F_OK);
+	{
+		if (!opendir(exec_data[0]))
+			err = access(exec_data[0], F_OK);
+		else
+			printf("minishell: %s: Is a directory\n", exec_data[0]);
+	}
 	ft_fork_process(join, env, exec_data, err);
 	if (!splited && err != 0)
 	{

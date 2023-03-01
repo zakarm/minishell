@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 20:37:49 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 10:19:43 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,16 @@
 # include <readline/readline.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <dirent.h>
 
-# define BLACK "\033[0;30m"
-# define RED "\033[0;31m"
-# define GREEN "\033[0;32m"
-# define YELLOW "\033[0;33m"
-# define BLUE "\033[0;34m"
-# define PURPLE "\033[0;35m"
-# define CYAN "\033[0;36m"
-# define WHITE "\033[0;37m"
+# define BLACK "\e[0;30m"
+# define RED "\e[0;31m"
+# define GREEN "\e[0;32m"
+# define YELLOW "\e[0;33m"
+# define BLUE "\e[0;34m"
+# define PURPLE "\e[0;35m"
+# define CYAN "\e[0;36m"
+# define WHITE "\e[0;37m"
 
 //--------------------------------UTILS--------------------------------
 
@@ -63,6 +64,13 @@ t_list				*ft_lstlast(t_list *lst);
 void				ft_lstadd_back(t_list **lst, t_list *new);
 int					ft_lstsize(t_list *lst);
 void				ft_lstclear(t_list **lst);
+
+/*----------------ft_cmd_functions.c----------------*/
+t_cmd				*ft_lstnew_cmd(char *key, char **value, int size);
+t_cmd				*ft_lstlast_cmd(t_cmd *lst);
+int					ft_lstsize_cmd(t_cmd *lst);
+void				ft_lstadd_back_cmd(t_cmd **lst, t_cmd *new);
+void				ft_lstclear_cmd(t_cmd **lst);
 
 /*----------------ft_str_functions*.c----------------*/
 size_t				ft_strlen(const char *s);
