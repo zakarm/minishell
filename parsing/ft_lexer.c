@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 08:32:58 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 11:31:26 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,34 @@ void	ft_lexer_file(t_list **tokens, char *key, char *new)
 				*tokens = (*tokens)->next->next;
 				free((*tokens)->key);
 				(*tokens)->key = ft_strdup(new);
+			}
+		}
+		*tokens = (*tokens)->next;
+	}
+	*tokens = list;
+}
+
+void	ft_delimeter_expend(t_list **tokens)
+{
+	t_list	*list;
+	char	*trim;
+
+	list = *tokens;
+	trim = NULL;
+	while (*tokens)
+	{
+		if (!ft_strcmp((*tokens)->key, "<DELIMITER>"))
+		{
+			if ((*tokens)->value[0] == '\'' || (*tokens)->value[0] == '\"')
+			{
+				if ((*tokens)->value[0] == '\'')
+					trim = ft_strtrim((*tokens)->value, "\'");
+				else if ((*tokens)->value[0] == '\"')
+					trim = ft_strtrim((*tokens)->value, "\"");
+				free((*tokens)->key);
+				free((*tokens)->value);
+				(*tokens)->key = ft_strdup("<DELIMITER-E>");
+				(*tokens)->value = trim;
 			}
 		}
 		*tokens = (*tokens)->next;

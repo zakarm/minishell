@@ -39,6 +39,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	cmd = NULL;
 	// print_linked_list(*tokens, "BEFORE");
 	ft_lexer_file(tokens, "<HERDOC>", "<DELIMITER>");
+	ft_delimeter_expend(tokens);
 	ft_trim_double_and_single(tokens);
 	ft_join_delimiter(tokens);
 	ft_heredoc(tokens, env_head);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 09:21:33 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/01 11:32:00 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,6 @@ void	ft_heredoc(t_list **tokens, t_list *env);
 
 /* ft_lexer_file.c */
 void	ft_lexer_file(t_list **tokens, char *key, char *new);
-
-/* ft_command_line_utils.c */
-
 
 /* ft_command_line.c */
 void	print_linked_cmd(t_cmd *head, char *key);
