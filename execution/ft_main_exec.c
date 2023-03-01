@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 22:54:28 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/01 22:55:46 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,8 +42,8 @@ void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
 	fd.fd_in = -1;
 	fd.fd_out = -1;
 	splited = NULL;
-	// if (open_file_and_dup(*files, &fd))
-	// {
+	if (open_file_and_dup(*files, &fd))
+	{
 		if (!ft_strcmp(exec_data[0], "echo"))
 			echo_exec(exec_data);
 		else if (!ft_strcmp(exec_data[0], "exit"))
@@ -63,5 +63,5 @@ void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
 			splited = ft_split(get_value_env(*env, "PATH"), ':');
 			ft_execution(exec_data, env, splited);
 		}
-	// }
+	}
 }
