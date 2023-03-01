@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 22:20:01 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 12:24:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,15 @@ char	*get_value_env(t_list *env, char *key)
 	return (NULL);
 }
 
-void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp)
+void	main_exec(char **exec_data, t_list *files, t_list **env, t_list **exp)
 {
 	char	**splited;
+	t_files	fd;
 
+	fd.fd_in = -1;
+	fd.fd_out = -1;
 	splited = NULL;
-	if (open_file_and_dup(files))
+	if (open_file_and_dup(files,&fd))
 	{
 		if (!ft_strcmp(exec_data[0], "echo"))
 			echo_exec(exec_data);

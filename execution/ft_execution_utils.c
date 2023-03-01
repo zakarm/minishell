@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/26 13:00:09 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 10:38:59 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/01 13:57:22 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	init_data(int *err, char **data, char **join, int *i)
 	*i = 0;
 }
 
-static char	**from_lst_to_matrix(t_list *env)
+char	**from_lst_to_matrix(t_list *env)
 {
 	char	**env_tab;
 	char	*join;
