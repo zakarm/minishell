@@ -1,0 +1,76 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_export_utils_two.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2023/03/02 15:38:51 by zmrabet           #+#    #+#             */
+/*   Updated: 2023/03/02 16:02:25 by zmrabet          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../include/minishell.h"
+
+void	value_checker(t_list **linked,	char *key, char **tmp)
+{
+	*tmp = get_value_env(*linked, key);
+	if (!*tmp)
+		*tmp = ft_strdup("");
+}
+
+void	join_case_1(t_list **exp, t_list **env, char **tab)
+{
+	char	*trim;
+	char	*joiner;
+	char	*tmp;
+
+	trim = ft_strtrim(tab[1], "=");
+	if (!get_lst_env(*env, tab[0]))
+		ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
+	else
+	{
+		value_checker(env, tab[0], &tmp);
+		joiner = ft_strjoin(ft_strdup(tmp), trim);
+		set_env(env, tab[0], joiner);
+		free(joiner);
+	}
+	if (!get_lst_env(*exp, tab[0]))
+		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
+	else
+	{	
+		value_checker(exp, tab[0], &tmp);
+		joiner = ft_strjoin(ft_strdup(tmp), trim);
+		set_env(exp, tab[0], joiner);
+		free(joiner);
+	}
+	free(tmp);
+	free(trim);
+}
+
+void	sort_linked_list(t_list **exp)
+{
+	t_list	*lst;
+	t_list	*lstn;
+	char	*swap;
+
+	lst = *exp;
+	while (lst)
+	{
+		lstn = *exp;
+		while (lstn)
+		{
+			if (ft_strcmp(lst->key, lstn->key) < 0)
+			{
+				swap = lst->value;
+				lst->value = lstn->value;
+				lstn->value = swap;
+				swap = lst->key;
+				lst->key = lstn->key;
+				lstn->key = swap;
+			}
+			lstn = lstn->next;
+		}
+		lst = lst->next;
+	}
+}

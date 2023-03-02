@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 22:55:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/02 15:46:08 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,13 @@ void	ft_env_exec(t_list **env);
 t_list	*get_lst_env(t_list *env, char *key);
 char	**ft_export_joiner(char **tab, char *data, char splited);
 void	export_printer(t_list **exp);
-int     len_matrix(char **matrix);
+int		len_matrix(char **matrix);
 int		open_file_and_dup(t_list *files, t_files *fd);
 void	ft_exec_cmd(t_cmd *cmd, t_list **env_head, t_list **exp_head);
 char	**from_lst_to_matrix(t_list *env);
+void	equals_case_2(t_list **exp, t_list **env, char **tab);
+void	join_case_1(t_list **exp, t_list **env, char **tab);
+void	equals_case_1(t_list **exp, t_list **env, char **tab);
+void	sort_linked_list(t_list **exp);
 
 #endif

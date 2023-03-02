@@ -6,38 +6,11 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 21:16:21 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/02 15:52:56 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-void	sort_linked_list(t_list **exp)
-{
-	t_list	*lst;
-	t_list	*lstn;
-	char	*swap;
-
-	lst = *exp;
-	while (lst)
-	{
-		lstn = *exp;
-		while (lstn)
-		{
-			if (ft_strcmp(lst->key, lstn->key) < 0)
-			{
-				swap = lst->value;
-				lst->value = lstn->value;
-				lstn->value = swap;
-				swap = lst->key;
-				lst->key = lstn->key;
-				lstn->key = swap;
-			}
-			lstn = lstn->next;
-		}
-		lst = lst->next;
-	}
-}
 
 void	equals_case(char *data, t_list **env, t_list **exp)
 {
@@ -55,35 +28,13 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 		tab = tmp;
 	}
 	if (len_matrix(tab) == 2)
-	{
-		if (!get_lst_env(*env, tab[0]))
-			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
-					ft_strdup(tab[1])));
-		else
-			set_env(env, tab[0], ft_strdup(tab[1]));
-		if (!get_lst_env(*exp, tab[0]))
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-					ft_strdup(tab[1])));
-		else
-			set_env(exp, tab[0], ft_strdup(tab[1]));
-	}
+		equals_case_2(exp, env, tab);
 	else if (len_matrix(tab) == 1)
 	{
 		if (ft_strchr(data, '='))
-		{
-			if (!get_lst_env(*env, tab[0]))
-				ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]),
-						NULL));
-			else
-				set_env(env, tab[0], ft_strdup(""));
-			if (!get_lst_env(*exp, tab[0]))
-				ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-						NULL));
-			else
-				set_env(exp, tab[0], ft_strdup(""));
-		}
+			equals_case_1(exp, env, tab);
 		else if (!get_value_env(*exp, tab[0]))
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup("")));
+			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 	}
 	ft_matclear(tab);
 }
@@ -91,7 +42,6 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 void	join_case(char *data, t_list **env, t_list **exp)
 {
 	char	**tab;
-	char	*trim;
 	char	**tmp;
 
 	tab = NULL;
@@ -105,20 +55,7 @@ void	join_case(char *data, t_list **env, t_list **exp)
 		tab = tmp;
 	}
 	if (len_matrix(tab) == 2)
-	{
-		trim = ft_strtrim(tab[1], "=");
-		if (!get_lst_env(*env, tab[0]))
-			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
-		else
-			set_env(env, tab[0], ft_strjoin(ft_strdup(get_value_env(*env,
-							tab[0])), trim));
-		if (!get_lst_env(*exp, tab[0]))
-			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
-		else
-			set_env(exp, tab[0], ft_strjoin(ft_strdup(get_value_env(*exp,
-							tab[0])), trim));
-		free(trim);
-	}
+		join_case_1(exp, env, tab);
 	ft_matclear(tab);
 }
 

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:03 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 21:15:24 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/02 15:53:30 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,28 @@ int	len_matrix(char **matrix)
 	while (matrix[i])
 		i++;
 	return (i);
+}
+
+void	equals_case_2(t_list **exp, t_list **env, char **tab)
+{
+	if (!get_lst_env(*env, tab[0]))
+		ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(tab[1])));
+	else
+		set_env(env, tab[0], ft_strdup(tab[1]));
+	if (!get_lst_env(*exp, tab[0]))
+		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(tab[1])));
+	else
+		set_env(exp, tab[0], ft_strdup(tab[1]));
+}
+
+void	equals_case_1(t_list **exp, t_list **env, char **tab)
+{
+	if (!get_lst_env(*env, tab[0]))
+		ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), NULL));
+	else
+		set_env(env, tab[0], ft_strdup(""));
+	if (!get_lst_env(*exp, tab[0]))
+		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
+	else
+		set_env(exp, tab[0], ft_strdup(""));
 }
