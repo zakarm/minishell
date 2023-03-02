@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 15:46:08 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/02 16:37:22 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	echo_exec(char **data);
 void	pwd_exec(t_list **env);
 void	exit_exec(void);
 void	cd_exec(char **p, t_list **env);
-void	unset_exec(t_list **env, t_list **exp, char **cmd);
+void	ft_unset_exec(char **data, t_list **env, t_list **exp);
 void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp);
 void	export_exec(char **data, t_list **env, t_list **exp);
 char	*get_value_env(t_list *env, char *key);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/01 20:55:18 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/02 16:38:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ void	command(t_cmd *cmd, t_list **env, t_list **exp, int *fd)
 	else if (!ft_strcmp(cmd->value[0], "pwd"))
 		pwd_exec(env);
 	else if (!ft_strcmp(cmd->value[0], "unset"))
-		unset_exec(env, exp, cmd->value);
+		ft_unset_exec(cmd->value, env, exp);
 	else if (!ft_strcmp(cmd->value[0], "env"))
 		ft_env_exec(env);
 	else if (!opendir(cmd->value[0]))

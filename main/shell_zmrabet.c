@@ -88,7 +88,8 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
 		if (cmd && cmd->value[0])
-			main_exec(cmd->value, &cmd->files, env_head, exp_head);
+			ft_exec_cmd(cmd,env_head,exp_head);
+			//main_exec(cmd->value, &cmd->files, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
 }

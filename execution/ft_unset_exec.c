@@ -3,29 +3,58 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset_exec.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2023/02/25 22:09:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/28 22:37:44 by ael-mouz         ###   ########.fr       */
+/*   Created: 2023/03/02 16:17:06 by zmrabet           #+#    #+#             */
+/*   Updated: 2023/03/02 16:37:26 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	unset_exec(t_list **env, t_list **exp, char **cmd)
+static int	error_checker_unset(char **data)
 {
-	t_list	**new_env;
-	t_list	**new_exp;
-	t_list	*list;
+	int		j;
+	int		i;
 
-	new_env = NULL;
-	new_exp = NULL;
-	(void)cmd;
-	list = *env;
-	while (list)
+	i = 1;
+	if (data && data[i])
 	{
-		ft_add_in_list(new_env, list->key, list->value);
-		list = list->next;
+		if ((data[i][0] < 'a' || data[i][0] > 'z') && (data[i][0] < 'A'
+				|| data[i][0] > 'Z') && data[i][0] != '_')
+			return (0);
+		j = 1;
+		while (data[i][j])
+		{
+			if ((data[i][j] < '0' || data[i][j] > '9') && (data[i][j] < 'a'
+					|| data[i][j] > 'z') && (data[i][j] < 'A'
+					|| data[i][j] > 'Z') && data[i][j] != '_')
+				return (0);
+			j++;
+		}
 	}
-	list = *exp;
+	return (1);
+}
+
+void	ft_unset_exec(char **data, t_list **env, t_list **exp)
+{
+	int		i;
+	t_list	*lst;
+
+	i = 1;
+	if (!error_checker_unset(data))
+	{
+		printf("minishell: not a valid identifier\n");
+		return ;
+	}
+	while (data[i])
+	{
+		lst = get_lst_env(*env, data[i]);
+		if (lst)
+			ft_remove_node(env, lst);
+		lst = get_lst_env(*exp, data[i]);
+		if (lst)
+			ft_remove_node(exp, lst);
+		i++;
+	}
 }
