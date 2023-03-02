@@ -98,12 +98,19 @@ int	main(int argc, char **argv, char **env)
 {
 	t_list	*env_head;
 	t_list	*exp_head;
+	// struct	termios termios_tmp;
 
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
 	atexit(ft_leaks);
-	signal(SIGINT, sigint_handler);
+	// tcsetattr(0, 0, &termios_tmp);
+	// tcgetattr(0, &termios_tmp)
+	struct sigaction sa;
+	sa.sa_handler = sigint_handler;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
 	// signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{

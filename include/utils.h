@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 15:32:39 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/02 17:27:50 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <dirent.h>
+# include <termios.h>
+# include <signal.h>
 
 # define BLACK "\e[0;30m"
 # define RED "\e[0;31m"

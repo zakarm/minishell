@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/02 16:38:42 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/02 17:09:21 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -144,6 +144,7 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		close(fd_in);
 	}
 }
+
 // t_files	fdl;
 // fdl.fd_in = 0;
 // fdl.fd_out = 1;
