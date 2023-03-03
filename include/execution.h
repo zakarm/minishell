@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/03 18:52:17 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/03 21:23:47 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,6 @@ void	equals_case_2(t_list **exp, t_list **env, char **tab);
 void	join_case_1(t_list **exp, t_list **env, char **tab);
 void	equals_case_1(t_list **exp, t_list **env, char **tab);
 void	sort_linked_list(t_list **exp);
+void	command_type(t_cmd *cmd, t_list **env, t_list **exp);
 
 #endif

@@ -6,3 +6,6 @@
 ls -la | awk 'NR==3 {print$5}' | awk '{printf("%d", $1 * $1)}'
 echo $HOME$""$USER
 $HOME$$USER
+echo "$'HOME'" ==> print $'HOME'
+echo $'HOME' ==> HOME
+echo $"HOME" ==> HOME
