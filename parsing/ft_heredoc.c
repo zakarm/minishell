@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_heredoc.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 20:03:29 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/03 15:25:08 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,7 @@ char	*ft_generate_file(int i)
 	{
 		fd = open(file, O_RDWR | O_CREAT, 0644);
 		if (fd < 0)
-		{
-			write(2, "minishell : open : error", 25);
-			return (NULL);
-		}
+			return (write(2, "minishell : open : error", 25), NULL);
 		close(fd);
 	}
 	free(number);
@@ -75,14 +72,11 @@ char	*ft_open_generate_file(t_list *env, t_list *list)
 	file = ft_generate_file(i);
 	while (!file)
 		file = ft_generate_file(i++);
-	printf("generate file : %s \n", file);
+	//printf("generate file : %s \n", file);
 	fd = open(file, O_RDWR | O_CREAT, 0644);
 	if (fd < 0)
-	{
-		write(2, "minishell : open : error", 25);
-		return (NULL);
-	}
-	printf("delimiter :%s\n", list->value);
+		return (write(2, "minishell : open : error", 25), NULL);
+	//printf("delimiter :%s\n", list->value);
 	ft_open_heredoc(env, file, fd, list);
 	close(fd);
 	return (file);
