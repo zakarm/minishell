@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 20:36:00 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/01 12:24:13 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/03 19:35:22 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,12 @@ void	open_file_in(char *file, int *fd_in, int *err)
 	}
 }
 
-int	open_file_and_dup(t_list *files,t_files	*fd)
+int	open_file_redirection(t_list *files,t_files	*fd)
 {
 	t_list	*file;
-	// t_files	fd;
 	int		err;
 
 	file = files;
-	// fd.fd_out = -1;
-	// fd.fd_in = -1;
 	err = 1;
 	while (file)
 	{

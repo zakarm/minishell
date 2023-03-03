@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 16:37:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/03 18:52:17 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ t_list	*get_lst_env(t_list *env, char *key);
 char	**ft_export_joiner(char **tab, char *data, char splited);
 void	export_printer(t_list **exp);
 int		len_matrix(char **matrix);
-int		open_file_and_dup(t_list *files, t_files *fd);
+int		open_file_redirection(t_list *files, t_files *fd);
 void	ft_exec_cmd(t_cmd *cmd, t_list **env_head, t_list **exp_head);
 char	**from_lst_to_matrix(t_list *env);
 void	equals_case_2(t_list **exp, t_list **env, char **tab);
