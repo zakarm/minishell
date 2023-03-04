@@ -6,17 +6,15 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:39:30 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 14:24:57 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 17:13:27 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	sigint_handler(int signum,  siginfo_t *info, void *p)
+void	sigint_handler(int signum)
 {
-	// struct termios	data;
-	(void)p;
-	(void)info;
+	// struct termios	data;	
 	if (signum == SIGINT)
 	{
 		// if (tcgetattr(STDIN_FILENO, &data) == -1)
@@ -31,7 +29,8 @@ void	sigint_handler(int signum,  siginfo_t *info, void *p)
 		// 	perror("tcgetattr");
 		// 	exit(1);
 		// }
-		write(1, "\n", 1);
+		//write(1, "\n", 1);
+		//ioctl(STDOUT_FILENO, TIOCGWINSZ, '\n');
 		rl_replace_line("", 0);
 		rl_on_new_line();
 		rl_redisplay();
@@ -42,4 +41,7 @@ void	sigint_handler(int signum,  siginfo_t *info, void *p)
 		// 	exit(1);
 		// }
 	}
+	else
+		write(2, "exit", 4);
+	
 }
