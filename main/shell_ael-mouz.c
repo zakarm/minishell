@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/03 21:26:57 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 23:05:46 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ char	*ft_prompt_name(void)
 	cwd = getcwd(0, 0);
 	if (!cwd)
 		cwd = ft_strdup("∅/");
-	p = ft_strjoin(ft_strdup(" "), CYAN);
+	p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
 	p = ft_strjoin(p, cwd);
 	p = ft_strjoin(p, GREEN);
-	p = ft_strjoin(p, " ❯ ");
+	p = ft_strjoin(p, " \001❯\002 ");
 	p = ft_strjoin(p, WHITE);
 	free(cwd);
 	return (p);
@@ -100,8 +100,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
 		if (cmd && cmd->value[0])
-			ft_exec_cmd(cmd,env_head,exp_head);
-			// main_exec(cmd->value, &cmd->files, env_head, exp_head);
+			ft_exec_cmd(cmd, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
 }
@@ -114,9 +113,10 @@ int	main(int argc, char **argv, char **env)
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
-	atexit(ft_leaks);
-	signal(SIGINT, sigint_handler);
-	signal(SIGQUIT, SIG_IGN);
+	// atexit(ft_leaks);
+	// signal(SIGINT, sigint_handler);
+	rl_catch_signals = 0;
+	// signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{
 		get_env(&env_head, env);

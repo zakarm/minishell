@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:27:58 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 09:06:41 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 21:58:34 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ char	*ft_variable(char *str, int *i)
 	l = *i;
 	if (str[*i])
 		(*i)++;
-	if (str[*i] && str[*i] != ' ' && str[*i] != '\"')
+	if (str[*i] && str[*i] != ' ' && str[*i] != '\"' && str[*i] != '$' && str[*i] != '\'')
 		(*i)++;
 	while (str[*i] && ft_issymbol(str[*i]))
 		(*i)++;

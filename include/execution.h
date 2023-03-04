@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 13:36:03 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 18:46:02 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,13 @@
 # include "parsing.h"
 
 //--------------------------EXEC--------------------------
+typedef struct s_info
+{
+	pid_t	*pid;
+	int		**fds;
+	int		num_cmds;
+	int		i;
+}					t_info;
 /*----------------ft_cd_exec.c----------------*/
 void	cd_exec(char **p, t_list **env);
 
@@ -49,6 +56,9 @@ void	sort_linked_list(t_list **exp);
 void	command_type(t_cmd *cmd, t_list **env, t_list **exp);
 int		isbuiltin(t_cmd	*cmd);
 void	command_built(t_cmd *cmd, t_list **env, t_list **exp);
-void	ft_free_fds(int **fds, t_cmd *cmd);
+void	ft_free_fds(int **fds, int num_cmds);
+void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds);
+void	close_pipe(int **fds, int num_cmds);
+void	open_pipe(int **fds, int num_cmds);
 
 #endif

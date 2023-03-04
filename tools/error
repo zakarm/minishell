@@ -9,3 +9,5 @@ $HOME$$USER
 echo "$'HOME'" ==> print $'HOME'
 echo $'HOME' ==> HOME
 echo $"HOME" ==> HOME
+
+ls|>s
