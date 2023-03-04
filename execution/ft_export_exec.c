@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 15:52:56 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 11:16:33 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 	{
 		if (ft_strchr(data, '='))
 			equals_case_1(exp, env, tab);
-		else if (!get_value_env(*exp, tab[0]))
+		else if (!get_lst_env(*exp, tab[0]))
 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), NULL));
 	}
 	ft_matclear(tab);
@@ -98,9 +98,9 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 {
 	int	i;
 
-	i = 1;
+	i = 0;
 	sorting_and_print(exp, data);
-	while (data[i])
+	while (data[++i])
 	{
 		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))
 		{
@@ -120,7 +120,6 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 			}
 			equals_case(data[i], env, exp);
 		}
-		i++;
 	}
 }
 

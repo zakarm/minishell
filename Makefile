@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/03 17:00:48 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/03/04 13:30:53 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g #-O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra -g -O1 #-fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
@@ -35,6 +35,7 @@ UTILS 		=	utils/ft_str_functions_1.c \
 				utils/ft_cmd_functions.c \
 				utils/ft_lst_functions.c \
 				utils/ft_cast_functions.c \
+				utils/ft_print_in_stderr.c \
 				utils/ft_puts.c \
 				utils/ft_split.c \
 				utils/ft_strtrim.c \

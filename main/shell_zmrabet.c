@@ -103,7 +103,7 @@ int	main(int argc, char **argv, char **env)
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
-	atexit(ft_leaks);
+	//atexit(ft_leaks);
 	// tcsetattr(0, 0, &termios_tmp);
 	// tcgetattr(0, &termios_tmp)
 	struct sigaction sa;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_execution_utils.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/26 13:00:09 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/03 21:22:52 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 12:31:15 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,19 @@ char	**from_lst_to_matrix(t_list *env)
 	}
 	env_tab[i] = NULL;
 	return (env_tab);
+}
+
+void	ft_free_fds(int **fds, t_cmd *cmd)
+{
+	int	i;
+
+	i = 0;
+	while (i < ft_lstsize_cmd(cmd))
+	{
+		free(fds[i]);
+		i++;
+	}
+	free(fds);
 }
 
 /*----------------------------------------*/

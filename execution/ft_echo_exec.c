@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:43 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 22:38:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 13:35:01 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-int	isflagnl(char *s)
+static int	isflagnl(char *s)
 {
 	int	i;
 

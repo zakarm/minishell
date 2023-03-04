@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 15:38:51 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 16:02:25 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 11:36:06 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,14 @@ void	value_checker(t_list **linked,	char *key, char **tmp)
 	*tmp = get_value_env(*linked, key);
 	if (!*tmp)
 		*tmp = ft_strdup("");
+	else
+		*tmp = ft_strdup(*tmp);
+}
+
+void	ft_free_joiner_tmp(char *tmp, char *joiner)
+{
+	free(tmp);
+	free(joiner);
 }
 
 void	join_case_1(t_list **exp, t_list **env, char **tab)
@@ -33,7 +41,7 @@ void	join_case_1(t_list **exp, t_list **env, char **tab)
 		value_checker(env, tab[0], &tmp);
 		joiner = ft_strjoin(ft_strdup(tmp), trim);
 		set_env(env, tab[0], joiner);
-		free(joiner);
+		ft_free_joiner_tmp(tmp, joiner);
 	}
 	if (!get_lst_env(*exp, tab[0]))
 		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
@@ -42,9 +50,8 @@ void	join_case_1(t_list **exp, t_list **env, char **tab)
 		value_checker(exp, tab[0], &tmp);
 		joiner = ft_strjoin(ft_strdup(tmp), trim);
 		set_env(exp, tab[0], joiner);
-		free(joiner);
+		ft_free_joiner_tmp(tmp, joiner);
 	}
-	free(tmp);
 	free(trim);
 }
 

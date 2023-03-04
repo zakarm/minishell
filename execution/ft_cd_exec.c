@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd_exec.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/28 22:38:48 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 13:33:16 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	concat_pwd(t_list **env, char *cmd)
+static void	concat_pwd(t_list **env, char *cmd)
 {
 	char	*env_pwd;
 	char	*pwd;
@@ -32,7 +32,7 @@ void	concat_pwd(t_list **env, char *cmd)
 	}
 }
 
-void	set_pwd(t_list **env, char *old_pwd, char *cmd)
+static void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 {
 	char	*cwd;
 
@@ -41,7 +41,7 @@ void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 	{
 		write(2, "cd : ", 6);
 		perror("error retrieving current directory: getcwd: \
-cannot access parent directories: ");
+			cannot access parent directories: ");
 		concat_pwd(env, cmd);
 	}
 	else
@@ -51,7 +51,7 @@ cannot access parent directories: ");
 	free(old_pwd);
 }
 
-void	cd_home(t_list **env, char *old_pwd, char *cmd)
+static void	cd_home(t_list **env, char *old_pwd, char *cmd)
 {
 	char	*env_home;
 
@@ -70,7 +70,7 @@ void	cd_home(t_list **env, char *old_pwd, char *cmd)
 		write(2, "minishell: cd : HOME not set\n", 30);
 }
 
-void	cd_old_pwd(t_list **env, char *old_pwd, char *cmd)
+static void	cd_old_pwd(t_list **env, char *old_pwd, char *cmd)
 {
 	char	*env_old_pwd;
 

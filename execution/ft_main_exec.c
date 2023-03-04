@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/03 21:18:46 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 13:22:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	open_pipe(int fds[][2], int num_cmds)
+void	open_pipe(int **fds, int num_cmds)
 {
 	int	i;
 
@@ -27,7 +27,7 @@ void	open_pipe(int fds[][2], int num_cmds)
 	}
 }
 
-void	close_pipe(int fds[][2], int num_cmds)
+void	close_pipe(int **fds, int num_cmds)
 {
 	int	j;
 
@@ -40,7 +40,7 @@ void	close_pipe(int fds[][2], int num_cmds)
 	}
 }
 
-void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int fds[][2])
+void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds)
 {
 	t_files	fdl;
 
@@ -58,13 +58,39 @@ void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int fds[][2])
 		dup2(fds[i][1], 1);
 }
 
+int	isbuiltin(t_cmd	*cmd)
+{
+	if (!ft_strcmp(cmd->value[0], "echo") || !ft_strcmp(cmd->value[0], "exit")
+		|| !ft_strcmp(cmd->value[0], "export") || !ft_strcmp(cmd->value[0],
+			"cd") || !ft_strcmp(cmd->value[0], "pwd")
+		|| !ft_strcmp(cmd->value[0], "unset") || !ft_strcmp(cmd->value[0],
+			"env"))
+		return (1);
+	return (0);
+}
+
+
 void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 {
-	pid_t	pid[ft_lstsize_cmd(cmd)];
-	int		fds[ft_lstsize_cmd(cmd) - 1][2];
+	pid_t	*pid;
+	int		**fds;
 	int		num_cmds;
 	int		i;
 
+	if (isbuiltin(cmd) && ft_lstsize_cmd(cmd) == 1)
+	{
+		command_built(cmd, env, exp);
+		return ;
+	}
+	pid = (pid_t *)malloc(ft_lstsize_cmd(cmd) * sizeof(pid_t));
+	if (!pid)
+		return ;
+	fds = (int **)malloc((ft_lstsize_cmd(cmd)) * sizeof(int *));
+	if (!fds)
+		return ;
+	i = 0;
+	while (i < ft_lstsize_cmd(cmd))
+		fds[i++] = malloc(2 * sizeof(int));
 	num_cmds = ft_lstsize_cmd(cmd);
 	open_pipe(fds, num_cmds);
 	i = 0;
@@ -89,4 +115,6 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 	i = 0;
 	while (i < num_cmds)
 		waitpid(pid[i++], NULL, 0);
+	ft_free_fds(fds, cmd);
+	free(pid);
 }

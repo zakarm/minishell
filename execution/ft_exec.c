@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/03 21:25:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 12:11:23 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,10 +70,14 @@ void	ft_exec_cmd_(t_cmd *cmd, t_list *env)
 
 void	command_sys(t_cmd *cmd, t_list **env)
 {
-	if (!opendir(cmd->value[0]))
+	DIR	*dir;
+
+	dir = opendir(cmd->value[0]);
+	if (!dir)
 		ft_exec_cmd_(cmd, *env);
 	else
 		printf("minishell : %s:is a directory\n", cmd->value[0]);
+	closedir(dir);
 }
 
 void	command_built(t_cmd *cmd, t_list **env, t_list **exp)
@@ -96,11 +100,7 @@ void	command_built(t_cmd *cmd, t_list **env, t_list **exp)
 
 void	command_type(t_cmd *cmd, t_list **env, t_list **exp)
 {
-	if (!ft_strcmp(cmd->value[0], "echo") || !ft_strcmp(cmd->value[0], "exit")
-		|| !ft_strcmp(cmd->value[0], "export") || !ft_strcmp(cmd->value[0],
-			"cd") || !ft_strcmp(cmd->value[0], "pwd")
-		|| !ft_strcmp(cmd->value[0], "unset") || !ft_strcmp(cmd->value[0],
-			"env"))
+	if (isbuiltin(cmd))
 		command_built(cmd, env, exp);
 	else
 		command_sys(cmd, env);
