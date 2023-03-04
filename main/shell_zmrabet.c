@@ -1,5 +1,7 @@
 #include "../include/minishell.h"
 
+int	exit_status;
+
 void	ft_leaks(void)
 {
 	int		i;
@@ -106,11 +108,11 @@ int	main(int argc, char **argv, char **env)
 	//atexit(ft_leaks);
 	// tcsetattr(0, 0, &termios_tmp);
 	// tcgetattr(0, &termios_tmp)
-	struct sigaction sa;
-	sa.sa_handler = sigint_handler;
-	sigemptyset(&sa.sa_mask);
-	sa.sa_flags = 0;
-	sigaction(SIGINT, &sa, NULL);
+	//struct sigaction sa;
+	// sa.sa_handler = sigint_handler;
+	// sigemptyset(&sa.sa_mask);
+	// sa.sa_flags = 0;
+	// sigaction(SIGINT, &sa, NULL);
 	// signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{

@@ -6,16 +6,17 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:39:30 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/02 19:45:33 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 14:24:57 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	sigint_handler(int signum)
+void	sigint_handler(int signum,  siginfo_t *info, void *p)
 {
 	// struct termios	data;
-
+	(void)p;
+	(void)info;
 	if (signum == SIGINT)
 	{
 		// if (tcgetattr(STDIN_FILENO, &data) == -1)

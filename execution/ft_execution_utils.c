@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/26 13:00:09 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 12:31:15 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 14:39:23 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	ft_free_fds(int **fds, t_cmd *cmd)
 	int	i;
 
 	i = 0;
-	while (i < ft_lstsize_cmd(cmd))
+	while (i < ft_lstsize_cmd(cmd) - 1)
 	{
 		free(fds[i]);
 		i++;

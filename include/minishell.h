@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 11:32:00 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/04 14:21:24 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ t_cmd	*ft_command_line(t_list *tokens);
 void	ft_files(t_list *tokens, t_cmd **cmd);
 
 //---------------------------SIGNAL----------------------------
-void	sigint_handler(int signum);
+void	sigint_handler(int signum,  siginfo_t *info, void *p);
 void	print_linked_list(t_list *head, char *key);
 
 #endif
