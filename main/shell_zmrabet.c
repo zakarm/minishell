@@ -84,7 +84,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		str = ft_prompt_name();
 		prompt = readline(str);
 		if (!prompt)
-			return (ft_free_prompt(&cmd, &tokens, prompt, str), 0);
+			return (rl_replace_line("exit", 0), ft_free_prompt(&cmd, &tokens, prompt, str), 0);
 		add_history(prompt);
 		ft_tokenizer(&tokens, prompt);
 		if (tokens && ft_error_checker(tokens))

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:39:30 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 17:13:27 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 23:33:34 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	sigint_handler(int signum)
 		// 	perror("tcgetattr");
 		// 	exit(1);
 		// }
-		//write(1, "\n", 1);
+		write(1, "\n", 1);
 		//ioctl(STDOUT_FILENO, TIOCGWINSZ, '\n');
 		rl_replace_line("", 0);
 		rl_on_new_line();
@@ -41,7 +41,5 @@ void	sigint_handler(int signum)
 		// 	exit(1);
 		// }
 	}
-	else
-		write(2, "exit", 4);
-	
+
 }
