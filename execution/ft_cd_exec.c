@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd_exec.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 13:33:16 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 23:08:28 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 	{
 		write(2, "cd : ", 6);
 		perror("error retrieving current directory: getcwd: \
-			cannot access parent directories: ");
+cannot access parent directories: ");
 		concat_pwd(env, cmd);
 	}
 	else

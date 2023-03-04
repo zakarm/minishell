@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 17:14:57 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 23:29:31 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,14 @@
 # include <termios.h>
 # include <signal.h>
 
-# define BLACK "\e[0;30m"
-# define RED "\e[0;31m"
-# define GREEN "\e[0;32m"
-# define YELLOW "\e[0;33m"
-# define BLUE "\e[0;34m"
-# define PURPLE "\e[0;35m"
-# define CYAN "\e[0;36m"
-# define WHITE "\e[0;37m"
+# define BLACK "\001\e[0;30m\002"
+# define RED "\001\e[0;31m\002"
+# define GREEN "\001\e[0;32m\002"
+# define YELLOW "\001\e[0;33m\002"
+# define BLUE "\001\e[0;34m\002"
+# define PURPLE "\001\e[0;35m\002"
+# define CYAN "\001\e[0;36m\002"
+# define WHITE "\001\e[0;37m\002"
 
 //--------------------------------UTILS--------------------------------
 

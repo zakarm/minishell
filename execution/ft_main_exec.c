@@ -3,113 +3,57 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 14:39:12 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 22:52:07 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	open_pipe(int **fds, int num_cmds)
-{
-	int	i;
-
-	i = 0;
-	while (i < num_cmds - 1)
-	{
-		if (pipe(fds[i++]) == -1)
-		{
-			perror("minishell: pipe");
-			exit(1);
-		}
-	}
-}
-
-void	close_pipe(int **fds, int num_cmds)
-{
-	int	j;
-
-	j = 0;
-	while (j < num_cmds - 1)
-	{
-		close(fds[j][0]);
-		close(fds[j][1]);
-		j++;
-	}
-}
-
-void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds)
+void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
 {
 	t_files	fdl;
+	int fd_out = dup(1);
+	int fd_in = dup(0);
 
 	fdl.fd_in = -1;
 	fdl.fd_out = -1;
 	if (!open_file_redirection(cmd->files, &fdl))
-		exit(1);
+		return ;
 	if (fdl.fd_in != -1)
 		dup2(fdl.fd_in, 0);
-	else if (i > 0)
-		dup2(fds[i - 1][0], 0);
 	if (fdl.fd_out != -1)
 		dup2(fdl.fd_out, 1);
-	else if (i < num_cmds - 1)
-		dup2(fds[i][1], 1);
+	command_built(cmd, env, exp);
+	dup2(fd_in,0);
+	dup2(fd_out,1);
+	close(fdl.fd_out);
+	close(fdl.fd_in);
+	close(fd_in);
+	close(fd_out);
 }
 
-int	isbuiltin(t_cmd	*cmd)
+void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 {
-	if (!ft_strcmp(cmd->value[0], "echo") || !ft_strcmp(cmd->value[0], "exit")
-		|| !ft_strcmp(cmd->value[0], "export") || !ft_strcmp(cmd->value[0],
-			"cd") || !ft_strcmp(cmd->value[0], "pwd")
-		|| !ft_strcmp(cmd->value[0], "unset") || !ft_strcmp(cmd->value[0],
-			"env"))
-		return (1);
-	return (0);
-}
+	int	i;
 
-
-void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
-{
-	pid_t	*pid;
-	int		**fds;
-	int		num_cmds;
-	int		i;
-
-	if (isbuiltin(cmd) && ft_lstsize_cmd(cmd) == 1)
-	{
-		//redir
-		command_built(cmd, env, exp);
-		return ;
-	}
-	pid = (pid_t *)malloc(ft_lstsize_cmd(cmd) * sizeof(pid_t));
-	if (!pid)
-		return ;
-	fds = (int **)malloc((ft_lstsize_cmd(cmd) - 1) * sizeof(int *));
-	if (!fds)
-		return ;
-	i = -1;
-	while (++i < ft_lstsize_cmd(cmd) - 1)
-	{
-		fds[i] = malloc(2 * sizeof(int));
-		if (!fds[i])
-			return ;
-	}
-	num_cmds = ft_lstsize_cmd(cmd);
-	open_pipe(fds, num_cmds);
 	i = 0;
+	open_pipe(info->fds, info->num_cmds);
 	while (cmd)
 	{
-		pid[i] = fork();
-		if (pid[i] == 0)
+		info->pid[i] = fork();
+		if (info->pid[i] == 0)
 		{
-			ft_open_file_and_dup(cmd, i, num_cmds, fds);
-			close_pipe(fds, num_cmds);
+			// signal(SIGINT,SIG_DFL);
+			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
+			close_pipe(info->fds, info->num_cmds);
 			command_type(cmd, env, exp);
-			ft_free_fds(fds, cmd);
+			ft_free_fds(info->fds, info->num_cmds);
+			free(info->pid);
 		}
-		else if (pid[i] == -1)
+		else if (info->pid[i] == -1)
 		{
 			perror("minishell: fork");
 			exit(1);
@@ -117,10 +61,101 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		cmd = cmd->next;
 		i++;
 	}
-	close_pipe(fds, num_cmds);
-	i = 0;
-	while (i < num_cmds)
-		waitpid(pid[i++], NULL, 0);
-	ft_free_fds(fds, cmd);
-	free(pid);
+	close_pipe(info->fds, info->num_cmds);
 }
+
+void	ft_new_info(int num_cmds, t_info *info)
+{
+	int	i;
+
+	info->pid = (pid_t *)malloc(num_cmds * sizeof(pid_t));
+	if (!info->pid)
+		return ;
+	info->fds = (int **)malloc((num_cmds - 1) * sizeof(int *));
+	if (!info->fds)
+		return ;
+	i = -1;
+	while (++i < num_cmds - 1)
+	{
+		info->fds[i] = malloc(2 * sizeof(int));
+		if (!info->fds[i])
+			return ;
+	}
+}
+
+void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
+{
+	t_info	info;
+	int		i;
+
+	info.num_cmds = ft_lstsize_cmd(cmd);
+	if (isbuiltin(cmd) && info.num_cmds == 1)
+	{
+		ft_single_command(cmd, env, exp);
+		return ;
+	}
+	ft_new_info(info.num_cmds, &info);
+	ft_fork_command(&info,cmd, env, exp);
+	i = 0;
+	while (i < info.num_cmds)
+		waitpid(info.pid[i++], NULL, 0);
+	ft_free_fds(info.fds, info.num_cmds);
+	free(info.pid);
+}
+
+// void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
+// {
+// 	pid_t	*pid;
+// 	int		**fds;
+// 	int		num_cmds;
+// 	int		i;
+
+// 	num_cmds = ft_lstsize_cmd(cmd);
+// 	pid = (pid_t *)malloc(num_cmds * sizeof(pid_t));
+// 	if (!pid)
+// 		return ;
+// 	fds = (int **)malloc((num_cmds - 1) * sizeof(int *));
+// 	if (!fds)
+// 		return ;
+// 	i = -1;
+// 	while (++i < num_cmds - 1)
+// 	{
+// 		fds[i] = malloc(2 * sizeof(int));
+// 		if (!fds[i])
+// 			return ;
+// 	}
+// 	if (isbuiltin(cmd) && num_cmds == 1)
+// 	{
+// 		ft_single_command(cmd, env, exp);
+// 		free(pid);
+// 		ft_free_fds(fds, num_cmds);
+// 		return ;
+// 	}
+// 	open_pipe(fds, num_cmds);
+// 	i = 0;
+// 	while (cmd)
+// 	{
+// 		pid[i] = fork();
+// 		if (pid[i] == 0)
+// 		{
+// 			ft_open_file_and_dup(cmd, i, num_cmds, fds);
+// 			close_pipe(fds, num_cmds);
+// 			command_type(cmd, env, exp);
+// 			ft_free_fds(fds, num_cmds);
+// 			free(pid);
+// 		}
+// 		else if (pid[i] == -1)
+// 		{
+// 			perror("minishell: fork");
+// 			exit(1);
+// 		}
+// 		cmd = cmd->next;
+// 		i++;
+// 	}
+// 	close_pipe(fds, num_cmds);
+// 	i = 0;
+// 	while (i < num_cmds)
+// 		waitpid(pid[i++], NULL, 0);
+// 	ft_free_fds(fds, num_cmds);
+// 	free(pid);
+// }

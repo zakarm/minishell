@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_dynamic_var.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/23 17:40:25 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 16:08:34 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 23:09:07 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ void	ft_shell_lvl(t_list **env, t_list **exp)
 	else
 	{
 		num = ft_atoi(shell_lvl);
+		num++;
 		if (num > 999 || num < 0)
 			num = 0;
-		num++;
 		new_shell_lvl = ft_itoa(num);
 		set_env(env, "SHLVL", new_shell_lvl);
 		set_env(exp, "SHLVL", new_shell_lvl);

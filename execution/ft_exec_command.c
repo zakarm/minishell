@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_exec.c                                          :+:      :+:    :+:   */
+/*   ft_exec_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 12:11:23 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/04 23:11:14 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ char	*ft_get_cmd_path(t_list *env, char *cmd)
 		return (NULL);
 }
 
-void	ft_exec_cmd_(t_cmd *cmd, t_list *env)
+void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 {
 	char	*cmdl;
 	char	**mat_env;
@@ -56,8 +56,7 @@ void	ft_exec_cmd_(t_cmd *cmd, t_list *env)
 	{
 		cmdl = ft_get_cmd_path(env, cmd->value[0]);
 		if (!cmdl)
-			printf("minishell : %s: command not found\n",
-				cmd->value[0]);
+			write(2, "minishell : cmd->value[0] : command not found\n", 47);
 		else
 		{
 			mat_env = from_lst_to_matrix(env);
@@ -68,16 +67,18 @@ void	ft_exec_cmd_(t_cmd *cmd, t_list *env)
 	}
 }
 
-void	command_sys(t_cmd *cmd, t_list **env)
+void	command_sys(t_cmd *cmd, t_list *env)
 {
 	DIR	*dir;
 
 	dir = opendir(cmd->value[0]);
-	if (!dir)
-		ft_exec_cmd_(cmd, *env);
-	else
+	if (dir)
+	{
 		printf("minishell : %s:is a directory\n", cmd->value[0]);
-	closedir(dir);
+		closedir(dir);
+	}
+	else
+		ft_exec_access_cmd(cmd, env);
 }
 
 void	command_built(t_cmd *cmd, t_list **env, t_list **exp)
@@ -103,6 +104,6 @@ void	command_type(t_cmd *cmd, t_list **env, t_list **exp)
 	if (isbuiltin(cmd))
 		command_built(cmd, env, exp);
 	else
-		command_sys(cmd, env);
+		command_sys(cmd, *env);
 	exit(1);
 }
