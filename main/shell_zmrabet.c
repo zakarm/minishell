@@ -108,12 +108,8 @@ int	main(int argc, char **argv, char **env)
 	//atexit(ft_leaks);
 	// tcsetattr(0, 0, &termios_tmp);
 	// tcgetattr(0, &termios_tmp)
-	struct sigaction sa;
-	sa.sa_sigaction = sigint_handler;
-	sigemptyset(&sa.sa_mask);
-	sa.sa_flags = SA_SIGINFO;
-	sigaction(SIGINT, &sa, NULL);
-	signal(SIGQUIT, SIG_IGN);
+	signal(SIGINT, &sigint_handler);
+	// signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{
 		get_env(&env_head, env);
