@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 09:15:23 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 09:23:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ char	*ft_prompt_name(void)
 	char		*exit;
 	static int	i;
 
-	
-	exit = ft_itoa(g_exit_status > 255  && g_exit_status != 258 ? g_exit_status % 256 : g_exit_status);
+	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status
+			% 256 : g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
@@ -123,11 +123,15 @@ int	main(int argc, char **argv, char **env)
 {
 	t_list	*env_head;
 	t_list	*exp_head;
+	char	*chek =NULL;
 
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
-	// atexit(ft_leaks);
+	chek = malloc(0);
+	if (!chek)
+		return (0);
+	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);
@@ -140,5 +144,6 @@ int	main(int argc, char **argv, char **env)
 		ft_lstclear(&env_head);
 		ft_lstclear(&exp_head);
 	}
+	free(chek);
 	return (0);
 }
