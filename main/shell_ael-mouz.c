@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 06:31:46 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 09:15:23 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,7 +127,7 @@ int	main(int argc, char **argv, char **env)
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
-	atexit(ft_leaks);
+	// atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);

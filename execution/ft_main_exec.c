@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 04:10:33 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 09:14:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,11 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 	if (isbuiltin(cmd) && info.num_cmds == 1)
 	{
 		ft_single_command(cmd, env, exp);
+		return ;
+	}
+	if(!*cmd->value[0] && info.num_cmds == 1)
+	{
+		printf("minishell: %s: commandnot found\n",cmd->value[0]);
 		return ;
 	}
 	ft_new_info(info.num_cmds, &info);
