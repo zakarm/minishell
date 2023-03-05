@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 22:52:07 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 00:58:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,14 @@ void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 	int	i;
 
 	i = 0;
+	signal(SIGINT, SIG_IGN);
 	open_pipe(info->fds, info->num_cmds);
 	while (cmd)
 	{
 		info->pid[i] = fork();
 		if (info->pid[i] == 0)
 		{
-			// signal(SIGINT,SIG_DFL);
+			signal(SIGINT,SIG_DFL);
 			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
 			close_pipe(info->fds, info->num_cmds);
 			command_type(cmd, env, exp);
@@ -95,10 +96,11 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		return ;
 	}
 	ft_new_info(info.num_cmds, &info);
-	ft_fork_command(&info,cmd, env, exp);
+	ft_fork_command(&info, cmd, env, exp);
 	i = 0;
 	while (i < info.num_cmds)
 		waitpid(info.pid[i++], NULL, 0);
+	signal(SIGINT, &sigint_handler);
 	ft_free_fds(info.fds, info.num_cmds);
 	free(info.pid);
 }
