@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 22:08:20 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 16:31:48 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 03:25:37 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int	redir_in_out_error(t_list *next, t_list *prev, char *redir_test,
 	{
 		if (!ft_strcmp(next->key, "<APPEND>") || !ft_strcmp(next->key,
 				"<HERDOC>") || !ft_strcmp(next->key, redir_test)
-			|| !ft_strcmp(next->key, not_this))
+			|| !ft_strcmp(next->key, not_this) || !ft_strcmp(next->key,
+				"<PIPE>"))
 			return (error_printer(next->key), 0);
 	}
 	if (prev)

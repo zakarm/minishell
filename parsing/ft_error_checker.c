@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_error_checker.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 09:00:53 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 16:30:06 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 06:13:05 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+int	g_exit_status;
 
 static int	redirections(t_list *lst)
 {
@@ -80,7 +82,7 @@ int	ft_error_checker(t_list *tokens)
 	{
 		if (!redirections(lst) || !herdoc_append(lst)
 			|| !single_double_pipe(lst) || special_char_error(lst))
-			return (0);
+			return (g_exit_status = 258, 0);
 		lst = lst->next;
 	}
 	return (1);

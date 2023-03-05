@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 01:32:54 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 06:31:46 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,11 @@ char	*ft_prompt_name(void)
 {
 	char		*p;
 	char		*cwd;
+	char		*exit;
 	static int	i;
 
+	
+	exit = ft_itoa(g_exit_status > 255  && g_exit_status != 258 ? g_exit_status % 256 : g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
@@ -41,10 +44,16 @@ char	*ft_prompt_name(void)
 	else
 		p = ft_strjoin(ft_strdup("\001\n\002 "), CYAN);
 	p = ft_strjoin(p, cwd);
-	p = ft_strjoin(p, GREEN);
+	if (!g_exit_status)
+		p = ft_strjoin(p, GREEN);
+	else
+		p = ft_strjoin(p, RED);
+	p = ft_strjoin(p, " | ");
+	p = ft_strjoin(p, exit);
 	p = ft_strjoin(p, " \001❯\002 ");
 	p = ft_strjoin(p, WHITE);
 	free(cwd);
+	free(exit);
 	return (p);
 }
 
@@ -68,7 +77,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	ft_lexer_file(tokens, "<APPEND>", "<FILE-A>");
 	ft_lexer_file(tokens, "<IN-REDIR>", "<FILE-IN>");
 	ft_remove(tokens, "<SPACE>");
-	print_linked_list(*tokens, "AFTER");
+	// print_linked_list(*tokens, "AFTER");
 	cmd = ft_command_line(*tokens);
 	ft_files(*tokens, &cmd);
 	// print_linked_cmd(cmd, "last struct");
@@ -119,9 +128,9 @@ int	main(int argc, char **argv, char **env)
 	exp_head = NULL;
 	(void)argv;
 	atexit(ft_leaks);
-	// signal(SIGINT, sigint_handler);
+	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
-	// signal(SIGQUIT, SIG_IGN);
+	signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{
 		get_env(&env_head, env);

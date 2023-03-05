@@ -6,17 +6,17 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:28:50 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 14:29:45 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 04:55:06 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-int	ft_atoi(const char *str)
+long	ft_atoi(const char *str)
 {
-	int	signe;
-	int	res;
-	int	i;
+	int		signe;
+	long	res;
+	int		i;
 
 	signe = 1;
 	res = 0;

@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 23:08:28 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 06:19:14 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ static void	cd_home(t_list **env, char *old_pwd, char *cmd)
 		if (chdir(env_home) != 0)
 		{
 			write(2, "minishell: cd : ", 16);
+			g_exit_status = 1;
 			perror(env_home);
 		}
 		else
@@ -80,6 +81,7 @@ static void	cd_old_pwd(t_list **env, char *old_pwd, char *cmd)
 		if (chdir(env_old_pwd) != 0)
 		{
 			write(2, "minishell: cd : ", 16);
+			g_exit_status = 1;
 			perror(env_old_pwd);
 		}
 		else
@@ -109,6 +111,8 @@ void	cd_exec(char **cmd, t_list **env)
 		if (chdir(cmd[1]) != 0)
 		{
 			write(2, "minishell: cd : ", 16);
+			g_exit_status = 1;
+			free(old_pwd);
 			perror(cmd[1]);
 		}
 		else

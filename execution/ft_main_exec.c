@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 00:58:42 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 04:10:33 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 		info->pid[i] = fork();
 		if (info->pid[i] == 0)
 		{
-			signal(SIGINT,SIG_DFL);
+			signal(SIGINT, SIG_DFL);
 			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
 			close_pipe(info->fds, info->num_cmds);
 			command_type(cmd, env, exp);
@@ -57,7 +57,7 @@ void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 		else if (info->pid[i] == -1)
 		{
 			perror("minishell: fork");
-			exit(1);
+			exit(EXIT_FAILURE);
 		}
 		cmd = cmd->next;
 		i++;
@@ -99,7 +99,7 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 	ft_fork_command(&info, cmd, env, exp);
 	i = 0;
 	while (i < info.num_cmds)
-		waitpid(info.pid[i++], NULL, 0);
+		waitpid(info.pid[i++], &g_exit_status, 0);
 	signal(SIGINT, &sigint_handler);
 	ft_free_fds(info.fds, info.num_cmds);
 	free(info.pid);

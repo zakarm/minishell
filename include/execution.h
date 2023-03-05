@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 18:46:02 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 04:33:40 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	echo_exec(char **data);
 void	ft_env_exec(t_list **env);
 
 void	pwd_exec(t_list **env);
-void	exit_exec(void);
+void	exit_exec(char **data_exec);
 void	ft_unset_exec(char **data, t_list **env, t_list **exp);
 void	main_exec(char **exec_data, t_list **files, t_list **env, t_list **exp);
 void	export_exec(char **data, t_list **env, t_list **exp);

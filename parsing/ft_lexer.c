@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 01:31:05 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 04:27:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,24 +70,7 @@ void	ft_lexer_file(t_list **tokens, char *key, char *new)
 	while (*tokens)
 	{
 		if (!ft_strcmp((*tokens)->key, key))
-		{
 			ft_lexer_file_(tokens, new);
-			// if ((*tokens)->next && ft_strcmp((*tokens)->next->key, "<SPACE>")
-			// 	&& ft_strcmp((*tokens)->next->key, "<PIPE>"))
-			// {
-			// 	*tokens = (*tokens)->next;
-			// 	free((*tokens)->key);
-			// 	(*tokens)->key = ft_strdup(new);
-			// }
-			// else if ((*tokens)->next && (*tokens)->next->next
-			// 		&& !ft_strcmp((*tokens)->next->key, "<SPACE>")
-			// 		&& ft_strcmp((*tokens)->next->next->key, "<PIPE>"))
-			// {
-			// 	*tokens = (*tokens)->next->next;
-			// 	free((*tokens)->key);
-			// 	(*tokens)->key = ft_strdup(new);
-			// }
-		}
 		*tokens = (*tokens)->next;
 	}
 	*tokens = list;

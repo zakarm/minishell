@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 01:37:33 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 05:29:44 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,11 @@ void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 	{
 		cmdl = ft_get_cmd_path(env, cmd->value[0]);
 		if (!cmdl && cmd->value[0])
+		{
 			write(2, "minishell : cmd->value[0] : command not found\n", 47);
+			// g_exit_status = 127;
+			exit(127 % 256);
+		}
 		else
 		{
 			mat_env = from_lst_to_matrix(env);
@@ -76,6 +80,7 @@ void	command_sys(t_cmd *cmd, t_list *env)
 	{
 		printf("minishell : %s:is a directory\n", cmd->value[0]);
 		closedir(dir);
+		exit(126);
 	}
 	else
 		ft_exec_access_cmd(cmd, env);
@@ -86,7 +91,7 @@ void	command_built(t_cmd *cmd, t_list **env, t_list **exp)
 	if (!ft_strcmp(cmd->value[0], "echo"))
 		echo_exec(cmd->value);
 	else if (!ft_strcmp(cmd->value[0], "exit"))
-		exit_exec();
+		exit_exec(cmd->value);
 	else if (!ft_strcmp(cmd->value[0], "export"))
 		export_exec(cmd->value, env, exp);
 	else if (!ft_strcmp(cmd->value[0], "cd"))
@@ -105,5 +110,5 @@ void	command_type(t_cmd *cmd, t_list **env, t_list **exp)
 		command_built(cmd, env, exp);
 	else
 		command_sys(cmd, *env);
-	exit(1);
+	// exit(1);
 }

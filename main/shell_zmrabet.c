@@ -1,6 +1,6 @@
 #include "../include/minishell.h"
 
-int	exit_status;
+int		exit_status;
 
 void	ft_leaks(void)
 {
@@ -84,13 +84,14 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		str = ft_prompt_name();
 		prompt = readline(str);
 		if (!prompt)
-			return (write(1, "exit\n", 5), ft_free_prompt(&cmd, &tokens, prompt, str), 0);
+			return (write(1, "exit\n", 5), ft_free_prompt(&cmd, &tokens, prompt,
+					str), 0);
 		add_history(prompt);
 		ft_tokenizer(&tokens, prompt);
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
 		if (cmd && cmd->value[0])
-			ft_exec_cmd(cmd,env_head,exp_head);
+			ft_exec_cmd(cmd, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
 }
@@ -99,8 +100,8 @@ int	main(int argc, char **argv, char **env)
 {
 	t_list	*env_head;
 	t_list	*exp_head;
-	// struct	termios termios_tmp;
 
+	// struct	termios termios_tmp;
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
@@ -112,6 +113,7 @@ int	main(int argc, char **argv, char **env)
 	// signal(SIGQUIT, SIG_IGN);
 	if (argc == 1)
 	{
+		g_exit_status = 0;
 		get_env(&env_head, env);
 		get_env(&exp_head, env);
 		ft_shell_lvl(&env_head, &exp_head);
