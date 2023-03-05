@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 23:11:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 04:33:14 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	command_built(t_cmd *cmd, t_list **env, t_list **exp)
 	if (!ft_strcmp(cmd->value[0], "echo"))
 		echo_exec(cmd->value);
 	else if (!ft_strcmp(cmd->value[0], "exit"))
-		exit_exec();
+		exit_exec(cmd->value);
 	else if (!ft_strcmp(cmd->value[0], "export"))
 		export_exec(cmd->value, env, exp);
 	else if (!ft_strcmp(cmd->value[0], "cd"))

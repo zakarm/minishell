@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 23:29:31 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 04:55:30 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ char				*ft_strnstr(const char *big, const char *little,
 						size_t len);
 
 /*----------------ft_lst_functions.c----------------*/
-int					ft_atoi(const char *str);
+long				ft_atoi(const char *str);
 char				*ft_itoa(int n);
 
 void				ft_putchar_fd(char c, int fd);
