@@ -6,11 +6,13 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 17:04:14 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 03:20:10 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
+
+int		g_heredoc_status = 0;
 
 char	*ft_generate_file(int i)
 {
@@ -35,6 +37,24 @@ char	*ft_generate_file(int i)
 	free(number);
 	return (file);
 }
+
+// void	heredoc_handler(int signum)
+// {
+// 	if (signum == SIGINT)
+// 	{
+// 		g_heredoc_status = 1;
+// 		write(1, "\n", 1);
+// 		rl_replace_line("", 0);
+// 		rl_on_new_line();
+// 		rl_redisplay();
+// 	}
+// }
+// if (g_heredoc_status)
+// 		{
+// 			g_heredoc_status = 0;
+// 			break ;
+// 		}
+// signal(SIGINT, &heredoc_handler);
 
 void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 {
