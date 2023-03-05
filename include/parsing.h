@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:19:54 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 11:07:34 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 00:47:54 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,5 +78,7 @@ void	join_double_single_with_etc(t_list **tokens, t_list *lst, int *counter);
 /*----------------ft_join_delimiter.c----------------*/
 void	ft_join_delimiter(t_list **tokens);
 void	ft_trim_double_and_single(t_list **tokens);
+
+void	ft_remove_var_q(t_list **tokens);
 
 #endif

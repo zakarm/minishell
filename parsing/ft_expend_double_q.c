@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expend_double_q.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/01 23:11:38 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 01:12:22 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 		var = ft_substr(temp, start, len);
 	if (var)
 		value = get_value_env(env, var);
+	else if (temp[start - 1] == '$')
+		value = "$";
 	free(var);
 	return (value);
 }

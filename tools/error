@@ -9,5 +9,5 @@ $HOME$$USER
 echo "$'HOME'" ==> print $'HOME'
 echo $'HOME' ==> HOME
 echo $"HOME" ==> HOME
-
+ls > file > file2 > | ls
 ls|>s

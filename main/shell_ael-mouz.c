@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 23:05:46 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 01:32:54 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,18 @@ void	ft_leaks(void)
 
 char	*ft_prompt_name(void)
 {
-	char	*p;
-	char	*cwd;
+	char		*p;
+	char		*cwd;
+	static int	i;
 
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
 		cwd = ft_strdup("∅/");
-	p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
+	if (i == 0)
+		p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
+	else
+		p = ft_strjoin(ft_strdup("\001\n\002 "), CYAN);
 	p = ft_strjoin(p, cwd);
 	p = ft_strjoin(p, GREEN);
 	p = ft_strjoin(p, " \001❯\002 ");
@@ -50,6 +54,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 
 	cmd = NULL;
 	// print_linked_list(*tokens, "BEFORE");
+	ft_remove_var_q(tokens);
 	ft_lexer_file(tokens, "<HERDOC>", "<DELIMITER>");
 	ft_delimeter_expend(tokens);
 	ft_trim_double_and_single(tokens);
@@ -63,7 +68,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	ft_lexer_file(tokens, "<APPEND>", "<FILE-A>");
 	ft_lexer_file(tokens, "<IN-REDIR>", "<FILE-IN>");
 	ft_remove(tokens, "<SPACE>");
-	// print_linked_list(*tokens, "AFTER");
+	print_linked_list(*tokens, "AFTER");
 	cmd = ft_command_line(*tokens);
 	ft_files(*tokens, &cmd);
 	// print_linked_cmd(cmd, "last struct");
@@ -113,7 +118,7 @@ int	main(int argc, char **argv, char **env)
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
-	// atexit(ft_leaks);
+	atexit(ft_leaks);
 	// signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	// signal(SIGQUIT, SIG_IGN);

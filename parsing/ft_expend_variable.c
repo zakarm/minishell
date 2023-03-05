@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expend_variable.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/01 09:29:52 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 01:12:34 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,26 @@ static void	ft_normal_var(t_list **expanded, t_list *list)
 		list->key = ft_strdup("<COMMAND>");
 	}
 	ft_add_in_list(expanded, list->key, list->value);
+}
+
+void	ft_remove_var_q(t_list **tokens)
+{
+	t_list	*list;
+	t_list	*new_list;
+
+	new_list = NULL;
+	list = *tokens;
+	while (list)
+	{
+		if (!ft_strcmp(list->key, "<VARIABLE>") && !ft_strcmp(list->value, "$")
+			&& list->next && (!ft_strcmp(list->next->key, "<DOUBLE-Q>")
+				|| !ft_strcmp(list->next->key, "<SINGLE-Q>")))
+			list = list->next;
+		ft_add_in_list(&new_list, list->key, list->value);
+		list = list->next;
+	}
+	ft_lstclear(tokens);
+	*tokens = new_list;
 }
 
 void	ft_expend_var(t_list **tokens, t_list *env)

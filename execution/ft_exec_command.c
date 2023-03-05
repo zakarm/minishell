@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/04 23:11:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 01:37:33 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 	else
 	{
 		cmdl = ft_get_cmd_path(env, cmd->value[0]);
-		if (!cmdl)
+		if (!cmdl && cmd->value[0])
 			write(2, "minishell : cmd->value[0] : command not found\n", 47);
 		else
 		{
