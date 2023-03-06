@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 17:46:49 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 21:46:58 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,5 +100,8 @@ char				**ft_split(char const *s, char c);
 
 /*----------------ft_strtrim.c----------------*/
 char				*ft_strtrim(char const *s1, char const *set);
+
+/*----------------ft_print_in_stderr.c----------------*/
+void				ft_fprintf(int fd, char *s1, char *s2, char *s3);
 
 #endif

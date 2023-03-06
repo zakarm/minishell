@@ -38,3 +38,5 @@ echo > /dev/stdout hhh| ls
 fix this a zaki
 unset _
 export _
+// env -i 
+// SHLVL "5   6"

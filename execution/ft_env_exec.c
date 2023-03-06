@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/27 15:59:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 13:14:23 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/06 18:05:55 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,23 @@
 static void	env_printer(t_list **env)
 {
 	t_list	*lst;
+	char	*env_ignored;
+	int		bool;
 
 	lst = *env;
+	env_ignored = getenv("PATH");
 	while (lst)
 	{
-		if (lst->value)
-			printf("%s=%s\n", lst->key, lst->value);
-		else
-			printf("%s=\n", lst->key);
+		bool = 0;
+		if (!env_ignored && !ft_strcmp(lst->key, "PATH"))
+			bool = 1;
+		if (bool == 0)
+		{
+			if (lst->value)
+				printf("%s=%s\n", lst->key, lst->value);
+			else
+				printf("%s=\n", lst->key);
+		}
 		lst = lst->next;
 	}
 }

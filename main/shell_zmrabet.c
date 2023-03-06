@@ -18,19 +18,32 @@ void	ft_leaks(void)
 
 char	*ft_prompt_name(void)
 {
-	char	*p;
-	char	*cwd;
+	char		*p;
+	char		*cwd;
+	char		*exit;
+	static int	i;
 
+	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status
+			% 256 : g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
 		cwd = ft_strdup("∅/");
-	p = ft_strjoin(ft_strdup(" "), CYAN);
+	if (i == 0)
+		p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
+	else
+		p = ft_strjoin(ft_strdup("\001\n\002 "), CYAN);
 	p = ft_strjoin(p, cwd);
-	p = ft_strjoin(p, GREEN);
-	p = ft_strjoin(p, " ❯ ");
+	if (!g_exit_status)
+		p = ft_strjoin(p, GREEN);
+	else
+		p = ft_strjoin(p, RED);
+	p = ft_strjoin(p, " | ");
+	p = ft_strjoin(p, exit);
+	p = ft_strjoin(p, " \001❯\002 ");
 	p = ft_strjoin(p, WHITE);
 	free(cwd);
+	free(exit);
 	return (p);
 }
 
@@ -56,7 +69,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	// print_linked_list(*tokens, "AFTER");
 	cmd = ft_command_line(*tokens);
 	ft_files(*tokens, &cmd);
-	// print_linked_cmd(cmd, "last struct");
+	//print_linked_cmd(cmd, "last struct");
 	return (cmd);
 }
 
@@ -96,17 +109,33 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 	}
 }
 
+static void	env_ignored(t_list **env, t_list **exp)
+{
+	char	*pwd;
+
+	pwd = getcwd(NULL, 0);
+	if (pwd)
+	{
+		ft_add_in_list(env, "PWD", pwd);
+		ft_add_in_list(env, "_", "/usr/bin/env");
+		ft_add_in_list(env, "PATH",
+			"/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:.");
+		ft_add_in_list(exp, "PWD", pwd);
+		ft_add_in_list(exp, "_", "/usr/bin/env");
+		ft_lstadd_back(exp, ft_lstnew(ft_strdup("OLDPWD"), NULL));
+		free(pwd);
+	}
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	t_list	*env_head;
 	t_list	*exp_head;
 
-	// struct	termios termios_tmp;
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
 	//atexit(ft_leaks);
-	// tcsetattr(0, 0, &termios_tmp);
 	// tcgetattr(0, &termios_tmp)
 	rl_catch_signals = 0;
 	signal(SIGINT, &sigint_handler);
@@ -114,8 +143,13 @@ int	main(int argc, char **argv, char **env)
 	if (argc == 1)
 	{
 		g_exit_status = 0;
-		get_env(&env_head, env);
-		get_env(&exp_head, env);
+		if (len_matrix(env) <= 1)
+			env_ignored(&env_head, &exp_head);
+		else
+		{
+			get_env(&env_head, env);
+			get_env(&exp_head, env);
+		}
 		ft_shell_lvl(&env_head, &exp_head);
 		ft_prompt(&env_head, &exp_head);
 		ft_lstclear(&env_head);
