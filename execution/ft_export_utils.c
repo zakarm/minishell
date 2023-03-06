@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:03 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 15:53:30 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/06 18:04:11 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,14 +38,23 @@ char	**ft_export_joiner(char **tab, char *data, char splited)
 void	export_printer(t_list **exp)
 {
 	t_list	*lst;
+	char	*env_ignored;
+	int		bool;
 
 	lst = *exp;
+	env_ignored = getenv("PATH");
 	while (lst)
-	{
-		if (lst->value)
-			printf("declare -x %s=\"%s\"\n", lst->key, lst->value);
-		else
-			printf("declare -x %s\n", lst->key);
+	{	
+		bool = 0;
+		if (!env_ignored && !ft_strcmp(lst->key, "PATH"))
+			bool = 1;
+		if (bool == 0)
+		{
+			if (lst->value)
+				printf("declare -x %s=\"%s\"\n", lst->key, lst->value);
+			else
+				printf("declare -x %s\n", lst->key);
+		}
 		lst = lst->next;
 	}
 }
