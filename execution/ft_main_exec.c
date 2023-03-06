@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 19:27:41 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 22:07:08 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ static void	ft_fork_command(t_info *info, t_cmd *cmd, t_list **env,
 			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
 			close_pipe(info->fds, info->num_cmds);
 			command_type(cmd, env, exp);
-			// if(i == info->num_cmds)
 			ft_free_fds(info->fds, info->num_cmds);
 			free(info->pid);
 		}

@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/06 19:45:20 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 23:48:26 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,5 +113,4 @@ void	command_type(t_cmd *cmd, t_list **env, t_list **exp)
 		command_built(cmd, env, exp);
 	else
 		command_sys(cmd, *env);
-	//exit(1);
 }

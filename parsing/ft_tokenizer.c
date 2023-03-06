@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:24:04 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 23:48:06 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ char	*ft_delimiter(char *str, int *i)
 		buf = ft_word(str, i, str[*i]);
 	else if (str[*i] == '\'')
 		buf = ft_word(str, i, str[*i]);
-	else if (str[*i] == ' ')
+	else if ((str[*i] == ' ' || str[*i] == '\f' || str[*i] == '\t'
+			|| str[*i] == '\n' || str[*i] == '\r' || str[*i] == '\v'))
 		buf = ft_white_space(str, i);
 	else if (str[*i] == '$')
 		buf = ft_variable(str, i);
@@ -62,7 +63,8 @@ int	ft_isspace(char *s)
 	int	i;
 
 	i = 0;
-	while (s[i] && s[i] == ' ')
+	while (s[i] && (s[i] == ' ' || s[i] == '\f' || s[i] == '\t' || s[i] == '\n'
+			|| s[i] == '\r' || s[i] == '\v'))
 		i++;
 	if ((int)ft_strlen(s) == i)
 		return (1);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 23:47:50 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/06 23:51:52 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,13 @@ int	ft_isallnum(char **data)
 
 	j = 1;
 	if (!data[1])
-		return 1;
+		return (1);
 	if ((data[1][0] == '-' || data[1][0] == '+') && !data[1][1])
 		return (0);
+	// kenty nassi hadi : (exit D5) kanet makhwara
+	if ((data[1][0] < '0' || data[1][0] > '9'))
+		return (0);
+	////////////
 	while (data[1][j])
 	{
 		if (data[1][j] < '0' || data[1][j] > '9')

@@ -1,42 +1,41 @@
-<< | data
-/Users                        ****************/*/*//*///*/*/*/*//*/*
-.                        ****************
-..
+-------------->hado dyawlek maghitch n9isshom<-----------------------------
 
-ls -la | awk 'NR==3 {print$5}' | awk '{printf("%d", $1 * $1)}'
-echo $HOME$""$USER
-$HOME$$USER
-echo "$'HOME'" ==> print $'HOME'
-echo $'HOME' ==> HOME
-echo $"HOME" ==> HOME
-ls > file > file2 > | ls
+>>>>>>>>							=>// syntax machi b7al b7al
+>> >> >> >>							=>// syntax machi b7al b7al
+export TES=T="" 					=>// export mkhawer
+unset _								=>// makhasshach t unseta o khassha t unseta gha fe exp machi env o mallha tetbedel mli tendoklo machi b7al lbacs ?
+export _							=>// makhasshach tbedel
+env -i								=>// hadi imkn 9adina lihha blanhha
+									=>// we need to print prompt in stderr
 
+/**************************************************************************
+~									=>// wach nhadliwhha ola blash
+/**************************************************************************
+-------------->hado imkn n9dare n9adhhom khassna nkhedmo be errno<-------------
 
-ls|>s
+touch ls && ./ls 					=>// permission denied
+..									=>// command not found
+.									=>/* bash: .: filename argument required
+									usage: . filename [arguments] */
 
--------- bash
-ls -la > file 1
-ls: 1: No such file or directory
-and create file file
-
-------- minishell dyalna
-ls -la file 1
-ls: 1: No such file or directory
-ls: file: No such file or directory
-
-echo hh | sleep 5
-ls        -la
-
-create ls file 
-and run ./ls
-makhasoch ykhdm
-
-
-we need to print prompt in stderr
-echo > /dev/stdout hhh| ls
-
-fix this a zaki
-unset _
-export _
-// env -i 
-// SHLVL "5   6"
+/***************************************************************************
+------------------->hado ana li ghan9adhhom<-------------------------------
+SHLVL "5   6"						=>// hadi khassha gha dik isallnum t9ad
+echo hh | sleep 5 					=>// hade zmar mara mara ti ferbel
+echo "$?TEST"						=>// expend mkhawer
+echo "$1TEST"						=>// expend mkhawer
+cd pwd  							=>// set pwd when cd command execute
+ls | >s 							=>// exit status dyal redirection mkhawer
+echo > /dev/stdout hhh| ls			=>// output mkhawer
+/***************************************************************************
+ /Users/ael-mouz/Desktop/minishell | 127 ❯ echo $?
+127
+ /Users/ael-mouz/Desktop/minishell | 127 ❯ ENTER
+ /Users/ael-mouz/Desktop/minishell | 127 ❯ ENTER
+ /Users/ael-mouz/Desktop/minishell | 127 ❯ ENTER
+ /Users/ael-mouz/Desktop/minishell | 127 ❯ ENTER
+ /Users/ael-mouz/Desktop/minishell | 127 ❯ echo $?
+127
+/***********************************=>//	exit status mkhawer fe enter
+/**************************************************************************
+									=>// exit status dyal builting khallih liya ola 9ado li ban lk 

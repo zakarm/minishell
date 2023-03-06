@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:42:03 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 04:48:08 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 23:47:20 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,23 +48,23 @@ void	ft_files(t_list *tokens, t_cmd **cmd)
 	(*cmd) = head;
 }
 
-void	ft_error_printer(int o, char *cmd, int o2)
-{
-	write(2, "minishell :", 12);
-	if (o == 1)
-		write(2, cmd, 12);
-	if (o == 3)
-		write(2, "error retrieving current directory:\
-getcwd: cannot access parent directories:\
-No such file or directory\n", 104);
-	if (o == 1 && o2 == 2)
-		write(2, ": HOME not set\n", 16);
-	if (o == 1 && o2 == 3)
-		write(2, ": OLDPWD not set\n", 18);
-	if (o == 1 && o2 == 4)
-		write(2, ": command not found\n", 21);
-	if (o == 1 && o2 == 5)
-		write(2, ": is a directory\n", 18);
-	if (o == 1 && o2 == 6)
-		write(2, ": not a valid identifier\n", 26);
-}
+// void	ft_error_printer(int o, char *cmd, int o2)
+// {
+// 	write(2, "minishell :", 12);
+// 	if (o == 1)
+// 		write(2, cmd, 12);
+// 	if (o == 3)
+// 		write(2, "error retrieving current directory:
+// getcwd: cannot access parent directories:
+// No such file or directory\n", 104);
+// 	if (o == 1 && o2 == 2)
+// 		write(2, ": HOME not set\n", 16);
+// 	if (o == 1 && o2 == 3)
+// 		write(2, ": OLDPWD not set\n", 18);
+// 	if (o == 1 && o2 == 4)
+// 		write(2, ": command not found\n", 21);
+// 	if (o == 1 && o2 == 5)
+// 		write(2, ": is a directory\n", 18);
+// 	if (o == 1 && o2 == 6)
+// 		write(2, ": not a valid identifier\n", 26);
+// }
