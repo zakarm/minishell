@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 05:14:02 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/05 23:47:50 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ int	ft_isallnum(char **data)
 	int	j;
 
 	j = 1;
+	if (!data[1])
+		return 1;
 	if ((data[1][0] == '-' || data[1][0] == '+') && !data[1][1])
 		return (0);
 	while (data[1][j])
@@ -43,33 +45,27 @@ int	ft_isallnum(char **data)
 	return (1);
 }
 
+//"minishell: exit: too many arguments\n"
+void	ft_exit_er_p(char *error, int nb, int bool)
+{
+	write(2, "exit\n", 5);
+	write(2, &error[0], nb);
+	if (bool)
+		exit(EXIT_FAILURE);
+}
+
 void	exit_exec(char **data_exec)
 {
 	if (ft_nbr_args(data_exec) > 1)
-	{
-		write(2, "exit\n", 5);
-		write(2, "minishell: exit: too many arguments\n", 36);
-		exit(EXIT_FAILURE);
-	}
+		ft_exit_er_p("minishell: exit: too many arguments\n", 36, 0);
 	if (!ft_isallnum(data_exec))
-	{
-		write(2, "exit\n", 5);
-		write(2, "minishell: exit: numeric argument required\n", 43);
-		exit(EXIT_FAILURE);
-	}
+		ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
 	if (data_exec[1])
 	{
 		if (ft_atoi(data_exec[1]) > 2147483647)
-		{
-			write(2, "exit\n", 5);
-			write(2, "minishell: exit: numeric argument required\n", 43);
-			exit(EXIT_FAILURE);
-		}
+			ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
 		if (ft_atoi(data_exec[1]) > 255 || ft_atoi(data_exec[1]) < 0)
-		{
-			printf("%ld", ft_atoi(data_exec[1]));
 			exit(ft_atoi(data_exec[1]) % 256);
-		}
 		exit(ft_atoi(data_exec[1]));
 	}
 	else

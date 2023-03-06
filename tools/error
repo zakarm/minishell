@@ -10,4 +10,31 @@ echo "$'HOME'" ==> print $'HOME'
 echo $'HOME' ==> HOME
 echo $"HOME" ==> HOME
 ls > file > file2 > | ls
+
+
 ls|>s
+
+-------- bash
+ls -la > file 1
+ls: 1: No such file or directory
+and create file file
+
+------- minishell dyalna
+ls -la file 1
+ls: 1: No such file or directory
+ls: file: No such file or directory
+
+echo hh | sleep 5
+ls        -la
+
+create ls file 
+and run ./ls
+makhasoch ykhdm
+
+
+we need to print prompt in stderr
+echo > /dev/stdout hhh| ls
+
+fix this a zaki
+unset _
+export _

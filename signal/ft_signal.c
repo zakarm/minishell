@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_signal.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:39:30 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 05:51:46 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 19:19:02 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 void	sigint_handler(int signum)
 {
-	
 	if (signum == SIGINT)
 	{
 		g_exit_status = 1;
@@ -24,6 +23,7 @@ void	sigint_handler(int signum)
 		rl_redisplay();
 	}
 }
+
 // struct termios	data;
 // if (tcgetattr(STDIN_FILENO, &data) == -1)
 // {

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 09:14:22 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 23:32:07 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-char	*ft_get_cmd_path(t_list *env, char *cmd)
+static char	*ft_get_cmd_path(t_list *env, char *cmd)
 {
 	char	**paths;
 	char	*join;
@@ -41,7 +41,7 @@ char	*ft_get_cmd_path(t_list *env, char *cmd)
 		return (NULL);
 }
 
-void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
+static void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 {
 	char	*cmdl;
 	char	**mat_env;
@@ -72,7 +72,7 @@ void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 	}
 }
 
-void	command_sys(t_cmd *cmd, t_list *env)
+static void	command_sys(t_cmd *cmd, t_list *env)
 {
 	DIR	*dir;
 
@@ -111,5 +111,5 @@ void	command_type(t_cmd *cmd, t_list **env, t_list **exp)
 		command_built(cmd, env, exp);
 	else
 		command_sys(cmd, *env);
-	// exit(1);
+	//exit(1);
 }

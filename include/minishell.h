@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 06:13:25 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/05 18:10:26 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include "sys/ioctl.h"
 
 extern int	g_exit_status;
-extern int	g_heredoc_status;
+
 //--------------------------REDIR-------------------------
 /* ft_heredoc.c */
 void		ft_heredoc(t_list **tokens, t_list *env);

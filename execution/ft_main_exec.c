@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 09:14:43 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 00:44:14 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
+static void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
 {
 	t_files	fdl;
 	int fd_out = dup(1);
@@ -35,7 +35,7 @@ void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
 	close(fd_out);
 }
 
-void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
+static void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 {
 	int	i;
 
@@ -65,7 +65,7 @@ void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 	close_pipe(info->fds, info->num_cmds);
 }
 
-void	ft_new_info(int num_cmds, t_info *info)
+static void	ft_new_info(int num_cmds, t_info *info)
 {
 	int	i;
 
@@ -97,7 +97,7 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 	}
 	if(!*cmd->value[0] && info.num_cmds == 1)
 	{
-		printf("minishell: %s: commandnot found\n",cmd->value[0]);
+		printf("minishell: %s: command not found\n",cmd->value[0]);
 		return ;
 	}
 	ft_new_info(info.num_cmds, &info);
