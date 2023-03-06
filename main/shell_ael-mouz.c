@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 09:23:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 20:36:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,18 +31,13 @@ char	*ft_prompt_name(void)
 	char		*p;
 	char		*cwd;
 	char		*exit;
-	static int	i;
 
-	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status
-			% 256 : g_exit_status);
+	exit = ft_itoa(g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
 		cwd = ft_strdup("∅/");
-	if (i == 0)
-		p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
-	else
-		p = ft_strjoin(ft_strdup("\001\n\002 "), CYAN);
+	p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
 	p = ft_strjoin(p, cwd);
 	if (!g_exit_status)
 		p = ft_strjoin(p, GREEN);
@@ -123,15 +118,16 @@ int	main(int argc, char **argv, char **env)
 {
 	t_list	*env_head;
 	t_list	*exp_head;
-	char	*chek =NULL;
+	char	*chek;
 
+	chek = NULL;
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
 	chek = malloc(0);
 	if (!chek)
 		return (0);
-	atexit(ft_leaks);
+	// atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 00:44:14 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/06 19:27:41 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,11 @@
 static void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
 {
 	t_files	fdl;
-	int fd_out = dup(1);
-	int fd_in = dup(0);
+	int		fd_out;
+	int		fd_in;
 
+	fd_out = dup(1);
+	fd_in = dup(0);
 	fdl.fd_in = -1;
 	fdl.fd_out = -1;
 	if (!open_file_redirection(cmd->files, &fdl))
@@ -27,15 +29,16 @@ static void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
 	if (fdl.fd_out != -1)
 		dup2(fdl.fd_out, 1);
 	command_built(cmd, env, exp);
-	dup2(fd_in,0);
-	dup2(fd_out,1);
+	dup2(fd_in, 0);
+	dup2(fd_out, 1);
 	close(fdl.fd_out);
 	close(fdl.fd_in);
 	close(fd_in);
 	close(fd_out);
 }
 
-static void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
+static void	ft_fork_command(t_info *info, t_cmd *cmd, t_list **env,
+		t_list **exp)
 {
 	int	i;
 
@@ -48,9 +51,11 @@ static void ft_fork_command(t_info *info, t_cmd *cmd, t_list **env, t_list **exp
 		if (info->pid[i] == 0)
 		{
 			signal(SIGINT, SIG_DFL);
+			signal(SIGQUIT, SIG_DFL);
 			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
 			close_pipe(info->fds, info->num_cmds);
 			command_type(cmd, env, exp);
+			// if(i == info->num_cmds)
 			ft_free_fds(info->fds, info->num_cmds);
 			free(info->pid);
 		}
@@ -95,9 +100,9 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		ft_single_command(cmd, env, exp);
 		return ;
 	}
-	if(!*cmd->value[0] && info.num_cmds == 1)
+	if (!*cmd->value[0] && info.num_cmds == 1)
 	{
-		printf("minishell: %s: command not found\n",cmd->value[0]);
+		printf("minishell: %s: command not found\n", cmd->value[0]);
 		return ;
 	}
 	ft_new_info(info.num_cmds, &info);
@@ -105,7 +110,21 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 	i = 0;
 	while (i < info.num_cmds)
 		waitpid(info.pid[i++], &g_exit_status, 0);
+	if (WIFEXITED(g_exit_status))
+		g_exit_status = WEXITSTATUS(g_exit_status);
+	else if (WIFSIGNALED(g_exit_status))
+	{
+		if (g_exit_status == 11)
+			ft_putstr_fd("sigfault : ", 2);
+		else if (g_exit_status == 3)
+			ft_putstr_fd("Quit: ", 2);
+		if (g_exit_status != 2)
+			ft_putnbr_fd(g_exit_status, 2);
+		ft_putstr_fd("\n", 2);
+		g_exit_status = WTERMSIG(g_exit_status) + 128;
+	}
 	signal(SIGINT, &sigint_handler);
+	signal(SIGQUIT, SIG_IGN);
 	ft_free_fds(info.fds, info.num_cmds);
 	free(info.pid);
 }

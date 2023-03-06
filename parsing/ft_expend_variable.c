@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 06:19:50 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 17:33:13 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,7 @@ static void	ft_normal_var(t_list **expanded, t_list *list)
 		if (!ft_strcmp(list->value, "$?"))
 		{
 			free(list->value);
-			if (g_exit_status > 255)
-				list->value = ft_itoa(g_exit_status % 255);
-			else
-				list->value = ft_itoa(g_exit_status);
+			list->value = ft_itoa(g_exit_status);
 		}
 		free(list->key);
 		list->key = ft_strdup("<COMMAND>");

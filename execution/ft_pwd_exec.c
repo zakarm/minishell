@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:39 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/28 22:37:49 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/06 18:30:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,6 @@ void	pwd_exec(t_list **env)
 			env_pwd = getenv("PWD");
 	}
 	if (env_pwd)
-		printf("hello %s\n", env_pwd);
+		printf("%s\n", env_pwd);
 	free(env_pwd);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_heredoc.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 22:36:32 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/06 19:37:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 			|| !ft_strcmp(prompt, list->value))
 		{
 			free(prompt);
+			g_exit_status = 0;
 			break ;
 		}
 		else
