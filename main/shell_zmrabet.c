@@ -18,19 +18,32 @@ void	ft_leaks(void)
 
 char	*ft_prompt_name(void)
 {
-	char	*p;
-	char	*cwd;
+	char		*p;
+	char		*cwd;
+	char		*exit;
+	static int	i;
 
+	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status
+			% 256 : g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
 		cwd = ft_strdup("∅/");
-	p = ft_strjoin(ft_strdup(" "), CYAN);
+	if (i == 0)
+		p = ft_strjoin(ft_strdup("\001\002 "), CYAN);
+	else
+		p = ft_strjoin(ft_strdup("\001\n\002 "), CYAN);
 	p = ft_strjoin(p, cwd);
-	p = ft_strjoin(p, GREEN);
-	p = ft_strjoin(p, " ❯ ");
+	if (!g_exit_status)
+		p = ft_strjoin(p, GREEN);
+	else
+		p = ft_strjoin(p, RED);
+	p = ft_strjoin(p, " | ");
+	p = ft_strjoin(p, exit);
+	p = ft_strjoin(p, " \001❯\002 ");
 	p = ft_strjoin(p, WHITE);
 	free(cwd);
+	free(exit);
 	return (p);
 }
 
@@ -96,7 +109,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 	}
 }
 
-void	env_ignored(t_list **env, t_list **exp)
+static void	env_ignored(t_list **env, t_list **exp)
 {
 	char	*pwd;
 
