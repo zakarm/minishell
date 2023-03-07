@@ -13,7 +13,7 @@ env -i								=>// hadi imkn 9adina lihha blanhha -> fixed
 /**************************************************************************
 -------------->hado imkn n9dare n9adhhom khassna nkhedmo be errno<-------------
 
-touch ls && ./ls 					=>// permission denied
+touch ls && ./ls 					=>// permission denied -> fixed
 ..									=>// command not found
 .									=>/* bash: .: filename argument required
 									usage: . filename [arguments] */
