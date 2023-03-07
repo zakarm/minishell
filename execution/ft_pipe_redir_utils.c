@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/04 18:42:12 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/07 20:48:34 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 22:53:28 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,15 +44,15 @@ void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds)
 {
 	t_files	fdl;
 
-	fdl.fd_in = 0;
-	fdl.fd_out = 1;
+	fdl.fd_in = -1;
+	fdl.fd_out = -1;
 	if (!open_file_redirection(cmd->files, &fdl))
 		exit(g_exit_status);
-	if (fdl.fd_in != 0)
+	if (fdl.fd_in != -1 && fdl.fd_in != 0)
 		dup2(fdl.fd_in, 0);
 	else if (i > 0)
 		dup2(fds[i - 1][0], 0);
-	if (fdl.fd_out != 1)
+	if (fdl.fd_out != -1 && fdl.fd_in != 1)
 		dup2(fdl.fd_out, 1);
 	else if (i < num_cmds - 1)
 		dup2(fds[i][1], 1);

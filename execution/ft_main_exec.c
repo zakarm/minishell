@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 21:48:11 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 23:06:32 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,12 @@ static void	ft_fork_command(t_info *info, t_cmd *cmd, t_list **env,
 			signal(SIGQUIT, SIG_DFL);
 			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
 			close_pipe(info->fds, info->num_cmds);
-			ft_free_fds(info->fds, info->num_cmds);
 			if (cmd->value && cmd->value[0])
 				command_type(cmd, env, exp);
-			free(info->pid);
+			else
+				exit(0);
+			// ft_free_fds(info->fds, info->num_cmds);
+			// free(info->pid);
 		}
 		else if (info->pid[i] == -1)
 		{
@@ -108,13 +110,14 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		printf("minishell:  : command not found\n");
 		return ;
 	}
-	// info.pid = 0;
-	// info.fds = 0;
 	ft_new_info(info.num_cmds, &info);
 	ft_fork_command(&info, cmd, env, exp);
 	i = 0;
 	while (i < info.num_cmds)
-		waitpid(info.pid[i++], &g_exit_status, 0);
+	{
+		waitpid(info.pid[i], &g_exit_status, 0);
+		i++;
+	}
 	if (WIFEXITED(g_exit_status))
 		g_exit_status = WEXITSTATUS(g_exit_status);
 	else if (WIFSIGNALED(g_exit_status))
