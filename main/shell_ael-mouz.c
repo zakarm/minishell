@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/07 21:35:00 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 23:40:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,7 +127,7 @@ int	main(int argc, char **argv, char **env)
 	chek = malloc(0);
 	if (!chek)
 		return (0);
-	// atexit(ft_leaks);
+	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);

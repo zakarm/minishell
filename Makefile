@@ -6,13 +6,13 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/07 21:38:20 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/03/07 23:42:02 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra -g #-O1 -fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
