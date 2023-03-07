@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 16:06:49 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:51:07 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,10 +87,12 @@ int					ft_isalnum(int c);
 char				*ft_strnstr(const char *big, const char *little,
 						size_t len);
 
-/*----------------ft_lst_functions.c----------------*/
+/*----------------ft_cast_functions.c----------------*/
 long				ft_atoi(const char *str);
 char				*ft_itoa(int n);
+int					len_char(char *data, char c);
 
+/*----------------ft_puts.c----------------*/
 void				ft_putchar_fd(char c, int fd);
 void				ft_putstr_fd(char *s, int fd);
 void				ft_putendl_fd(char *s, int fd);

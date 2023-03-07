@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 15:32:54 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:58:13 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 		ft_matclear(tab);
 		tab = tmp;
 	}
+	if (!test_underscord(tab[0], "_", exp, tab))
+		return ;
 	if (len_matrix(tab) == 2)
 		equals_case_2(exp, env, tab);
 	else if (len_matrix(tab) == 1)
@@ -53,6 +55,12 @@ void	join_case(char *data, t_list **env, t_list **exp)
 	{
 		ft_matclear(tab);
 		tab = tmp;
+	}
+	if (!ft_strcmp(tab[0], "_"))
+	{
+		ft_remove(exp, "_");
+		ft_matclear(tab);
+		return ;
 	}
 	if (len_matrix(tab) == 2)
 		join_case_1(exp, env, tab);
@@ -105,22 +113,18 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))
 		{
 			if (!error_checker(data[i], '+'))
-			{
 				ft_fprintf(2, "minishell: export: /`", data[i],
-						"/': not a valid identifier\n");
-				break ;
-			}
-			join_case(data[i], env, exp);
+					"/': not a valid identifier\n");
+			else
+				join_case(data[i], env, exp);
 		}
 		else
 		{
 			if (!error_checker(data[i], '='))
-			{
 				ft_fprintf(2, "minishell: export: `", data[i],
-						"': not a valid identifier\n");
-				break ;
-			}
-			equals_case(data[i], env, exp);
+					"': not a valid identifier\n");
+			else
+				equals_case(data[i], env, exp);
 		}
 	}
 }

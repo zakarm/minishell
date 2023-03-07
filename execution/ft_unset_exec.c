@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 16:17:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/02 16:37:26 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:42:31 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,12 @@ void	ft_unset_exec(char **data, t_list **env, t_list **exp)
 	}
 	while (data[i])
 	{
-		lst = get_lst_env(*env, data[i]);
-		if (lst)
-			ft_remove_node(env, lst);
+		if (!ft_strcmp(data[i], "_"))
+		{
+			lst = get_lst_env(*env, data[i]);
+			if (lst)
+				ft_remove_node(env, lst);
+		}
 		lst = get_lst_env(*exp, data[i]);
 		if (lst)
 			ft_remove_node(exp, lst);

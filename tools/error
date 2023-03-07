@@ -3,10 +3,10 @@
 >>>>>>>>							=>// syntax machi b7al b7al -> fixed
 >> >> >> >>							=>// syntax machi b7al b7al -> fixed
 export TES=T="" 					=>// export mkhawer -> fixed
-unset _								=>// makhasshach t unseta o khassha t unseta gha fe exp machi env o mallha tetbedel mli tendoklo machi b7al lbacs ?
-export _							=>// makhasshach tbedel
-env -i								=>// hadi imkn 9adina lihha blanhha
-									=>// we need to print prompt in stderr
+unset _								=>// makhasshach t unseta o khassha t unseta gha fe exp machi env o mallha tetbedel mli tendoklo machi b7al lbacs ? -> fixed
+export _							=>// makhasshach tbedel -> fixed
+env -i								=>// hadi imkn 9adina lihha blanhha -> fixed
+									# =>// we need to print prompt in stderr
 
 /**************************************************************************
 ~									=>// wach nhadliwhha ola blash
@@ -20,7 +20,7 @@ touch ls && ./ls 					=>// permission denied
 
 /***************************************************************************
 ------------------->hado ana li ghan9adhhom<-------------------------------
-SHLVL "5   6"						=>// hadi khassha gha dik isallnum t9ad
+SHLVL "5   6"						=>// hadi khassha gha dik isallnum t9ad -> fixed
 echo hh | sleep 5 					=>// hade zmar mara mara ti ferbel
 echo "$?TEST"						=>// expend mkhawer
 echo "$1TEST"						=>// expend mkhawer

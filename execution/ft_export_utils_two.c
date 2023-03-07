@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 15:38:51 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 15:25:35 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:58:20 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,18 +82,13 @@ void	sort_linked_list(t_list **exp)
 	}
 }
 
-int	len_char(char *data, char c)
+int	test_underscord(char *s, char *under, t_list **exp, char **tab)
 {
-	int	i;
-	int	count;
-
-	i = 0;
-	count = 0;
-	while (data[i])
+	if (!ft_strcmp(s, under))
 	{
-		if (data[i] == c)
-			count++;
-		i++;
+		ft_remove(exp, under);
+		ft_matclear(tab);
+		return (0);
 	}
-	return (count);
+	return (1);
 }

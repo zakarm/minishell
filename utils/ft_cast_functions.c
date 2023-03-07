@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:28:50 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 04:55:06 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:50:04 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,20 @@ char	*ft_itoa(int n)
 		}
 	}
 	return (p);
+}
+
+int	len_char(char *data, char c)
+{
+	int	i;
+	int	count;
+
+	i = 0;
+	count = 0;
+	while (data[i])
+	{
+		if (data[i] == c)
+			count++;
+		i++;
+	}
+	return (count);
 }

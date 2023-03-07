@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 15:50:46 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:58:29 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,6 @@ void		ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds);
 void		close_pipe(int **fds, int num_cmds);
 void		open_pipe(int **fds, int num_cmds);
 int			ft_isallnum(char *data);
-int			len_char(char *data, char c);
+int			test_underscord(char *s, char *under, t_list **exp, char **tab);
 
 #endif
