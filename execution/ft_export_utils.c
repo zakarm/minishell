@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:03 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 18:04:11 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 14:42:53 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,10 @@ char	**ft_export_joiner(char **tab, char *data, char splited)
 {
 	char	**tmp;
 	char	*char_tmp;
-	int		i;
 
 	tmp = NULL;
 	char_tmp = NULL;
-	i = 1;
-	if (len_matrix(tab) >= 3)
+	if (len_char(data, splited) >= 2)
 	{
 		tmp = (char **)malloc(sizeof(char *) * (3));
 		if (!tmp)

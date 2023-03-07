@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 22:52:28 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 15:50:46 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ void		ft_free_fds(int **fds, int num_cmds);
 void		ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds);
 void		close_pipe(int **fds, int num_cmds);
 void		open_pipe(int **fds, int num_cmds);
-int			ft_isallnum(char **data);
+int			ft_isallnum(char *data);
+int			len_char(char *data, char c);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 21:46:58 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 16:06:49 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 # include <dirent.h>
 # include <termios.h>
 # include <signal.h>
+# include <sys/wait.h>
 
 # define BLACK "\001\e[0;30m\002"
 # define RED "\001\e[0;31m\002"

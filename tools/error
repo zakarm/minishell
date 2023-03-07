@@ -1,8 +1,8 @@
 -------------->hado dyawlek maghitch n9isshom<-----------------------------
 
->>>>>>>>							=>// syntax machi b7al b7al
->> >> >> >>							=>// syntax machi b7al b7al
-export TES=T="" 					=>// export mkhawer
+>>>>>>>>							=>// syntax machi b7al b7al -> fixed
+>> >> >> >>							=>// syntax machi b7al b7al -> fixed
+export TES=T="" 					=>// export mkhawer -> fixed
 unset _								=>// makhasshach t unseta o khassha t unseta gha fe exp machi env o mallha tetbedel mli tendoklo machi b7al lbacs ?
 export _							=>// makhasshach tbedel
 env -i								=>// hadi imkn 9adina lihha blanhha

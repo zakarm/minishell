@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/25 13:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/01 09:20:54 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 16:01:30 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,6 @@ void	ft_trim_double_and_single(t_list **tokens)
 static void	ft_joiner_command_flag_double_single(t_list **tokens, t_list *lst,
 		int *counter)
 {
-	char	*data;
-
-	data = NULL;
 	if ((!ft_strcmp(lst->key, "<DELIMITER>") || !ft_strcmp(lst->key,
 				"<DELIMITER-E>")) && lst->next && (!ft_strcmp(lst->next->key,
 				"<COMMAND>") || !ft_strcmp(lst->next->key, "<FLAG>")

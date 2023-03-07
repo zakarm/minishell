@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_dynamic_var.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/23 17:40:25 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 23:30:35 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 15:50:59 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,10 @@
 static void	ft_set_shell_lvl(t_list **env, t_list **exp, char *shell_lvl)
 {
 	char	*new_shell_lvl;
-	char	*sh[10000];
 	int		num;
 
 	new_shell_lvl = NULL;
-	sh[0] = shell_lvl;
-	if (ft_isallnum(sh))
+	if (ft_isallnum(shell_lvl))
 		num = ft_atoi(shell_lvl);
 	else
 		num = 0;

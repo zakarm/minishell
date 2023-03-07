@@ -123,7 +123,7 @@ exec_test 'export ""="" ' $ENV_SHOW
 exec_test 'export TES=T="" ' $ENV_SHOW
 exec_test 'export TE+S=T="" ' $ENV_SHOW
 exec_test 'export TEST=LOL '
-exec_test 'echo $TEST ' $ENV_SHOW
+exec_test 'export TE+S=T="" ' $ENV_SHOW
 exec_test 'export TEST=LOL '
 exec_test 'echo $TEST$TEST$TEST=lol$TEST'
 exec_test 'export TEST=LOL'

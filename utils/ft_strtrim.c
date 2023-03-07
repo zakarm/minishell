@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtrim.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 12:01:45 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/24 13:43:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 15:56:36 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,12 +40,10 @@ static int	getfrontindex(char const *s1, char const *set)
 static int	getbackindex(char const *s1, char const *set)
 {
 	int	i;
-	int	j;
 	int	seti;
 
 	i = ft_strlen(s1) - 1;
 	seti = 0;
-	j = 0;
 	while (i >= 0)
 	{
 		seti = 0;

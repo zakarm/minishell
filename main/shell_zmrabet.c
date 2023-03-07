@@ -24,7 +24,7 @@ char	*ft_prompt_name(void)
 	static int	i;
 
 	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status
-			% 256 : g_exit_status);
+					% 256 : g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
@@ -69,7 +69,7 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	// print_linked_list(*tokens, "AFTER");
 	cmd = ft_command_line(*tokens);
 	ft_files(*tokens, &cmd);
-	//print_linked_cmd(cmd, "last struct");
+	// print_linked_cmd(cmd, "last struct");
 	return (cmd);
 }
 

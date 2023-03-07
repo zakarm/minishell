@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 23:51:52 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 16:20:13 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,22 +27,22 @@ int	ft_nbr_args(char **data)
 	return (k);
 }
 
-int	ft_isallnum(char **data)
+int	ft_isallnum(char *data)
 {
 	int	j;
 
 	j = 1;
-	if (!data[1])
+	if (!data)
 		return (1);
-	if ((data[1][0] == '-' || data[1][0] == '+') && !data[1][1])
+	if ((data[0] == '-' || data[0] == '+') && !data[1])
 		return (0);
 	// kenty nassi hadi : (exit D5) kanet makhwara
-	if ((data[1][0] < '0' || data[1][0] > '9'))
+	if ((data[0] < '0' || data[0] > '9'))
 		return (0);
 	////////////
-	while (data[1][j])
+	while (data[j])
 	{
-		if (data[1][j] < '0' || data[1][j] > '9')
+		if (data[j] < '0' || data[j] > '9')
 			return (0);
 		j++;
 	}
@@ -54,17 +54,19 @@ void	ft_exit_er_p(char *error, int nb, int bool)
 {
 	write(2, "exit\n", 5);
 	write(2, &error[0], nb);
-	if (bool)
+	if (bool != 0)
 		exit(EXIT_FAILURE);
 }
 
 void	exit_exec(char **data_exec)
 {
-	if (ft_nbr_args(data_exec) > 1)
-		ft_exit_er_p("minishell: exit: too many arguments\n", 36, 0);
-	if (!ft_isallnum(data_exec))
+	if (!ft_isallnum(data_exec[1]))
+	{
 		ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
-	if (data_exec[1])
+	}
+	else if (ft_nbr_args(data_exec) > 1)
+		ft_exit_er_p("minishell: exit: too many arguments\n", 36, 0);
+	else if (data_exec[1])
 	{
 		if (ft_atoi(data_exec[1]) > 2147483647)
 			ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);

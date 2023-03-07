@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 15:38:51 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 11:36:06 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 15:25:35 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,22 +33,22 @@ void	join_case_1(t_list **exp, t_list **env, char **tab)
 	char	*joiner;
 	char	*tmp;
 
-	trim = ft_strtrim(tab[1], "=");
+	trim = ft_strdup(ft_strchr(tab[1], '='));
 	if (!get_lst_env(*env, tab[0]))
-		ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
+		ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), ft_strdup(&trim[1])));
 	else
 	{
 		value_checker(env, tab[0], &tmp);
-		joiner = ft_strjoin(ft_strdup(tmp), trim);
+		joiner = ft_strjoin(ft_strdup(tmp), &trim[1]);
 		set_env(env, tab[0], joiner);
 		ft_free_joiner_tmp(tmp, joiner);
 	}
 	if (!get_lst_env(*exp, tab[0]))
-		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(trim)));
+		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup(&trim[1])));
 	else
 	{	
 		value_checker(exp, tab[0], &tmp);
-		joiner = ft_strjoin(ft_strdup(tmp), trim);
+		joiner = ft_strjoin(ft_strdup(tmp), &trim[1]);
 		set_env(exp, tab[0], joiner);
 		ft_free_joiner_tmp(tmp, joiner);
 	}
@@ -80,4 +80,20 @@ void	sort_linked_list(t_list **exp)
 		}
 		lst = lst->next;
 	}
+}
+
+int	len_char(char *data, char c)
+{
+	int	i;
+	int	count;
+
+	i = 0;
+	count = 0;
+	while (data[i])
+	{
+		if (data[i] == c)
+			count++;
+		i++;
+	}
+	return (count);
 }

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 11:16:33 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 15:32:54 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,8 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 		{
 			if (!error_checker(data[i], '+'))
 			{
-				printf("minishell: not a valid identifier\n");
+				ft_fprintf(2, "minishell: export: /`", data[i],
+						"/': not a valid identifier\n");
 				break ;
 			}
 			join_case(data[i], env, exp);
@@ -115,28 +116,11 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 		{
 			if (!error_checker(data[i], '='))
 			{
-				printf("minishell: not a valid identifier\n");
+				ft_fprintf(2, "minishell: export: `", data[i],
+						"': not a valid identifier\n");
 				break ;
 			}
 			equals_case(data[i], env, exp);
 		}
 	}
 }
-
-// else if (len_matrix(tab) == 1)
-	// {
-	// 	if (ft_strchr(data, '='))
-	// 	{
-	// 		if (!get_value_env(*env, tab[0]))
-	// 			ft_lstadd_back(env, ft_lstnew(ft_strdup(tab[0]), NULL));
-	// 		else
-	// 			set_env(env, tab[0], ft_strdup(""));
-	// 		if (!get_value_env(*exp, tab[0]))
-	// 			ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]),
-	// 					ft_strdup("")));
-	// 		else
-	// 			set_env(exp, tab[0], ft_strdup(""));
-	// 	}
-	// 	else if (!get_value_env(*exp, tab[0]))
-	// 		ft_lstadd_back(exp, ft_lstnew(ft_strdup(tab[0]), ft_strdup("")));
-	// }
