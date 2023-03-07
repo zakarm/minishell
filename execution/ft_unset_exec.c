@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 16:17:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 16:42:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 21:51:14 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	ft_unset_exec(char **data, t_list **env, t_list **exp)
 	}
 	while (data[i])
 	{
-		if (!ft_strcmp(data[i], "_"))
+		if (ft_strcmp(data[i], "_"))
 		{
 			lst = get_lst_env(*env, data[i]);
 			if (lst)
