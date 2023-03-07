@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_heredoc.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 19:37:49 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 23:37:20 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	heredoc_handler(int signum)
 // 			break ;
 // 		}
 
-void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
+static int	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 {
 	char	*prompt;
 	char	*value;
@@ -64,7 +64,7 @@ void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 		{
 			printf("\n");
 			g_exit_status = 1;
-			break ;
+			return (-1);
 		}
 		prompt = NULL;
 		prompt = readline("heredoc > ");
@@ -73,7 +73,7 @@ void	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 		{
 			free(prompt);
 			g_exit_status = 0;
-			break ;
+			return (0);
 		}
 		else
 		{
@@ -104,7 +104,8 @@ char	*ft_open_generate_file(t_list *env, t_list *list)
 	if (fd < 0)
 		return (write(2, "minishell : open : error", 25), NULL);
 	printf("delimiter :%s\n", list->value);
-	ft_open_heredoc(env, file, fd, list);
+	if (ft_open_heredoc(env, file, fd, list) == -1)
+		return (close(fd), NULL);
 	close(fd);
 	return (file);
 }

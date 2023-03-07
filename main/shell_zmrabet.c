@@ -103,7 +103,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		ft_tokenizer(&tokens, prompt);
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
-		if (cmd && cmd->value[0])
+		if (cmd)
 			ft_exec_cmd(cmd, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
