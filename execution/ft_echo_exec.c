@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_echo_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:43 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/04 13:35:01 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 21:03:44 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	echo_exec(char **data)
 
 	i = 1;
 	nl = 0;
+	g_exit_status = 0;
 	while (data[i] && data[i][0] == '-')
 	{
 		if (isflagnl(&data[i][1]))

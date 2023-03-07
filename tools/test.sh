@@ -1,3 +1,4 @@
+#!/bin/bash
 # MINISHELL-TESTER
 
 RESET="\033[0m"

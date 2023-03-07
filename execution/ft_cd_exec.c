@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 06:19:14 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 21:00:40 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ static void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 		write(2, "cd : ", 6);
 		perror("error retrieving current directory: getcwd: \
 cannot access parent directories: ");
+		g_exit_status = 1;
 		concat_pwd(env, cmd);
 	}
 	else
@@ -100,6 +101,7 @@ void	cd_exec(char **cmd, t_list **env)
 
 	old_pwd = NULL;
 	old_pwd = getcwd(0, 0);
+	g_exit_status = 0;
 	if (!cmd[0])
 		return ;
 	else if (!cmd[1] || !ft_strcmp(cmd[1], "~"))

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 16:20:13 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 21:07:21 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,12 +60,16 @@ void	ft_exit_er_p(char *error, int nb, int bool)
 
 void	exit_exec(char **data_exec)
 {
+	g_exit_status = 0;
 	if (!ft_isallnum(data_exec[1]))
 	{
 		ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
 	}
 	else if (ft_nbr_args(data_exec) > 1)
+	{
 		ft_exit_er_p("minishell: exit: too many arguments\n", 36, 0);
+		g_exit_status = 1;
+	}
 	else if (data_exec[1])
 	{
 		if (ft_atoi(data_exec[1]) > 2147483647)

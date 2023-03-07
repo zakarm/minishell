@@ -25,8 +25,9 @@ echo hh | sleep 5 					=>// hade zmar mara mara ti ferbel
 echo "$?TEST"						=>// expend mkhawer
 echo "$1TEST"						=>// expend mkhawer
 cd pwd  							=>// set pwd when cd command execute
-ls | >s 							=>// exit status dyal redirection mkhawer
-echo > /dev/stdout hhh| ls			=>// output mkhawer
+ls | >s 							=>// exit status dyal redirection mkhawer -> fixed
+echo > /dev/stdout hhh| ls			=>// output mkhawer -> fixed
+<< l | ls ctr + c ctr + d
 /***************************************************************************
  /Users/ael-mouz/Desktop/minishell | 127 ❯ echo $?
 127

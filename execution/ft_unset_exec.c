@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_unset_exec.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 16:17:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 16:42:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 21:19:35 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 static int	error_checker_unset(char **data)
 {
-	int		j;
-	int		i;
+	int	j;
+	int	i;
 
 	i = 1;
 	if (data && data[i])
@@ -42,9 +42,11 @@ void	ft_unset_exec(char **data, t_list **env, t_list **exp)
 	t_list	*lst;
 
 	i = 1;
+	g_exit_status = 0;
 	if (!error_checker_unset(data))
 	{
 		printf("minishell: not a valid identifier\n");
+		g_exit_status = 1;
 		return ;
 	}
 	while (data[i])

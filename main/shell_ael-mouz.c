@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/06 20:36:32 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 21:35:00 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		ft_tokenizer(&tokens, prompt);
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
-		if (cmd && cmd->value[0])
+		if (cmd)
 			ft_exec_cmd(cmd, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
