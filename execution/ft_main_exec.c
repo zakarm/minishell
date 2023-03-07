@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 22:07:08 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 21:48:11 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,16 @@ static void	ft_fork_command(t_info *info, t_cmd *cmd, t_list **env,
 			signal(SIGQUIT, SIG_DFL);
 			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
 			close_pipe(info->fds, info->num_cmds);
-			command_type(cmd, env, exp);
 			ft_free_fds(info->fds, info->num_cmds);
+			if (cmd->value && cmd->value[0])
+				command_type(cmd, env, exp);
 			free(info->pid);
 		}
 		else if (info->pid[i] == -1)
 		{
 			perror("minishell: fork");
-			exit(EXIT_FAILURE);
+			g_exit_status = 1;
+			return ;
 		}
 		cmd = cmd->next;
 		i++;
@@ -73,6 +75,8 @@ static void	ft_new_info(int num_cmds, t_info *info)
 {
 	int	i;
 
+	info->pid = NULL;
+	info->fds = NULL;
 	info->pid = (pid_t *)malloc(num_cmds * sizeof(pid_t));
 	if (!info->pid)
 		return ;
@@ -99,11 +103,13 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		ft_single_command(cmd, env, exp);
 		return ;
 	}
-	if (!*cmd->value[0] && info.num_cmds == 1)
+	if (!cmd->value[0] && !cmd->files && info.num_cmds == 1)
 	{
-		printf("minishell: %s: command not found\n", cmd->value[0]);
+		printf("minishell:  : command not found\n");
 		return ;
 	}
+	// info.pid = 0;
+	// info.fds = 0;
 	ft_new_info(info.num_cmds, &info);
 	ft_fork_command(&info, cmd, env, exp);
 	i = 0;
@@ -114,9 +120,13 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 	else if (WIFSIGNALED(g_exit_status))
 	{
 		if (g_exit_status == 11)
-			ft_putstr_fd("sigfault : ", 2);
+			ft_putstr_fd("Segmentation fault : ", 2);
 		else if (g_exit_status == 3)
 			ft_putstr_fd("Quit: ", 2);
+		else if (g_exit_status == 6)
+			ft_putstr_fd("sigabort: ", 2);
+		else if (g_exit_status == 13)
+			ft_putstr_fd("Broken pipe: ", 2);
 		if (g_exit_status != 2)
 			ft_putnbr_fd(g_exit_status, 2);
 		ft_putstr_fd("\n", 2);

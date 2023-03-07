@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_env_exec.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/27 15:59:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/06 18:05:55 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 21:04:37 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ static void	env_printer(t_list **env)
 
 void	ft_env_exec(t_list **env)
 {
+	g_exit_status = 0;
 	if (env && *env)
 		env_printer(env);
 }

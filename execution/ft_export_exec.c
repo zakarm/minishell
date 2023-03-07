@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_exec.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 16:58:13 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 21:14:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,22 +107,29 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 	int	i;
 
 	i = 0;
+	g_exit_status = 0;
 	sorting_and_print(exp, data);
 	while (data[++i])
 	{
 		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))
 		{
 			if (!error_checker(data[i], '+'))
+			{
 				ft_fprintf(2, "minishell: export: /`", data[i],
-					"/': not a valid identifier\n");
+						"/': not a valid identifier\n");
+				g_exit_status = 1;
+			}
 			else
 				join_case(data[i], env, exp);
 		}
 		else
 		{
 			if (!error_checker(data[i], '='))
+			{
 				ft_fprintf(2, "minishell: export: `", data[i],
-					"': not a valid identifier\n");
+						"': not a valid identifier\n");
+				g_exit_status = 1;
+			}
 			else
 				equals_case(data[i], env, exp);
 		}
