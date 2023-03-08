@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 16:14:26 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 20:31:47 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,6 @@ static void	cd_old_pwd(t_list **env, t_list **exp, char *old_pwd, char *cmd)
 		else
 		{
 			printf("%s\n", env_old_pwd);
-			set_pwd(env, exp, old_pwd, cmd);
 			set_pwd(env, exp, old_pwd, cmd);
 		}
 	}

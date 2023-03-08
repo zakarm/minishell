@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 16:19:44 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 18:34:19 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ static void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 	char	*cmdl;
 	char	**mat_env;
 
-	if ((!access(cmd->value[0], F_OK) && !access(cmd->value[0], X_OK))
-		|| ft_strchr(cmd->value[0], '/'))
+//!access(cmd->value[0], F_OK) && !access(cmd->value[0], X_OK)
+	if (ft_strchr(cmd->value[0], '/'))
 	{
 		mat_env = from_lst_to_matrix(env);
 		if (execve(cmd->value[0], cmd->value, mat_env) == -1)

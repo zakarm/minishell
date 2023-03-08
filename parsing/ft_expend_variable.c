@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 17:11:43 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 20:00:18 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,22 +36,31 @@ static void	ft_normal_var(t_list **expanded, t_list *list)
 
 	var = NULL;
 	if (!ft_strcmp(list->value, "$") || !ft_strcmp(list->value, "$?")
-		|| !ft_issymbol(list->value[1]))
+		|| !ft_issymbol(list->value[1]) || (list->value && list->value[0]
+			&& list->value[1] >= '0' && list->value[1] <= '9'))
 	{
-		if (!ft_strcmp(list->value, "$?"))
+		if (list->value[1] >= '0' && list->value[1] <= '9' && list->value[2])
 		{
+			var = ft_strdup(&list->value[2]);
 			free(list->value);
-			list->value = ft_itoa(g_exit_status);
+			list->value = ft_strdup(var);
 		}
-		else if (list->value && list->value[0] == '$' && list->value[1] == '?')
+		else if (!ft_strcmp(list->value, "$?"))
 		{
+			var = ft_itoa(g_exit_status);
 			free(list->value);
-			var = ft_substr(list->value, 2, ft_strlen(list->value) - 2);
+			list->value = ft_strdup(var);
+		}
+		else if (list->value[0] == '$' && list->value[1] == '?' && list->value[2] )
+		{
+			var = ft_strdup(&list->value[2]);
+			free(list->value);
 			list->value = ft_strjoin(ft_itoa(g_exit_status), var);
 		}
 		free(list->key);
 		list->key = ft_strdup("<COMMAND>");
 	}
+	free(var);
 	ft_add_in_list(expanded, list->key, list->value);
 }
 

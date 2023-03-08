@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 18:24:59 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 19:15:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,17 +66,21 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	if (len)
 		var = ft_substr(temp, start, len);
 	if (var)
-		value = get_value_env(env, var);
-	else if (temp[start - 1] == '$' && temp[start] == '?')
+	{
+		exit = ft_substr(var, 1, ft_strlen(var) - 1);
+		if (var[0] < '0' || var[0] > '9')
+			value = get_value_env(env, var);
+		else
+			value = exit;
+	}
+	else if (temp[*counter] == '?')
 	{
 		exit = ft_itoa(g_exit_status);
 		value = exit;
-		if(temp[*counter])
-			(*counter)++;
-		free(exit);
+		(*counter)++;
 	}
 	else if (temp[start - 1] == '$')
-		value = "$";
+		value = ft_strdup("$");
 	free(var);
 	return (value);
 }
@@ -92,6 +96,7 @@ char	*ft_get_string(char *temp, t_list *env)
 	resault = ft_strdup("");
 	while (temp[counter])
 	{
+		value = NULL;
 		str = ft_get_string_(temp, &counter);
 		if (str)
 			resault = ft_strjoin(resault, str);
@@ -99,6 +104,7 @@ char	*ft_get_string(char *temp, t_list *env)
 		value = ft_get_string_value(temp, &counter, env);
 		if (value)
 			resault = ft_strjoin(resault, value);
+		free(value);
 	}
 	return (resault);
 }
