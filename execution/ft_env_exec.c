@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_env_exec.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/27 15:59:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 21:04:37 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 20:48:54 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,8 @@ static void	env_printer(t_list **env)
 	while (lst)
 	{
 		bool = 0;
-		if (!env_ignored && !ft_strcmp(lst->key, "PATH"))
+		if (!env_ignored && !ft_strcmp(lst->key, "PATH") && !ft_strcmp(lst->key,
+				"/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."))
 			bool = 1;
 		if (bool == 0)
 		{

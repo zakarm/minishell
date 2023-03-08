@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:03 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 14:42:53 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 19:17:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,10 @@ void	export_printer(t_list **exp)
 	lst = *exp;
 	env_ignored = getenv("PATH");
 	while (lst)
-	{	
+	{
 		bool = 0;
-		if (!env_ignored && !ft_strcmp(lst->key, "PATH"))
+		if (!env_ignored && !ft_strcmp(lst->key, "PATH") && !ft_strcmp(lst->key,
+				"/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."))
 			bool = 1;
 		if (bool == 0)
 		{
