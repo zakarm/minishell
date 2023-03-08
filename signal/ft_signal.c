@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:39:30 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/05 19:19:02 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 22:48:32 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,24 +23,3 @@ void	sigint_handler(int signum)
 		rl_redisplay();
 	}
 }
-
-// struct termios	data;
-// if (tcgetattr(STDIN_FILENO, &data) == -1)
-// {
-// 	perror("tcgetattr");
-// 	exit(1);
-// }
-// data.c_lflag &= ~(ICANON | ECHO | ISIG);
-// tcsetattr(STDIN_FILENO, TCSANOW, &data);
-// if (tcsetattr(STDIN_FILENO, TCSADRAIN, &data) == -1)
-// {
-// 	perror("tcgetattr");
-// 	exit(1);
-// }
-//ioctl(STDOUT_FILENO, TIOCGWINSZ, '\n');
-// data.c_lflag |= (ICANON | ECHO | ISIG);
-// if (tcsetattr(STDIN_FILENO, TCSANOW, &data) == -1)
-// {
-// 	perror("tcgetattr");
-// 	exit(1);
-// }
