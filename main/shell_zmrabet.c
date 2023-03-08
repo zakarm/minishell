@@ -72,7 +72,8 @@ void	ft_free_prompt(t_cmd **cmd, t_list **tokens, char *prompt, char *str)
 {
 	ft_lstclear_cmd(cmd);
 	ft_lstclear(tokens);
-	free(str);
+	(void)str;
+	// free(str);
 	free(prompt);
 }
 
@@ -89,8 +90,8 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 	prompt = NULL;
 	while (1337)
 	{
-		str = ft_prompt_name();
-		prompt = readline(str);
+		// str = ft_prompt_name();
+		prompt = readline("minishell $> ");
 		if (!prompt)
 			return (write(1, "exit\n", 5), ft_free_prompt(&cmd, &tokens, prompt,
 					str), 0);
@@ -136,7 +137,7 @@ int	main(int argc, char **argv, char **env)
 	chek = malloc(0);
 	if (!chek)
 		return (0);
-	// atexit(ft_leaks);
+	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);

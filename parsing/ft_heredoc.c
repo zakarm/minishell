@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 01:11:19 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 18:54:22 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,14 +36,15 @@ char	*ft_generate_file(int i)
 	return (file);
 }
 
-void	heredoc_handler(int signum)
+static void	heredoc_handler(int signum)
 {
 	if (signum == SIGINT)
 	{
-		g_exit_status = 130;
+		g_exit_status = -1;
 		ioctl(STDIN_FILENO, TIOCSTI, "\n");
 		rl_replace_line("", 0);
 		rl_on_new_line();
+		//rl_redisplay();
 	}
 }
 // if (g_heredoc_status)
@@ -57,13 +58,14 @@ static int	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 	char	*prompt;
 	char	*value;
 
+	signal(SIGINT, &heredoc_handler);
 	while (1)
 	{
-		signal(SIGINT, &heredoc_handler);
-		if (g_exit_status == 130)
+		if (g_exit_status == -1)
 		{
-			printf("\n");
 			g_exit_status = 1;
+			printf("\n");
+			signal(SIGINT, &sigint_handler);
 			return (-1);
 		}
 		prompt = NULL;

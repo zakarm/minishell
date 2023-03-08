@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
+#    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/08 18:23:00 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/03/08 20:38:51 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 -fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra -g -O1 #-fsanitize=address
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
