@@ -21,13 +21,13 @@ touch ls && ./ls 					=>// permission denied -> fixed
 /***************************************************************************
 ------------------->hado ana li ghan9adhhom<-------------------------------
 SHLVL "5   6"						=>// hadi khassha gha dik isallnum t9ad -> fixed
-echo hh | sleep 5 					=>// hade zmar mara mara ti ferbel
+echo hh | sleep 5 					=>// hade zmar mara mara ti ferbel -> fixed
 echo "$?TEST"						=>// expend mkhawer
 echo "$1TEST"						=>// expend mkhawer
 cd pwd  							=>// set pwd when cd command execute
 ls | >s 							=>// exit status dyal redirection mkhawer -> fixed
 echo > /dev/stdout hhh| ls			=>// output mkhawer -> fixed
-<< l | ls ctr + c ctr + d
+<< l | ls ctr + c ctr + d   -> fixed
 /***************************************************************************
  /Users/ael-mouz/Desktop/minishell | 127 ❯ echo $?
 127
@@ -40,3 +40,21 @@ echo > /dev/stdout hhh| ls			=>// output mkhawer -> fixed
 /***********************************=>//	exit status mkhawer fe enter
 /**************************************************************************
 									=>// exit status dyal builting khallih liya ola 9ado li ban lk 
+
+
+********************** new errors
+kayn leaks fherdoc fl >>file<<
+echo "exit_code ->$? user ->$USER home -> $HOME"
+echo $?HELLO
+leaks in exit and export
+exit +100
+exit "+100"
+exit -100
+exit "-100"
+exit -"100"
+exit 9223372036854775807
+exit 9223372036854775808
+exit -9223372036854775807
+exit -9223372036854775808
+exit -9223372036854775809
+include/minishell.h

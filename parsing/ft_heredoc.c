@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 23:37:20 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 01:11:19 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,18 +99,16 @@ char	*ft_open_generate_file(t_list *env, t_list *list)
 	file = ft_generate_file(i);
 	while (!file)
 		file = ft_generate_file(i++);
-	printf("generate file : %s \n", file);
 	fd = open(file, O_RDWR | O_CREAT, 0644);
 	if (fd < 0)
 		return (write(2, "minishell : open : error", 25), NULL);
-	printf("delimiter :%s\n", list->value);
 	if (ft_open_heredoc(env, file, fd, list) == -1)
 		return (close(fd), NULL);
 	close(fd);
 	return (file);
 }
 
-void	ft_heredoc(t_list **tokens, t_list *env)
+int 	ft_heredoc(t_list **tokens, t_list *env)
 {
 	t_list	*list;
 	char	*file;
@@ -131,7 +129,10 @@ void	ft_heredoc(t_list **tokens, t_list *env)
 				list->value = ft_strdup(file);
 				free(file);
 			}
+			else
+				return (0);
 		}
 		list = list->next;
 	}
+	return (1);
 }

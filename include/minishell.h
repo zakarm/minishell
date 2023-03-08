@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/05 18:10:26 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/07 23:55:28 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ extern int	g_exit_status;
 
 //--------------------------REDIR-------------------------
 /* ft_heredoc.c */
-void		ft_heredoc(t_list **tokens, t_list *env);
+int			ft_heredoc(t_list **tokens, t_list *env);
 
 /* ft_lexer_file.c */
 void		ft_lexer_file(t_list **tokens, char *key, char *new);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   shell_ael-mouz.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:22:48 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/07 23:40:43 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/07 23:58:13 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	ft_delimeter_expend(tokens);
 	ft_trim_double_and_single(tokens);
 	ft_join_delimiter(tokens);
-	ft_heredoc(tokens, env_head);
+	if (!ft_heredoc(tokens, env_head))
+		return (NULL);
 	ft_expend_var(tokens, env_head);
 	ft_remove(tokens, "<VARIABLE>");
 	ft_expend(tokens, env_head);

@@ -23,8 +23,7 @@ char	*ft_prompt_name(void)
 	char		*exit;
 	static int	i;
 
-	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status
-					% 256 : g_exit_status);
+	exit = ft_itoa(g_exit_status > 255 && g_exit_status != 258 ? g_exit_status % 256 : g_exit_status);
 	p = NULL;
 	cwd = getcwd(0, 0);
 	if (!cwd)
@@ -47,17 +46,20 @@ char	*ft_prompt_name(void)
 	return (p);
 }
 
+
 t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 {
 	t_cmd	*cmd;
 
 	cmd = NULL;
 	// print_linked_list(*tokens, "BEFORE");
+	ft_remove_var_q(tokens);
 	ft_lexer_file(tokens, "<HERDOC>", "<DELIMITER>");
 	ft_delimeter_expend(tokens);
 	ft_trim_double_and_single(tokens);
 	ft_join_delimiter(tokens);
-	ft_heredoc(tokens, env_head);
+	if (!ft_heredoc(tokens, env_head))
+		return (NULL);
 	ft_expend_var(tokens, env_head);
 	ft_remove(tokens, "<VARIABLE>");
 	ft_expend(tokens, env_head);
@@ -131,11 +133,15 @@ int	main(int argc, char **argv, char **env)
 {
 	t_list	*env_head;
 	t_list	*exp_head;
+	char	*chek;
 
 	env_head = NULL;
 	exp_head = NULL;
 	(void)argv;
-	//atexit(ft_leaks);
+		chek = malloc(0);
+	if (!chek)
+		return (0);
+	atexit(ft_leaks);
 	// tcgetattr(0, &termios_tmp)
 	rl_catch_signals = 0;
 	signal(SIGINT, &sigint_handler);
@@ -155,5 +161,6 @@ int	main(int argc, char **argv, char **env)
 		ft_lstclear(&env_head);
 		ft_lstclear(&exp_head);
 	}
+	free(chek);
 	return (0);
 }
