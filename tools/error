@@ -23,7 +23,7 @@ touch ls && ./ls 					=>// permission denied -> fixed
 SHLVL "5   6"						=>// hadi khassha gha dik isallnum t9ad -> fixed
 echo hh | sleep 5 					=>// hade zmar mara mara ti ferbel -> fixed
 echo "$?TEST"						=>// expend mkhawer ->fixed
-echo "$1TEST"						=>// expend mkhawer
+echo "$1TEST"						=>// expend mkhawer -> fixed
 cd pwd  							=>// set pwd when cd command execute -> fixed
 ls | >s 							=>// exit status dyal redirection mkhawer -> fixed
 echo > /dev/stdout hhh| ls			=>// output mkhawer -> fixed
@@ -31,8 +31,8 @@ echo > /dev/stdout hhh| ls			=>// output mkhawer -> fixed
 /***************************************************************************
 /********************** new errors ****************************
 kayn leaks fherdoc fl >>file<<
-echo "exit_code ->$? user ->$USER home -> $HOME"
-echo $?HELLO
+echo "exit_code ->$? user ->$USER home -> $HOME" -> fixed
+echo $?HELLO -> fixed
 leaks in exit and export
 exit +100 -> fixed
 exit "+100" -> fixed
@@ -46,7 +46,8 @@ hado ra fixithom gha hiya mazal exit status mkhawer chwiya tetji 3andi nchra7 lk
 	exit 9223372036854775807 ->fixed
 	exit 9223372036854775808 ->fixed
 	exit -9223372036854775807 ->fixed
-	exit -9223372036854775808
-	exit -9223372036854775809
+	exit -9223372036854775808 
+	exit -9223372036854775809 
 }
 include/minishell.h ->fixed
+cat << "hdhd"

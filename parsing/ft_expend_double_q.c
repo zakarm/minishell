@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 19:15:49 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 22:52:09 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	{
 		exit = ft_substr(var, 1, ft_strlen(var) - 1);
 		if (var[0] < '0' || var[0] > '9')
-			value = get_value_env(env, var);
+			value = ft_strdup(get_value_env(env, var));
 		else
 			value = exit;
 	}
