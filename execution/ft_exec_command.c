@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/07 21:25:06 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 16:19:44 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,18 @@ static void	command_sys(t_cmd *cmd, t_list *env)
 {
 	DIR	*dir;
 
+	if (!ft_strcmp(cmd->value[0], ".."))
+	{
+		printf("minishell : %s: command not found\n", cmd->value[0]);
+		exit(127);
+	}
+	if (!ft_strcmp(cmd->value[0], "."))
+	{
+		printf("minishell : %s: filename argument required\n\
+usage: . filename [arguments]\n",
+				cmd->value[0]);
+		exit(2);
+	}
 	dir = opendir(cmd->value[0]);
 	if (dir)
 	{
@@ -116,7 +128,7 @@ void	command_built(t_cmd *cmd, t_list **env, t_list **exp)
 	else if (!ft_strcmp(cmd->value[0], "export"))
 		export_exec(cmd->value, env, exp);
 	else if (!ft_strcmp(cmd->value[0], "cd"))
-		cd_exec(cmd->value, env);
+		cd_exec(cmd->value, env, exp);
 	else if (!ft_strcmp(cmd->value[0], "pwd"))
 		pwd_exec(env);
 	else if (!ft_strcmp(cmd->value[0], "unset"))

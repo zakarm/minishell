@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 17:35:29 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 16:16:06 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ typedef struct s_info
 	int		i;
 }			t_info;
 /*----------------ft_cd_exec.c----------------*/
-void		cd_exec(char **p, t_list **env);
+void		cd_exec(char **p, t_list **env, t_list **exp);
 
 /*----------------ft_dynamic_var.c----------------*/
 void		ft_shell_lvl(t_list **env, t_list **exp);

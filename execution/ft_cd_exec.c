@@ -6,13 +6,13 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/24 14:59:50 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/07 21:00:40 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 16:14:26 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-static void	concat_pwd(t_list **env, char *cmd)
+static void	concat_pwd(t_list **env, t_list **exp, char *cmd)
 {
 	char	*env_pwd;
 	char	*pwd;
@@ -27,12 +27,13 @@ static void	concat_pwd(t_list **env, char *cmd)
 		new_pwd = ft_strjoin(pwd, "/");
 		new_pwd = ft_strjoin(new_pwd, cmd_);
 		set_env(env, "PWD", new_pwd);
+		set_env(exp, "PWD", new_pwd);
 		free(new_pwd);
 		free(cmd_);
 	}
 }
 
-static void	set_pwd(t_list **env, char *old_pwd, char *cmd)
+static void	set_pwd(t_list **env, t_list **exp, char *old_pwd, char *cmd)
 {
 	char	*cwd;
 
@@ -43,16 +44,20 @@ static void	set_pwd(t_list **env, char *old_pwd, char *cmd)
 		perror("error retrieving current directory: getcwd: \
 cannot access parent directories: ");
 		g_exit_status = 1;
-		concat_pwd(env, cmd);
+		concat_pwd(env, exp, cmd);
 	}
 	else
+	{
 		set_env(env, "PWD", cwd);
+		set_env(exp, "PWD", cwd);
+	}
 	set_env(env, "OLDPWD", old_pwd);
+	set_env(exp, "OLDPWD", old_pwd);
 	free(cwd);
 	free(old_pwd);
 }
 
-static void	cd_home(t_list **env, char *old_pwd, char *cmd)
+static void	cd_home(t_list **env, t_list **exp, char *old_pwd, char *cmd)
 {
 	char	*env_home;
 
@@ -66,13 +71,13 @@ static void	cd_home(t_list **env, char *old_pwd, char *cmd)
 			perror(env_home);
 		}
 		else
-			set_pwd(env, old_pwd, cmd);
+			set_pwd(env, exp, old_pwd, cmd);
 	}
 	else
 		write(2, "minishell: cd : HOME not set\n", 30);
 }
 
-static void	cd_old_pwd(t_list **env, char *old_pwd, char *cmd)
+static void	cd_old_pwd(t_list **env, t_list **exp, char *old_pwd, char *cmd)
 {
 	char	*env_old_pwd;
 
@@ -88,14 +93,15 @@ static void	cd_old_pwd(t_list **env, char *old_pwd, char *cmd)
 		else
 		{
 			printf("%s\n", env_old_pwd);
-			set_pwd(env, old_pwd, cmd);
+			set_pwd(env, exp, old_pwd, cmd);
+			set_pwd(env, exp, old_pwd, cmd);
 		}
 	}
 	else
 		write(2, "minishell: cd : OLDPWD not set\n", 32);
 }
 
-void	cd_exec(char **cmd, t_list **env)
+void	cd_exec(char **cmd, t_list **env, t_list **exp )
 {
 	char	*old_pwd;
 
@@ -105,9 +111,9 @@ void	cd_exec(char **cmd, t_list **env)
 	if (!cmd[0])
 		return ;
 	else if (!cmd[1] || !ft_strcmp(cmd[1], "~"))
-		cd_home(env, old_pwd, cmd[1]);
+		cd_home(env, exp, old_pwd, cmd[1]);
 	else if (!ft_strcmp(cmd[1], "-"))
-		cd_old_pwd(env, old_pwd, cmd[1]);
+		cd_old_pwd(env, exp, old_pwd, cmd[1]);
 	else
 	{
 		if (chdir(cmd[1]) != 0)
@@ -118,6 +124,6 @@ void	cd_exec(char **cmd, t_list **env)
 			perror(cmd[1]);
 		}
 		else
-			set_pwd(env, old_pwd, cmd[1]);
+			set_pwd(env, exp, old_pwd, cmd[1]);
 	}
 }

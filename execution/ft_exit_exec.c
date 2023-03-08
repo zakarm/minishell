@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 02:18:18 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 17:37:37 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	ft_isallnum(char *data)
 	if ((data[0] == '-' || data[0] == '+') && !data[1])
 		return (0);
 	// kenty nassi hadi : (exit D5) kanet makhwara
-	if ((data[0] < '0' || data[0] > '9'))
+	if ((data[0] < '0' || data[0] > '9') && data[0] != '-' && data[0] != '+')
 		return (0);
 	////////////
 	while (data[j])
@@ -72,7 +72,7 @@ void	exit_exec(char **data_exec)
 	}
 	else if (data_exec[1])
 	{
-		if (ft_atoi(data_exec[1]) > 2147483647)
+		if (ft_atoi(data_exec[1]) % 256 > 2147483647 || ft_atoi(data_exec[1]) % 256 < 2147483648)
 			ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
 		if (ft_atoi(data_exec[1]) > 255 || ft_atoi(data_exec[1]) < 0)
 			exit(ft_atoi(data_exec[1]) % 256);

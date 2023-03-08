@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/06 17:33:13 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 17:11:43 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,9 @@ static void	ft_from_tab_to_lst(t_list **expanded, char *value)
 
 static void	ft_normal_var(t_list **expanded, t_list *list)
 {
+	char	*var;
+
+	var = NULL;
 	if (!ft_strcmp(list->value, "$") || !ft_strcmp(list->value, "$?")
 		|| !ft_issymbol(list->value[1]))
 	{
@@ -39,6 +42,12 @@ static void	ft_normal_var(t_list **expanded, t_list *list)
 		{
 			free(list->value);
 			list->value = ft_itoa(g_exit_status);
+		}
+		else if (list->value && list->value[0] == '$' && list->value[1] == '?')
+		{
+			free(list->value);
+			var = ft_substr(list->value, 2, ft_strlen(list->value) - 2);
+			list->value = ft_strjoin(ft_itoa(g_exit_status), var);
 		}
 		free(list->key);
 		list->key = ft_strdup("<COMMAND>");

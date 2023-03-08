@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/06 23:37:24 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 18:24:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,14 @@ static char	*ft_get_string_(char *temp, int *counter)
 		str = ft_substr(temp, start, len);
 	return (str);
 }
-
+#include <string.h>
 static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 {
 	int		start;
 	int		len;
 	char	*var;
 	char	*value;
+	char	*exit;
 
 	len = 0;
 	var = NULL;
@@ -66,6 +67,14 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 		var = ft_substr(temp, start, len);
 	if (var)
 		value = get_value_env(env, var);
+	else if (temp[start - 1] == '$' && temp[start] == '?')
+	{
+		exit = ft_itoa(g_exit_status);
+		value = exit;
+		if(temp[*counter])
+			(*counter)++;
+		free(exit);
+	}
 	else if (temp[start - 1] == '$')
 		value = "$";
 	free(var);
