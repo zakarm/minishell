@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 17:44:51 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 18:46:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	ft_run_cmd(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
 	signal(SIGQUIT, SIG_DFL);
 	ft_open_file_and_dup(cmd, info->i, info->num_cmds, info->fds);
 	close_pipe(info->fds, info->num_cmds);
-	if (cmd->value && *cmd->value[0])
+	if (cmd->value && cmd->value[0])
 		command_type(cmd, env, exp);
 	else
 		exit(0);
