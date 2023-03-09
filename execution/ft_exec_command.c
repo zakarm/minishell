@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/09 18:48:51 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 20:05:03 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,18 @@ static void	executable_comand(t_cmd *cmd, t_list *env)
 		if (errno == EACCES)
 		{
 			write(2, ": Permission denied\n", 21);
+			ft_matclear(mat_env);
 			exit(2);
 		}
 		else if (errno == ENOTDIR)
 		{
 			write(2, ": Not a directory\n", 19);
+			ft_matclear(mat_env);
 			exit(126);
 		}
-		else
-		{
-			write(2, ": No such file or directory\n", 29);
-			exit(127);
-		}
+		write(2, ": No such file or directory\n", 29);
+		ft_matclear(mat_env);
+		exit(127);
 	}
 	ft_matclear(mat_env);
 }
