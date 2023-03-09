@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 23:34:31 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 16:22:20 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,45 +41,72 @@ static char	*ft_get_cmd_path(t_list *env, char *cmd)
 		return (NULL);
 }
 
+static void	executable_comand(t_cmd *cmd, t_list *env)
+{
+	char	**mat_env;
+
+	mat_env = from_lst_to_matrix(env);
+	if (execve(cmd->value[0], cmd->value, mat_env) == -1)
+	{
+		write(2, "minishell : ", 13);
+		write(2, cmd->value[0], ft_strlen(cmd->value[0]));
+		if (errno == EACCES)
+		{
+			write(2, ": Permission denied\n", 21);
+			exit(2);
+		}
+		else if (errno == ENOTDIR)
+		{
+			write(2, ": Not a directory\n", 19);
+			exit(126);
+		}
+		else
+		{
+			write(2, ": No such file or directory\n", 29);
+			exit(127);
+		}
+	}
+	ft_matclear(mat_env);
+}
+// {
+// 	mat_env = from_lst_to_matrix(env);
+// 	if (execve(cmd->value[0], cmd->value, mat_env) == -1)
+// 	{
+// 		write(2, "minishell : ", 13);
+// 		write(2, cmd->value[0], ft_strlen(cmd->value[0]));
+// 		if (errno == EACCES)
+// 		{
+// 			write(2, ": Permission denied\n", 21);
+// 			exit(2);
+// 		}
+// 		else if (errno == ENOTDIR)
+// 		{
+// 			write(2, ": Not a directory\n", 19);
+// 			exit(126);
+// 		}
+// 		else
+// 		{
+// 			write(2, ": No such file or directory\n", 29);
+// 			exit(127);
+// 		}
+// 	}
+// 	ft_matclear(mat_env);
+// }
+
 static void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 {
 	char	*cmdl;
 	char	**mat_env;
 
-	//!access(cmd->value[0], F_OK) && !access(cmd->value[0], X_OK)
 	if (ft_strchr(cmd->value[0], '/'))
-	{
-		mat_env = from_lst_to_matrix(env);
-		if (execve(cmd->value[0], cmd->value, mat_env) == -1)
-		{
-			write(2, "minishell : ", 13);
-			write(2, cmd->value[0], ft_strlen(cmd->value[0]));
-			if (errno == EACCES)
-			{
-				write(2, ": Permission denied\n", 21);
-				exit(2);
-			}
-			else if (errno == ENOTDIR)
-			{
-				write(2, ": Not a directory\n", 19);
-				exit(126);
-			}
-			else
-			{
-				write(2, ": No such file or directory\n", 29);
-				exit(127);
-			}
-		}
-		ft_matclear(mat_env);
-	}
+		executable_comand(cmd, env);
 	else
 	{
 		cmdl = ft_get_cmd_path(env, cmd->value[0]);
 		if (!cmdl && cmd->value && cmd->value[0])
 		{
-			write(2, "minishell : ", 13);
-			write(2, cmd->value[0], ft_strlen(cmd->value[0]));
-			write(2, ": command not found\n", 21);
+			ft_fprintf(2, "minishell : ", cmd->value[0],
+				": command not found\n");
 			exit(127);
 		}
 		else
@@ -104,7 +131,7 @@ static void	command_sys(t_cmd *cmd, t_list *env)
 	if (!ft_strcmp(cmd->value[0], "."))
 	{
 		ft_fprintf(2, "minishell : ", cmd->value[0],
-			": filename argument required\nusage: . filename [arguments]\n");
+			"filename argument required\nusage: . filename [arguments]\n");
 		exit(2);
 	}
 	dir = opendir(cmd->value[0]);

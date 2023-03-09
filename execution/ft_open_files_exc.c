@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_open_files_exc.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 20:36:00 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 23:05:59 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 16:18:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static void	open_file_out_append(char *file, int flag, int *fd_out, int *err)
 		*err *= 0;
 		g_exit_status = 1;
 		write(2, "minishell : ", 13);
+		g_exit_status = 1;
 		perror(file);
 	}
 	else
@@ -40,6 +41,7 @@ static void	open_file_in(char *file, int *fd_in, int *err)
 	{
 		*err *= 0;
 		write(2, "minishell : ", 13);
+		g_exit_status = 1;
 		perror(file);
 	}
 	else
