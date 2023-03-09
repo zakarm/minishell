@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expend_double_q.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/09 22:28:22 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 22:35:05 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	{
 		if ((var[0] < '0' || var[0] > '9') && get_value_env(env, var))
 			value = ft_strdup(get_value_env(env, var));
-		else if(var[0] >= '0' && var[0] <= '9')
+		else if (var[0] >= '0' && var[0] <= '9')
 			value = ft_substr(var, 1, ft_strlen(var) - 1);
 	}
 	else if (temp[*counter] == '?')

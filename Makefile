@@ -6,7 +6,7 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/09 19:01:30 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/03/09 22:38:16 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -76,7 +76,6 @@ PARS		=	parsing/ft_command_line_file.c \
 
 SIG			=	signal/ft_signal.c
 
-# MAIN		=	$(addprefix main/shell_,$(USER)).c
 MAIN		=	main/minishell.c
 
 SRC			=	$(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) $(MAIN)
@@ -114,16 +113,6 @@ fclean : clean
 	@echo
 
 re : fclean	all
-
-git : fclean
-	git status
-	git add .
-	git status
-	git commit -m "$(m)"
-	git push
-
-norm : 
-	@./tools/norm.sh
 
 .SILENT : $(NAME)
 
