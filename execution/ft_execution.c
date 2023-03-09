@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/09 16:27:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/09 17:43:51 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 20:15:46 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,8 @@ void	ft_convert_exit_status(void)
 			ft_putstr_fd("sigabort: ", 2);
 		else if (g_exit_status == 13)
 			ft_putstr_fd("Broken pipe: ", 2);
+		else if(g_exit_status == 2)
+			ft_putstr_fd("\n", 2);
 		if (g_exit_status == 11 || g_exit_status == 3 || g_exit_status == 6
 			|| g_exit_status == 13)
 		{
