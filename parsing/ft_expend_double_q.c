@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expend_double_q.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/09 17:16:31 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 22:06:03 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,8 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	var = get_var_name(temp, counter);
 	if (var)
 	{
-		exit = ft_substr(var, 1, ft_strlen(var) - 1);
-		if (var[0] < '0' || var[0] > '9')
+		exit = ft_substr(var, 0, ft_strlen(var));
+		if ((var[0] < '0' || var[0] > '9') && get_value_env(env, var))
 			value = ft_strdup(get_value_env(env, var));
 		else
 			value = exit;
@@ -77,8 +77,7 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	}
 	else if (temp[*counter - 1] == '$')
 		value = ft_strdup("$");
-	free(var);
-	return (value);
+	return (free(var), value);
 }
 
 char	*ft_get_string(char *temp, t_list *env)
