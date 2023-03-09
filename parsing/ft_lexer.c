@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 23:46:19 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 14:37:41 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	ft_lexer(t_list **tokens_lst, char *token)
 		ft_add_in_list(tokens_lst, "<COMMAND>", token);
 }
 
-void	ft_lexer_file_(t_list **tokens, char *new)
+static void	ft_lexer_file_(t_list **tokens, char *new)
 {
 	if ((*tokens)->next && ft_strcmp((*tokens)->next->key, "<SPACE>")
 		&& ft_strcmp((*tokens)->next->key, "<PIPE>"))

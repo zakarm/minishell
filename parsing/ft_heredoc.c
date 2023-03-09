@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 23:43:57 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 14:33:32 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ static int	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 	}
 }
 
-char	*ft_open_generate_file(t_list *env, t_list *list)
+static char	*ft_open_generate_file(t_list *env, t_list *list)
 {
 	char	*file;
 	int		fd;

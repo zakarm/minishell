@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_command_line.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/17 14:56:51 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/28 20:12:00 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 14:27:55 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	print_linked_cmd(t_cmd *head, char *key)
 	printf("-------------------------------------------------%s\n", WHITE);
 }
 
-void	ft_count_args(t_list **list, int *size)
+static void	ft_count_args(t_list **list, int *size)
 {
 	while ((*list) && ft_strcmp((*list)->key, "<PIPE>"))
 	{
