@@ -43,7 +43,7 @@ exit -"100"-> fixed
 
 hado ra fixithom gha hiya mazal exit status mkhawer chwiya tetji 3andi nchra7 lk
 {
-	exit 9223372036854775807 ->fixed
+	exit 9223372036854775807 .->fixed
 	exit 9223372036854775808 ->fixed
 	exit -9223372036854775807 ->fixed
 	exit -9223372036854775808 

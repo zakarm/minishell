@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 17:31:10 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 03:05:01 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include <signal.h>
 # include <sys/wait.h>
 # include <errno.h>
+# include <limits.h>
 
 # define BLACK "\001\e[0;30m\002"
 # define RED "\001\e[0;31m\002"

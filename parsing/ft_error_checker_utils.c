@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/11 19:42:08 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/02/27 13:45:02 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 23:29:49 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,19 +58,19 @@ int	special_char_error(t_list *lst)
 void	error_printer(char *data)
 {
 	if (!ft_strcmp(data, "<APPEND>"))
-		printf("minishell: parse error near `>>`\n");
+		ft_putstr_fd("minishell: parse error near `>>`\n", 2);
 	else if (!ft_strcmp(data, "<HERDOC>"))
-		printf("minishell: parse error near `<<`\n");
+		ft_putstr_fd("minishell: parse error near `<<`\n", 2);
 	else if (!ft_strcmp(data, "<PIPE>"))
-		printf("minishell: parse error near `|`\n");
+		ft_putstr_fd("minishell: parse error near `|`\n", 2);
 	else if (!ft_strcmp(data, "<IN-REDIR>"))
-		printf("minishell: parse error near `<`\n");
+		ft_putstr_fd("minishell: parse error near `<`\n", 2);
 	else if (!ft_strcmp(data, "<OUT-REDIR>"))
-		printf("minishell: parse error near `>`\n");
+		ft_putstr_fd("minishell: parse error near `>`\n", 2);
 	else if (!ft_strcmp(data, "<DOUBLE-Q>"))
-		printf("minishell: syntax error double quotes\n");
+		ft_putstr_fd("minishell: syntax error double quotes\n", 2);
 	else if (!ft_strcmp(data, "<SINGLE-Q>"))
-		printf("minishell: syntax error single quotes\n");
+		ft_putstr_fd("minishell: syntax error single quotes\n", 2);
 }
 
 void	space_test(t_list **next, t_list **prev)

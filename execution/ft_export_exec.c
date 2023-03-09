@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export_exec.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 21:14:43 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 03:10:39 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	equals_case(char *data, t_list **env, t_list **exp)
+static void	equals_case(char *data, t_list **env, t_list **exp)
 {
 	char	**tab;
 	char	**tmp;
@@ -41,7 +41,7 @@ void	equals_case(char *data, t_list **env, t_list **exp)
 	ft_matclear(tab);
 }
 
-void	join_case(char *data, t_list **env, t_list **exp)
+static void	join_case(char *data, t_list **env, t_list **exp)
 {
 	char	**tab;
 	char	**tmp;
@@ -67,7 +67,7 @@ void	join_case(char *data, t_list **env, t_list **exp)
 	ft_matclear(tab);
 }
 
-int	error_checker(char *value, char splited)
+static int	error_checker(char *value, char splited)
 {
 	int		j;
 	char	**data;
@@ -95,11 +95,20 @@ int	error_checker(char *value, char splited)
 	return (ft_matclear(data), 1);
 }
 
-void	sorting_and_print(t_list **exp, char **data)
+static void	sorting_or_and_print(t_list **exp, char **data, int index, int bool)
 {
-	sort_linked_list(exp);
-	if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
-		export_printer(exp);
+	if (bool == 1)
+	{
+		sort_linked_list(exp);
+		if (len_matrix(data) == 1 && !ft_strcmp(data[0], "export"))
+			export_printer(exp);
+	}
+	else
+	{
+		ft_fprintf(2, "minishell: export: `", data[index],
+			"': not a valid identifier\n");
+		g_exit_status = 1;
+	}
 }
 
 void	export_exec(char **data, t_list **env, t_list **exp)
@@ -108,28 +117,20 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 
 	i = 0;
 	g_exit_status = 0;
-	sorting_and_print(exp, data);
+	sorting_and_print(exp, data, i, 1);
 	while (data[++i])
 	{
 		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))
 		{
 			if (!error_checker(data[i], '+'))
-			{
-				ft_fprintf(2, "minishell: export: /`", data[i],
-						"/': not a valid identifier\n");
-				g_exit_status = 1;
-			}
+				sorting_or_and_print(exp, data, i, 0);
 			else
 				join_case(data[i], env, exp);
 		}
 		else
 		{
 			if (!error_checker(data[i], '='))
-			{
-				ft_fprintf(2, "minishell: export: `", data[i],
-						"': not a valid identifier\n");
-				g_exit_status = 1;
-			}
+				sorting_or_and_print(exp, data, i, 0);
 			else
 				equals_case(data[i], env, exp);
 		}

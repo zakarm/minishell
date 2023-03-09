@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lexer.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/08 11:32:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 20:52:21 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 23:46:19 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	ft_lexer(t_list **tokens_lst, char *token)
 	else if (token[0] == '-')
 		ft_add_in_list(tokens_lst, "<FLAG>", token);
 	else if (token[0] == ' ' || token[0] == '\f' || token[0] == '\t'
-			|| token[0] == '\n' || token[0] == '\r' || token[0] == '\v')
+		|| token[0] == '\n' || token[0] == '\r' || token[0] == '\v')
 		ft_add_in_list(tokens_lst, "<SPACE>", token);
 	else
 		ft_add_in_list(tokens_lst, "<COMMAND>", token);
@@ -54,8 +54,8 @@ void	ft_lexer_file_(t_list **tokens, char *new)
 		(*tokens)->key = ft_strdup(new);
 	}
 	else if ((*tokens)->next && (*tokens)->next->next
-			&& !ft_strcmp((*tokens)->next->key, "<SPACE>")
-			&& ft_strcmp((*tokens)->next->next->key, "<PIPE>"))
+		&& !ft_strcmp((*tokens)->next->key, "<SPACE>")
+		&& ft_strcmp((*tokens)->next->next->key, "<PIPE>"))
 	{
 		*tokens = (*tokens)->next->next;
 		free((*tokens)->key);

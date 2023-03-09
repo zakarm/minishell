@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec_command.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/01 12:12:13 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 18:34:19 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 23:34:31 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	ft_exec_access_cmd(t_cmd *cmd, t_list *env)
 	char	*cmdl;
 	char	**mat_env;
 
-//!access(cmd->value[0], F_OK) && !access(cmd->value[0], X_OK)
+	//!access(cmd->value[0], F_OK) && !access(cmd->value[0], X_OK)
 	if (ft_strchr(cmd->value[0], '/'))
 	{
 		mat_env = from_lst_to_matrix(env);
@@ -98,20 +98,19 @@ static void	command_sys(t_cmd *cmd, t_list *env)
 
 	if (!ft_strcmp(cmd->value[0], ".."))
 	{
-		printf("minishell : %s: command not found\n", cmd->value[0]);
+		ft_fprintf(2, "minishell : ", cmd->value[0], ": command not found\n");
 		exit(127);
 	}
 	if (!ft_strcmp(cmd->value[0], "."))
 	{
-		printf("minishell : %s: filename argument required\n\
-usage: . filename [arguments]\n",
-				cmd->value[0]);
+		ft_fprintf(2, "minishell : ", cmd->value[0],
+			": filename argument required\nusage: . filename [arguments]\n");
 		exit(2);
 	}
 	dir = opendir(cmd->value[0]);
 	if (dir)
 	{
-		printf("minishell : %s:is a directory\n", cmd->value[0]);
+		ft_fprintf(2, "minishell : ", cmd->value[0], ": is a directory\n");
 		closedir(dir);
 		exit(126);
 	}

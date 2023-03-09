@@ -6,13 +6,13 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 15:38:51 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 16:58:20 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 23:22:01 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	value_checker(t_list **linked,	char *key, char **tmp)
+static void	value_checker(t_list **linked,	char *key, char **tmp)
 {
 	*tmp = get_value_env(*linked, key);
 	if (!*tmp)
@@ -21,7 +21,7 @@ void	value_checker(t_list **linked,	char *key, char **tmp)
 		*tmp = ft_strdup(*tmp);
 }
 
-void	ft_free_joiner_tmp(char *tmp, char *joiner)
+static void	ft_free_joiner_tmp(char *tmp, char *joiner)
 {
 	free(tmp);
 	free(joiner);

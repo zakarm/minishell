@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 18:54:22 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 23:43:57 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,14 +44,8 @@ static void	heredoc_handler(int signum)
 		ioctl(STDIN_FILENO, TIOCSTI, "\n");
 		rl_replace_line("", 0);
 		rl_on_new_line();
-		//rl_redisplay();
 	}
 }
-// if (g_heredoc_status)
-// 		{
-// 			g_heredoc_status = 0;
-// 			break ;
-// 		}
 
 static int	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 {
@@ -62,21 +56,13 @@ static int	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 	while (1)
 	{
 		if (g_exit_status == -1)
-		{
-			g_exit_status = 1;
-			printf("\n");
-			signal(SIGINT, &sigint_handler);
-			return (-1);
-		}
+			return (g_exit_status = 1, printf("\n"), signal(SIGINT,
+					&sigint_handler), -1);
 		prompt = NULL;
 		prompt = readline("heredoc > ");
 		if (!prompt || access(file, F_OK) || access(file, W_OK)
 			|| !ft_strcmp(prompt, list->value))
-		{
-			free(prompt);
-			g_exit_status = 0;
-			return (0);
-		}
+			return (free(prompt), g_exit_status = 0, 0);
 		else
 		{
 			value = ft_get_string(prompt, env);
@@ -110,7 +96,7 @@ char	*ft_open_generate_file(t_list *env, t_list *list)
 	return (file);
 }
 
-int 	ft_heredoc(t_list **tokens, t_list *env)
+int	ft_heredoc(t_list **tokens, t_list *env)
 {
 	t_list	*list;
 	char	*file;
