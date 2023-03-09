@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:19:54 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 14:38:30 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 17:17:44 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,13 +45,11 @@ int		special_char_error(t_list *tokens);
 int		ft_error_checker(t_list *tokens);
 
 /*----------------ft_expend_double_q.c----------------*/
-int		ft_issymbol(char c);
 char	*ft_get_string(char *temp, t_list *env);
 void	ft_expend(t_list **tokens, t_list *env);
 
 /*----------------ft_expend_variable.c----------------*/
 void	ft_expend_var(t_list **tokens, t_list *env);
-void	ft_remove_var_q(t_list **tokens);
 
 /*----------------ft_heredoc.c----------------*/
 int		ft_heredoc(t_list **tokens, t_list *env);
@@ -76,8 +74,10 @@ void	ft_delimeter_expend(t_list **tokens);
 void	ft_free_node(t_list *temp);
 void	ft_remove_node(t_list **tokens, t_list *list);
 void	ft_remove(t_list **tokens, char *key);
+void	ft_remove_var_q(t_list **tokens);
 
 /*----------------ft_tokenizer_utils.c----------------*/
+int		ft_issymbol(char c);
 char	*ft_white_space(char *str, int *i);
 char	*ft_word(char *str, int *i, char d);
 char	*ft_word_(char *str, int *i);

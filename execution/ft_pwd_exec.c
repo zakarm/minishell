@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:39 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 16:00:25 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 17:23:13 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,4 @@ void	pwd_exec(t_list **env)
 		printf("%s\n", current_path);
 	else if (env_pwd)
 		printf("%s\n", env_pwd);
-	else
-		g_exit_status = 1;
 }

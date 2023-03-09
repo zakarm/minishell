@@ -6,7 +6,7 @@
 #    By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/09 16:19:53 by ael-mouz         ###   ########.fr        #
+#    Updated: 2023/03/09 17:34:49 by ael-mouz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,6 +45,7 @@ EXEC		=	execution/ft_cd_exec.c \
 				execution/ft_echo_exec.c \
 				execution/ft_env_exec.c \
 				execution/ft_execution_utils.c \
+				execution/ft_execution.c \
 				execution/ft_exit_exec.c \
 				execution/ft_export_exec.c \
 				execution/ft_export_utils.c \
@@ -75,7 +76,8 @@ PARS		=	parsing/ft_command_line_file.c \
 
 SIG			=	signal/ft_signal.c
 
-MAIN		=	$(addprefix main/shell_,$(USER)).c
+# MAIN		=	$(addprefix main/shell_,$(USER)).c
+MAIN		=	main/minishell.c
 
 SRC			=	$(RED) $(UTILS) $(PARS) $(EXEC) $(SIG) $(MAIN)
 

@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 23:47:20 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/02/27 08:28:08 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 16:41:58 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,24 @@ void	ft_remove(t_list **tokens, char *key)
 	}
 	ft_lstclear(tokens);
 	*tokens = new;
+}
+
+void	ft_remove_var_q(t_list **tokens)
+{
+	t_list	*list;
+	t_list	*new_list;
+
+	new_list = NULL;
+	list = *tokens;
+	while (list)
+	{
+		if (!ft_strcmp(list->key, "<VARIABLE>") && !ft_strcmp(list->value, "$")
+			&& list->next && (!ft_strcmp(list->next->key, "<DOUBLE-Q>")
+				|| !ft_strcmp(list->next->key, "<SINGLE-Q>")))
+			list = list->next;
+		ft_add_in_list(&new_list, list->key, list->value);
+		list = list->next;
+	}
+	ft_lstclear(tokens);
+	*tokens = new_list;
 }

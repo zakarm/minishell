@@ -3,27 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expend_double_q.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/10 21:37:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 23:40:52 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 17:16:31 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
-
-int	ft_issymbol(char c)
-{
-	if (c != '\"' && c != '\'' && c != '@' && c != '#' && c != '%' && c != '^'
-		&& c != '&' && c != '*' && c != '(' && c != '-' && c != '+' && c != '='
-		&& c != '{' && c != '}' && c != '[' && c != ']' && c != ':' && c != ';'
-		&& c != '|' && c != '?' && c != '/' && c != '>' && c != '<' && c != '.'
-		&& c != ',' && c != '~' && c != '$' && c != '!' && c != '`' && c != ' '
-		&& c != '\f' && c != '\t' && c != '\n' && c != '\r' && c != '\v')
-		return (1);
-	else
-		return (0);
-}
 
 static char	*ft_get_string_(char *temp, int *counter)
 {
@@ -44,17 +31,14 @@ static char	*ft_get_string_(char *temp, int *counter)
 	return (str);
 }
 
-static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
+static char	*get_var_name(char *temp, int *counter)
 {
 	int		start;
 	int		len;
 	char	*var;
-	char	*value;
-	char	*exit;
 
 	len = 0;
 	var = NULL;
-	value = NULL;
 	if (temp[*counter])
 		(*counter)++;
 	start = *counter;
@@ -65,6 +49,18 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	}
 	if (len)
 		var = ft_substr(temp, start, len);
+	return (var);
+}
+
+static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
+{
+	char	*var;
+	char	*value;
+	char	*exit;
+
+	var = NULL;
+	value = NULL;
+	var = get_var_name(temp, counter);
 	if (var)
 	{
 		exit = ft_substr(var, 1, ft_strlen(var) - 1);
@@ -76,10 +72,10 @@ static char	*ft_get_string_value(char *temp, int *counter, t_list *env)
 	else if (temp[*counter] == '?')
 	{
 		exit = ft_itoa(g_exit_status);
-		value = exit;
 		(*counter)++;
+		value = exit;
 	}
-	else if (temp[start - 1] == '$')
+	else if (temp[*counter - 1] == '$')
 		value = ft_strdup("$");
 	free(var);
 	return (value);

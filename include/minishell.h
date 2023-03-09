@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 10:58:17 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 14:39:52 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 17:38:00 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,6 @@ void		print_linked_cmd(t_cmd *head, char *key);
 void		print_linked_list(t_list *head, char *key);
 //---------------------------SIGNAL----------------------------
 void		sigint_handler(int signum);
+void		signals_(void);
+
 #endif

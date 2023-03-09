@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/04 18:42:12 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/07 22:53:28 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 16:26:46 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,22 +40,17 @@ void	close_pipe(int **fds, int num_cmds)
 	}
 }
 
-void	ft_open_file_and_dup(t_cmd *cmd, int i, int num_cmds, int **fds)
+void	ft_free_fds(int **fds, int num_cmds)
 {
-	t_files	fdl;
+	int	i;
 
-	fdl.fd_in = -1;
-	fdl.fd_out = -1;
-	if (!open_file_redirection(cmd->files, &fdl))
-		exit(g_exit_status);
-	if (fdl.fd_in != -1 && fdl.fd_in != 0)
-		dup2(fdl.fd_in, 0);
-	else if (i > 0)
-		dup2(fds[i - 1][0], 0);
-	if (fdl.fd_out != -1 && fdl.fd_in != 1)
-		dup2(fdl.fd_out, 1);
-	else if (i < num_cmds - 1)
-		dup2(fds[i][1], 1);
+	i = 0;
+	while (i < num_cmds - 1)
+	{
+		free(fds[i]);
+		i++;
+	}
+	free(fds);
 }
 
 int	isbuiltin(t_cmd *cmd)
@@ -69,15 +64,13 @@ int	isbuiltin(t_cmd *cmd)
 	return (0);
 }
 
-void	ft_free_fds(int **fds, int num_cmds)
+void	command_type(t_cmd *cmd, t_list **env, t_list **exp)
 {
-	int	i;
-
-	i = 0;
-	while (i < num_cmds - 1)
+	if (isbuiltin(cmd))
 	{
-		free(fds[i]);
-		i++;
+		command_built(cmd, env, exp);
+		exit(g_exit_status);
 	}
-	free(fds);
+	else
+		command_sys(cmd, *env);
 }

@@ -1,6 +1,6 @@
 echo "\033[0;35m ===================> main"
 echo "\033[0;32m"
-norminette -R CheckForbiddenSourceHeader ./main/shell_$USER.c
+norminette -R CheckForbiddenSourceHeader ./main/minishell.c
 echo
 echo "\033[0;35m ===================> parsing"
 echo "\033[0;32m"
