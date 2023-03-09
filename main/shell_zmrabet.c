@@ -137,7 +137,7 @@ int	main(int argc, char **argv, char **env)
 	chek = malloc(0);
 	if (!chek)
 		return (0);
-	// atexit(ft_leaks);
+	atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);
