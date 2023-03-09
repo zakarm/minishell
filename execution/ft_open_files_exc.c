@@ -6,13 +6,13 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 20:36:00 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/09 15:51:37 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 16:18:49 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-void	open_file_out_append(char *file, int flag, int *fd_out, int *err)
+static void	open_file_out_append(char *file, int flag, int *fd_out, int *err)
 {
 	close(*fd_out);
 	*fd_out = -1;
@@ -32,7 +32,7 @@ void	open_file_out_append(char *file, int flag, int *fd_out, int *err)
 		g_exit_status = 0;
 }
 
-void	open_file_in(char *file, int *fd_in, int *err)
+static void	open_file_in(char *file, int *fd_in, int *err)
 {
 	close(*fd_in);
 	*fd_in = -1;

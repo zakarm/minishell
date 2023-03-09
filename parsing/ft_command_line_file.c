@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_command_line_file.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/20 23:42:03 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/06 23:47:20 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 14:26:51 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-t_list	*ft_get_list_of_file(t_list **list)
+static t_list	*ft_get_list_of_file(t_list **list)
 {
 	t_list	*file;
 

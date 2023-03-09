@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 17:37:37 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 14:22:46 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-int	ft_nbr_args(char **data)
+static int	ft_nbr_args(char **data)
 {
 	int	i;
 	int	k;
@@ -36,10 +36,8 @@ int	ft_isallnum(char *data)
 		return (1);
 	if ((data[0] == '-' || data[0] == '+') && !data[1])
 		return (0);
-	// kenty nassi hadi : (exit D5) kanet makhwara
 	if ((data[0] < '0' || data[0] > '9') && data[0] != '-' && data[0] != '+')
 		return (0);
-	////////////
 	while (data[j])
 	{
 		if (data[j] < '0' || data[j] > '9')
@@ -49,13 +47,50 @@ int	ft_isallnum(char *data)
 	return (1);
 }
 
-//"minishell: exit: too many arguments\n"
-void	ft_exit_er_p(char *error, int nb, int bool)
+long long	ft_atoi_ll(const char *str)
 {
-	write(2, "exit\n", 5);
-	write(2, &error[0], nb);
-	if (bool != 0)
-		exit(EXIT_FAILURE);
+	int			sign;
+	long long	res;
+	int			i;
+
+	sign = 1;
+	res = 0;
+	i = 0;
+	if (!ft_strcmp((char *)str, "-9223372036854775808"))
+		return (LLONG_MIN);
+	while ((str[i] >= 9 && str[i] <= 13) || str[i] == 32)
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign *= -1;
+		i++;
+	}
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		if (res > (LLONG_MAX - (str[i] - '0')) / 10)
+			errno = ERANGE;
+		res = (str[i] - '0') + (res * 10);
+		i++;
+	}
+	return (res * sign);
+}
+
+void	exit_number(char **data_exec)
+{
+	(void)ft_atoi_ll(data_exec[1]);
+	if (errno == ERANGE)
+	{
+		ft_fprintf(2, "exit\nminishell: exit: ", data_exec[1],
+			": numeric argument required\n");
+		exit(255);
+	}
+	if (ft_atoi(data_exec[1]) > 255 || ft_atoi(data_exec[1]) < 0)
+	{
+		printf("exit\n");
+		exit(ft_atoi(data_exec[1]) % 256);
+	}
+	exit(ft_atoi(data_exec[1]));
 }
 
 void	exit_exec(char **data_exec)
@@ -63,21 +98,17 @@ void	exit_exec(char **data_exec)
 	g_exit_status = 0;
 	if (!ft_isallnum(data_exec[1]))
 	{
-		ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
+		ft_fprintf(2, "exit\nminishell: exit: ", data_exec[1],
+			": numeric argument required\n");
+		exit(255);
 	}
 	else if (ft_nbr_args(data_exec) > 1)
 	{
-		ft_exit_er_p("minishell: exit: too many arguments\n", 36, 0);
 		g_exit_status = 1;
+		ft_fprintf(2, "exit\nminishell : exit :too many arguments\n", NULL, NULL);
 	}
 	else if (data_exec[1])
-	{
-		if (ft_atoi(data_exec[1]) % 256 > 2147483647 || ft_atoi(data_exec[1]) % 256 < 2147483648)
-			ft_exit_er_p("minishell: exit: numeric argument required\n", 43, 1);
-		if (ft_atoi(data_exec[1]) > 255 || ft_atoi(data_exec[1]) < 0)
-			exit(ft_atoi(data_exec[1]) % 256);
-		exit(ft_atoi(data_exec[1]));
-	}
+		exit_number(data_exec);
 	else
 		exit(EXIT_SUCCESS);
 }

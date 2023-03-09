@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_expend_variable.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/09 19:33:31 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/08 20:00:18 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/08 23:41:10 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static void	ft_normal_var(t_list **expanded, t_list *list)
 			free(list->value);
 			list->value = ft_strdup(var);
 		}
-		else if (list->value[0] == '$' && list->value[1] == '?' && list->value[2] )
+		else if (list->value[0] == '$' && list->value[1] == '?' && list->value[2])
 		{
 			var = ft_strdup(&list->value[2]);
 			free(list->value);

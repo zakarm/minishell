@@ -43,11 +43,25 @@ exit -"100"-> fixed
 
 hado ra fixithom gha hiya mazal exit status mkhawer chwiya tetji 3andi nchra7 lk
 {
-	exit 9223372036854775807 ->fixed
-	exit 9223372036854775808 ->fixed
-	exit -9223372036854775807 ->fixed
-	exit -9223372036854775808 
-	exit -9223372036854775809 
+	exit 9223372036854775807 -> fixed
+	exit 9223372036854775808 -> fixed
+	exit -9223372036854775807 -> fixed
+	exit -9223372036854775808 -> fixed
+	exit -9223372036854775809 -> fixed
 }
 include/minishell.h ->fixed
 cat << "hdhd"
+
+
+/*
+	if (res > (LLONG_MAX - (str[i] - '0')) / 10)
+			errno = ERANGE;
+	This line of code checks whether adding the next 
+	digit to the accumulated result res would cause an 
+	overflow of the long long data type. The condition 
+	(LLONG_MAX - (str[i] - '0')) / 10 calculates the 
+	maximum number that can be added to res without 
+	causing an overflow. If res is greater than this value, 
+	then adding the next digit would cause an overflow, and 
+	errno is set to ERANGE to indicate an overflow error.
+*/

@@ -116,7 +116,7 @@ static void	env_ignored(t_list **env, t_list **exp)
 		ft_add_in_list(env, "PWD", pwd);
 		ft_add_in_list(env, "_", "/usr/bin/env");
 		ft_add_in_list(env, "PATH",
-				"/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:.");
+			"/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:.");
 		ft_add_in_list(exp, "PWD", pwd);
 		ft_add_in_list(exp, "_", "/usr/bin/env");
 		ft_lstadd_back(exp, ft_lstnew(ft_strdup("OLDPWD"), NULL));
@@ -137,7 +137,7 @@ int	main(int argc, char **argv, char **env)
 	chek = malloc(0);
 	if (!chek)
 		return (0);
-	atexit(ft_leaks);
+	// atexit(ft_leaks);
 	signal(SIGINT, sigint_handler);
 	rl_catch_signals = 0;
 	signal(SIGQUIT, SIG_IGN);

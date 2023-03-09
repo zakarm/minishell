@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 16:17:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 21:57:10 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/08 23:38:06 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	ft_unset_exec(char **data, t_list **env, t_list **exp)
 	g_exit_status = 0;
 	if (!error_checker_unset(data))
 	{
-		printf("minishell: not a valid identifier\n");
+		ft_putstr_fd("minishell: not a valid identifier\n", 2);
 		g_exit_status = 1;
 		return ;
 	}

@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 17:31:10 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 14:24:42 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include <signal.h>
 # include <sys/wait.h>
 # include <errno.h>
+# include <limits.h>
 
 # define BLACK "\001\e[0;30m\002"
 # define RED "\001\e[0;31m\002"
@@ -60,6 +61,15 @@ typedef struct s_files
 	int				fd_out;
 	int				fd_in;
 }					t_files;
+
+/*----------------info fd struct----------------*/
+typedef struct s_info
+{
+	pid_t	*pid;
+	int		**fds;
+	int		num_cmds;
+	int		i;
+}			t_info;
 
 /*----------------ft_lst_functions.c----------------*/
 t_list				*ft_lstnew(char *key, char *value);
