@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main_exec.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:19:15 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/07 23:53:13 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 15:59:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,18 @@ static void	ft_single_command(t_cmd *cmd, t_list **env, t_list **exp)
 	close(fd_out);
 }
 
+static void	ft_run_cmd(t_info *info, t_cmd *cmd, t_list **env, t_list **exp)
+{
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_DFL);
+	ft_open_file_and_dup(cmd, info->i, info->num_cmds, info->fds);
+	close_pipe(info->fds, info->num_cmds);
+	if (cmd->value && cmd->value[0])
+		command_type(cmd, env, exp);
+	else
+		exit(0);
+}
+
 static void	ft_fork_command(t_info *info, t_cmd *cmd, t_list **env,
 		t_list **exp)
 {
@@ -50,22 +62,14 @@ static void	ft_fork_command(t_info *info, t_cmd *cmd, t_list **env,
 		info->pid[i] = fork();
 		if (info->pid[i] == 0)
 		{
-			signal(SIGINT, SIG_DFL);
-			signal(SIGQUIT, SIG_DFL);
-			ft_open_file_and_dup(cmd, i, info->num_cmds, info->fds);
-			close_pipe(info->fds, info->num_cmds);
-			if (cmd->value && cmd->value[0])
-				command_type(cmd, env, exp);
-			else
-				exit(0);
-			// ft_free_fds(info->fds, info->num_cmds);
-			// free(info->pid);
+			info->i = i;
+			ft_run_cmd(info, cmd, env, exp);
 		}
 		else if (info->pid[i] == -1)
 		{
 			perror("minishell: fork");
 			g_exit_status = 1;
-			return ;
+			break ;
 		}
 		cmd = cmd->next;
 		i++;
@@ -94,30 +98,8 @@ static void	ft_new_info(int num_cmds, t_info *info)
 	}
 }
 
-void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
+void	ft_convert_exit_status(void)
 {
-	t_info	info;
-	int		i;
-
-	info.num_cmds = ft_lstsize_cmd(cmd);
-	if (isbuiltin(cmd) && info.num_cmds == 1)
-	{
-		ft_single_command(cmd, env, exp);
-		return ;
-	}
-	// if (!cmd->value[0] && !cmd->files && info.num_cmds == 1)
-	// {
-	// 	printf("minishell:  : command not found\n");
-	// 	return ;
-	// }
-	ft_new_info(info.num_cmds, &info);
-	ft_fork_command(&info, cmd, env, exp);
-	i = 0;
-	while (i < info.num_cmds)
-	{
-		waitpid(info.pid[i], &g_exit_status, 0);
-		i++;
-	}
 	if (WIFEXITED(g_exit_status))
 		g_exit_status = WEXITSTATUS(g_exit_status);
 	else if (WIFSIGNALED(g_exit_status))
@@ -135,65 +117,27 @@ void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
 		ft_putstr_fd("\n", 2);
 		g_exit_status = WTERMSIG(g_exit_status) + 128;
 	}
+}
+
+void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
+{
+	t_info	info;
+	int		i;
+
+	info.num_cmds = ft_lstsize_cmd(cmd);
+	if (isbuiltin(cmd) && info.num_cmds == 1)
+	{
+		ft_single_command(cmd, env, exp);
+		return ;
+	}
+	ft_new_info(info.num_cmds, &info);
+	ft_fork_command(&info, cmd, env, exp);
+	i = 0;
+	while (i < info.num_cmds)
+		waitpid(info.pid[i++], &g_exit_status, 0);
+	ft_convert_exit_status();
 	signal(SIGINT, &sigint_handler);
 	signal(SIGQUIT, SIG_IGN);
 	ft_free_fds(info.fds, info.num_cmds);
 	free(info.pid);
 }
-
-// void	ft_exec_cmd(t_cmd *cmd, t_list **env, t_list **exp)
-// {
-// 	pid_t	*pid;
-// 	int		**fds;
-// 	int		num_cmds;
-// 	int		i;
-
-// 	num_cmds = ft_lstsize_cmd(cmd);
-// 	pid = (pid_t *)malloc(num_cmds * sizeof(pid_t));
-// 	if (!pid)
-// 		return ;
-// 	fds = (int **)malloc((num_cmds - 1) * sizeof(int *));
-// 	if (!fds)
-// 		return ;
-// 	i = -1;
-// 	while (++i < num_cmds - 1)
-// 	{
-// 		fds[i] = malloc(2 * sizeof(int));
-// 		if (!fds[i])
-// 			return ;
-// 	}
-// 	if (isbuiltin(cmd) && num_cmds == 1)
-// 	{
-// 		ft_single_command(cmd, env, exp);
-// 		free(pid);
-// 		ft_free_fds(fds, num_cmds);
-// 		return ;
-// 	}
-// 	open_pipe(fds, num_cmds);
-// 	i = 0;
-// 	while (cmd)
-// 	{
-// 		pid[i] = fork();
-// 		if (pid[i] == 0)
-// 		{
-// 			ft_open_file_and_dup(cmd, i, num_cmds, fds);
-// 			close_pipe(fds, num_cmds);
-// 			command_type(cmd, env, exp);
-// 			ft_free_fds(fds, num_cmds);
-// 			free(pid);
-// 		}
-// 		else if (pid[i] == -1)
-// 		{
-// 			perror("minishell: fork");
-// 			exit(1);
-// 		}
-// 		cmd = cmd->next;
-// 		i++;
-// 	}
-// 	close_pipe(fds, num_cmds);
-// 	i = 0;
-// 	while (i < num_cmds)
-// 		waitpid(pid[i++], NULL, 0);
-// 	ft_free_fds(fds, num_cmds);
-// 	free(pid);
-// }
