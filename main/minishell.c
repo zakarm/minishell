@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/09 17:46:36 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/09 20:05:45 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 
-t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
+static t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 {
 	t_cmd	*cmd;
 
@@ -37,14 +37,14 @@ t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	return (cmd);
 }
 
-void	ft_free_prompt(t_cmd **cmd, t_list **tokens, char *prompt)
+static void	ft_free_prompt(t_cmd **cmd, t_list **tokens, char *prompt)
 {
 	ft_lstclear_cmd(cmd);
 	ft_lstclear(tokens);
 	free(prompt);
 }
 
-int	ft_prompt(t_list **env_head, t_list **exp_head)
+static int	ft_prompt(t_list **env_head, t_list **exp_head)
 {
 	t_cmd	*cmd;
 	t_list	*tokens;
@@ -66,9 +66,7 @@ int	ft_prompt(t_list **env_head, t_list **exp_head)
 		if (cmd)
 			ft_exec_cmd(cmd, env_head, exp_head);
 		ft_free_prompt(&cmd, &tokens, prompt);
-	}	
-	ft_lstclear(env_head);
-	ft_lstclear(exp_head);
+	}
 }
 
 static void	env_ignored(t_list **env, t_list **exp)
@@ -115,5 +113,6 @@ int	main(int argc, char **argv, char **env)
 	}
 	ft_shell_lvl(&env_head, &exp_head);
 	ft_prompt(&env_head, &exp_head);
-	return (free(check), 0);
+	return (ft_lstclear(&env_head), ft_lstclear(&exp_head), rl_clear_history(),
+		free(check), 0);
 }
