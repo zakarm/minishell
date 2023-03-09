@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 12:16:06 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 03:04:05 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 14:22:46 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,27 +47,6 @@ int	ft_isallnum(char *data)
 	return (1);
 }
 
-static void	ft_exit_er_p(char *error, int nb, int bool)
-{
-	write(2, "exit\n", 5);
-	write(2, &error[0], nb);
-	if (bool != 0)
-		exit(EXIT_FAILURE);
-}
-
-/*
-	if (res > (LLONG_MAX - (str[i] - '0')) / 10)
-			errno = ERANGE;
-	This line of code checks whether adding the next 
-	digit to the accumulated result res would cause an 
-	overflow of the long long data type. The condition 
-	(LLONG_MAX - (str[i] - '0')) / 10 calculates the 
-	maximum number that can be added to res without 
-	causing an overflow. If res is greater than this value, 
-	then adding the next digit would cause an overflow, and 
-	errno is set to ERANGE to indicate an overflow error.
-*/
-
 long long	ft_atoi_ll(const char *str)
 {
 	int			sign;
@@ -97,37 +76,39 @@ long long	ft_atoi_ll(const char *str)
 	return (res * sign);
 }
 
+void	exit_number(char **data_exec)
+{
+	(void)ft_atoi_ll(data_exec[1]);
+	if (errno == ERANGE)
+	{
+		ft_fprintf(2, "exit\nminishell: exit: ", data_exec[1],
+			": numeric argument required\n");
+		exit(255);
+	}
+	if (ft_atoi(data_exec[1]) > 255 || ft_atoi(data_exec[1]) < 0)
+	{
+		printf("exit\n");
+		exit(ft_atoi(data_exec[1]) % 256);
+	}
+	exit(ft_atoi(data_exec[1]));
+}
+
 void	exit_exec(char **data_exec)
 {
 	g_exit_status = 0;
 	if (!ft_isallnum(data_exec[1]))
 	{
-		ft_fprintf(2, "minishell: exit:", data_exec[1],
+		ft_fprintf(2, "exit\nminishell: exit: ", data_exec[1],
 			": numeric argument required\n");
 		exit(255);
 	}
 	else if (ft_nbr_args(data_exec) > 1)
 	{
-		ft_exit_er_p("minishell: exit: too many arguments\n", 36, 0);
 		g_exit_status = 1;
+		ft_fprintf(2, "exit\nminishell : exit :too many arguments\n", NULL, NULL);
 	}
 	else if (data_exec[1])
-	{
-		(void)ft_atoi_ll(data_exec[1]);
-		if (errno == ERANGE)
-		{
-			printf("exit\n");
-			ft_fprintf(2, "minishell: exit: ", data_exec[1],
-				": numeric argument required\n");
-			exit(255);
-		}
-		if (ft_atoi(data_exec[1]) > 255 || ft_atoi(data_exec[1]) < 0)
-		{
-			printf("exit\n");
-			exit(ft_atoi(data_exec[1]) % 256);
-		}
-		exit(ft_atoi(data_exec[1]));
-	}
+		exit_number(data_exec);
 	else
 		exit(EXIT_SUCCESS);
 }

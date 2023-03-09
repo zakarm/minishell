@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/13 13:06:34 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 03:10:39 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 14:06:38 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,7 +117,7 @@ void	export_exec(char **data, t_list **env, t_list **exp)
 
 	i = 0;
 	g_exit_status = 0;
-	sorting_and_print(exp, data, i, 1);
+	sorting_or_and_print(exp, data, i, 1);
 	while (data[++i])
 	{
 		if (ft_strnstr(data[i], "+=", ft_strlen(data[i])))

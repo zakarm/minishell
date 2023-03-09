@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:18:47 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/08 23:26:20 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/09 14:24:53 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,6 @@
 # include "parsing.h"
 
 //--------------------------EXEC--------------------------
-typedef struct s_info
-{
-	pid_t	*pid;
-	int		**fds;
-	int		num_cmds;
-	int		i;
-}			t_info;
 
 /*----------------ft_cd_exec.c----------------*/
 void		cd_exec(char **p, t_list **env, t_list **exp);
