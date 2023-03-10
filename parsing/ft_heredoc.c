@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_heredoc.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/14 12:20:35 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 20:47:08 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/10 00:30:41 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static int	ft_open_heredoc(t_list *env, char *file, int fd, t_list *list)
 	while (1)
 	{
 		if (g_exit_status == -1)
-			return (g_exit_status = 1, printf("\n"), signal(SIGINT,
+			return (g_exit_status = 1, printf("\n"), free(file), signal(SIGINT,
 					&sigint_handler), -1);
 		prompt = NULL;
 		prompt = readline("heredoc > ");
