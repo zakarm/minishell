@@ -6,7 +6,7 @@
 /*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/07 11:21:43 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 22:10:21 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/12 22:50:14 by zmrabet          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	echo_exec(char **data)
 	}
 	while (data[i])
 	{
-		printf("%s", data[i]);
+		ft_putstr_fd(data[i], 1);
 		if (data[i + 1])
 			printf(" ");
 		i++;

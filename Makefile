@@ -6,13 +6,13 @@
 #    By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/02/07 10:58:03 by zmrabet           #+#    #+#              #
-#    Updated: 2023/03/09 22:38:16 by zmrabet          ###   ########.fr        #
+#    Updated: 2023/03/10 17:50:03 by zmrabet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		=	minishell
 CC			=	cc
-CFLAGS		=	-Wall -Werror -Wextra -g -O1 #-fsanitize=address #-O1 #-fsanitize=address
+CFLAGS		=	-Wall -Werror -Wextra
 RM			=	rm -rf
 BIN			=	obj/
 m			=	"commit"
