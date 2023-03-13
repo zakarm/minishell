@@ -41,7 +41,7 @@ char	*ft_generat_prompt(void)
 {
 	t_main	m;
 
-	m.prompt = ft_strdup(WHITE " " YELLOW);
+	m.prompt = ft_strdup(WHITE "  " YELLOW);
 	getcwd(m.cwd, sizeof(m.cwd));
 	m.t = time(NULL);
 	m.tm = localtime(&m.t);
@@ -54,10 +54,10 @@ char	*ft_generat_prompt(void)
 		fgets(m.buf, 1024, m.fp);
 		pclose(m.fp);
 		m.buf[strcspn(m.buf, "\n")] = 0;
-		m.prompt = ft_strjoin(m.prompt, WHITE " on " GREEN);
+		m.prompt = ft_strjoin(m.prompt, WHITE " on   " GREEN);
 		m.prompt = ft_strjoin(m.prompt, m.buf);
 	}
-	m.prompt = ft_strjoin(m.prompt, WHITE " at " CYAN);
+	m.prompt = ft_strjoin(m.prompt, WHITE " at  " CYAN);
 	m.prompt = ft_strjoin(m.prompt, m.time_str);
 	if (!g_exit_status)
 		m.prompt = ft_strjoin(m.prompt, GREEN " ✔ ❯ " WHITE);
