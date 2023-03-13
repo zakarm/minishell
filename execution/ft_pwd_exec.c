@@ -15,12 +15,10 @@
 void	pwd_exec(t_list **env)
 {
 	char	*env_pwd;
-	char	*pwd;
 	char	current_path[1024];
 
 	g_exit_status = 0;
 	env_pwd = get_value_env(*env, "PWD");
-	pwd = NULL;
 	if (getcwd(current_path, sizeof(current_path)) != NULL)
 		printf("%s\n", current_path);
 	else if (env_pwd)
