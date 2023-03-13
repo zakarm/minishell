@@ -15,7 +15,6 @@ CC			=	cc
 CFLAGS		=	-Wall -Werror -Wextra
 RM			=	rm -rf
 BIN			=	obj/
-m			=	"commit"
 W			=	$(shell tput -Txterm setaf 7)
 R			=	$(shell tput -Txterm setaf 1)
 Y			=	$(shell tput -Txterm setaf 3)
