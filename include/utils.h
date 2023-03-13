@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:21:30 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 22:11:19 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/13 01:44:03 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,19 @@
 # define UTILS_H
 
 # include <stdio.h>
+# include <dirent.h>
+# include <errno.h>
 # include <fcntl.h>
+# include <libgen.h>
+# include <limits.h>
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <stdlib.h>
-# include <unistd.h>
-# include <dirent.h>
 # include <signal.h>
+# include <stdlib.h>
+# include <sys/ioctl.h>
 # include <sys/wait.h>
-# include <errno.h>
-# include <limits.h>
+# include <time.h>
+# include <unistd.h>
 
 # define BLACK "\001\e[0;30m\002"
 # define RED "\001\e[0;31m\002"
@@ -33,6 +36,7 @@
 # define PURPLE "\001\e[0;35m\002"
 # define CYAN "\001\e[0;36m\002"
 # define WHITE "\001\e[0;37m\002"
+# define NL "\001\n\002"
 
 //--------------------------------UTILS--------------------------------
 
@@ -65,11 +69,25 @@ typedef struct s_files
 /*----------------info fd struct----------------*/
 typedef struct s_info
 {
-	pid_t	*pid;
-	int		**fds;
-	int		num_cmds;
-	int		i;
-}			t_info;
+	pid_t			*pid;
+	int				**fds;
+	int				num_cmds;
+	int				i;
+}					t_info;
+
+/*----------------main prompt struct----------------*/
+typedef struct s_main
+{
+	struct winsize	w;
+	struct tm		*tm;
+	time_t			t;
+	FILE			*fp;
+	char			time_str[20];
+	char			cwd[1024];
+	char			buf[1024];
+	char			*dir;
+	char			*prompt;
+}					t_main;
 
 /*----------------ft_lst_functions.c----------------*/
 t_list				*ft_lstnew(char *key, char *value);

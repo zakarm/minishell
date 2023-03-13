@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/10 01:37:33 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/13 03:13:58 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,33 @@ static t_cmd	*ft_pase_token(t_list **tokens, t_list *env_head)
 	return (cmd);
 }
 
-static void	ft_free_prompt(t_cmd **cmd, t_list **tokens, char *prompt)
+char	*ft_generat_prompt(void)
 {
-	ft_lstclear_cmd(cmd);
-	ft_lstclear(tokens);
-	free(prompt);
+	t_main	m;
+
+	m.prompt = ft_strdup(WHITE " " YELLOW);
+	getcwd(m.cwd, sizeof(m.cwd));
+	m.t = time(NULL);
+	m.tm = localtime(&m.t);
+	strftime(m.time_str, sizeof(m.time_str), "%I:%M:%S %p", m.tm);
+	m.dir = basename(m.cwd);
+	m.prompt = ft_strjoin(m.prompt, m.dir);
+	if (system("git rev-parse --git-dir > /dev/null 2>&1") == 0)
+	{
+		m.fp = popen("git rev-parse --abbrev-ref HEAD", "r");
+		fgets(m.buf, 1024, m.fp);
+		pclose(m.fp);
+		m.buf[strcspn(m.buf, "\n")] = 0;
+		m.prompt = ft_strjoin(m.prompt, WHITE " on " GREEN);
+		m.prompt = ft_strjoin(m.prompt, m.buf);
+	}
+	m.prompt = ft_strjoin(m.prompt, WHITE " at " CYAN);
+	m.prompt = ft_strjoin(m.prompt, m.time_str);
+	if (!g_exit_status)
+		m.prompt = ft_strjoin(m.prompt, GREEN " ✔ ❯ " WHITE);
+	else
+		m.prompt = ft_strjoin(m.prompt, RED " ✗ ❯ " WHITE);
+	return (m.prompt);
 }
 
 static int	ft_prompt(t_list **env_head, t_list **exp_head)
@@ -49,23 +71,26 @@ static int	ft_prompt(t_list **env_head, t_list **exp_head)
 	t_cmd	*cmd;
 	t_list	*tokens;
 	char	*prompt;
+	char	*str;
 
 	cmd = NULL;
 	tokens = NULL;
 	prompt = NULL;
+	str = NULL;
 	while (1337)
 	{
-		prompt = readline("MINISHEL ❯ ");
+		str = ft_generat_prompt();
+		prompt = readline(str);
 		if (!prompt)
-			return (write(1, "exit\n", 5), ft_free_prompt(&cmd, &tokens,
-					prompt), 0);
+			return (write(1, "exit\n", 5), ft_free_prompt(&cmd, &tokens, prompt,
+					str), 0);
 		add_history(prompt);
 		ft_tokenizer(&tokens, prompt);
 		if (tokens && ft_error_checker(tokens))
 			cmd = ft_pase_token(&tokens, *env_head);
 		if (cmd)
 			ft_exec_cmd(cmd, env_head, exp_head);
-		ft_free_prompt(&cmd, &tokens, prompt);
+		ft_free_prompt(&cmd, &tokens, prompt, str);
 	}
 }
 

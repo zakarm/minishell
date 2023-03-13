@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zmrabet <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/28 14:19:54 by zmrabet           #+#    #+#             */
-/*   Updated: 2023/03/09 22:11:16 by zmrabet          ###   ########.fr       */
+/*   Updated: 2023/03/13 00:40:41 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 
 /*----------------ft_command_line_file.c----------------*/
 void	ft_files(t_list *tokens, t_cmd **cmd);
+void	ft_free_prompt(t_cmd **cmd, t_list **tokens, char *prompt, char *str);
 
 /*----------------ft_command_line.c----------------*/
 char	**ft_get_table_of_args(t_list **list, t_list **temp, int *size);
