@@ -6,7 +6,7 @@
 /*   By: ael-mouz <ael-mouz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/02/06 09:44:39 by ael-mouz          #+#    #+#             */
-/*   Updated: 2023/03/13 03:13:58 by ael-mouz         ###   ########.fr       */
+/*   Updated: 2023/03/14 17:17:59 by ael-mouz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,9 @@ char	*ft_generat_prompt(void)
 	strftime(m.time_str, sizeof(m.time_str), "%I:%M:%S %p", m.tm);
 	m.dir = basename(m.cwd);
 	m.prompt = ft_strjoin(m.prompt, m.dir);
-	if (system("git rev-parse --git-dir > /dev/null 2>&1") == 0)
+	if (system("git rev-parse --is-inside-work-tree > /dev/null 2>&1") == 0)
 	{
-		m.fp = popen("git rev-parse --abbrev-ref HEAD", "r");
+		m.fp = popen("git rev-parse --abbrev-ref HEAD 2>/dev/null", "r");
 		fgets(m.buf, 1024, m.fp);
 		pclose(m.fp);
 		m.buf[strcspn(m.buf, "\n")] = 0;
