@@ -9,7 +9,7 @@ Thanks to Minishell, you’ll be able to travel through time and come back to pr
 
 It's written in C !
 
-## Project Rules
+## Project Rules 📝 :
 ### Details :
 |Rules|Details|
 |--|--|
@@ -22,7 +22,7 @@ It's written in C !
 |Description|Write a shell|
 
 
-## Concepts
+## Concepts 🔥 :
 
 A minishell is a simplified version of a Unix shell, which is a command-line interface used to interact with the operating system. Building a minishell involves writing a program in a programming language such as C or Python that emulates some of the basic features of a shell.
 
@@ -47,7 +47,7 @@ Building a minishell can be a challenging but rewarding project that will help y
 
 in our minishell we are using c as programming language !
 
-## 1️⃣ First Step :
+## First Step 1️⃣ :
 
 1. the first step is to read the input from user, to do this you can us readline function !
 
