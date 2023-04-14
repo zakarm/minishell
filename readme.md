@@ -1,5 +1,5 @@
 # Minishell
-collab with <a href="[https://www.google.com/](https://github.com/ael-mouz)">ael-mouz</a>
+collab with <a href="https://github.com/ael-mouz">ael-mouz</a>
 
 The existence of shells is linked to the very existence of IT. 
 At the time, all developers agreed that communicating with a computer using aligned 1/0 switches was seriously irritating. 
