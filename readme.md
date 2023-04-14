@@ -47,7 +47,7 @@ Building a minishell can be a challenging but rewarding project that will help y
 
 in our minishell we are using c as programming language !
 
-## First step
+## 1️⃣ First step
 
 1. the first step is to read the input from user, to do this you can us readline function !
 
