@@ -47,14 +47,3 @@ Here are some steps you can take to build a minishell:
 Building a minishell can be a challenging but rewarding project that will help you learn more about how operating systems and shells work.
 
 in our minishell we are using c as programming language !
-
-## First Step 1️⃣ :
-
-1. the first step is to read the input from user, to do this you can us readline function !
-
->The `readline()` function in C is a library function that provides a convenient way to read input from the user in a command-line interface. It is part of the GNU Readline library and is typically used in Unix-like systems.
-
->The `readline()` function reads a line of text from the user and returns a pointer to a string containing the text. It takes a single argument, which is a prompt to display to the user before reading input. The user's input is then stored in a buffer and can be accessed through the returned pointer.
->
->
-> Here is an example of how to use the `readline()` function:
