@@ -1,14 +1,11 @@
 # Minishell
 <a href="https://github.com/zakarm">zakarm</a> X <a href="https://github.com/ael-mouz">ael-mouz</a>
 
-The existence of shells is linked to the very existence of IT. 
-At the time, all developers agreed that communicating with a computer using aligned 1/0 switches was seriously irritating. 
+Minishell is a simplified version of a Unix shell, written in C, which provides a command-line interface to interact with the operating system. This project aims to emulate some of the basic features of a shell, allowing users to execute commands, navigate directories, and manage processes.
 
-It was only logical that they came up with the idea of creating a software to communicate with a computer using interactive lines of commands in a language somewhat close to the human language. 
+## Overview
+The existence of shells is deeply intertwined with the history of computing. Minishell pays homage to this history by providing a user-friendly interface to communicate with the computer, departing from the days of cumbersome 1/0 switches and aligning with the human language.
 
-Thanks to Minishell, you’ll be able to travel through time and come back to problems people faced when Windows didn’t exist.
-
-It's written in C !
 
 ## Project Rules 📝 :
 ### Details :
@@ -47,3 +44,18 @@ Here are some steps you can take to build a minishell:
 Building a minishell can be a challenging but rewarding project that will help you learn more about how operating systems and shells work.
 
 in our minishell we are using c as programming language !
+
+## How to Use
+1. Compilation: Compile the Minishell program using the provided Makefile
+
+```bash
+make
+```
+
+2. Execution: Run the compiled program to start Minishell.
+
+```bash
+./minishell
+```
+
+3. Interact: Once launched, Minishell awaits user input. Enter commands and press Enter to execute.
